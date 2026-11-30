@@ -2,2563 +2,770 @@
 <html lang="ko">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <title>영포티루틴 - 실시간 소그룹 초대 & 루틴</title>
-
-  <!-- PWA 모바일 '진짜 앱' 설정 -->
-  <meta name="theme-color" content="#4f46e5" />
-  <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
-  <meta name="apple-mobile-web-app-title" content="영포티루틴" />
-  <link id="pwa-manifest" rel="manifest" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" />
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://unpkg.com/lucide@latest"></script>
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&family=Noto+Sans+KR:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>YOUNG FORTY — Daily Routine & Lifestyle OS</title>
+  <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <style>
-    body {
-      font-family: 'Noto Sans KR', 'Inter', sans-serif;
-      background: linear-gradient(135deg, #eef2ff 0%, #f5f3ff 50%, #fdf2f8 100%);
-      margin: 0; padding: 0; min-height: 100dvh;
-      display: flex; align-items: center; justify-content: center;
+    :root {
+      --bg-canvas: #F9F9F8;
+      --bg-surface: #FFFFFF;
+      --bg-subtle: #F2F2F0;
+      --text-primary: #111111;
+      --text-secondary: #5E5E5C;
+      --text-tertiary: #969692;
+      --border-hairline: rgba(17, 17, 17, 0.08);
+      --accent: #FF4D1C; /* 절제된 단 하나의 시그니처 포인트 컬러 */
+      --accent-soft: rgba(255, 77, 28, 0.08);
+      --glass-bg: rgba(255, 255, 255, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.9);
+      --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.03);
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.08);
+      --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    [data-theme="dark"] {
+      --bg-canvas: #0A0A0A;
+      --bg-surface: #141414;
+      --bg-subtle: #1F1F1F;
+      --text-primary: #F5F5F4;
+      --text-secondary: #A1A19E;
+      --text-tertiary: #666663;
+      --border-hairline: rgba(255, 255, 255, 0.09);
+      --accent: #FF5A2C;
+      --accent-soft: rgba(255, 90, 44, 0.14);
+      --glass-bg: rgba(20, 20, 20, 0.78);
+      --glass-border: rgba(255, 255, 255, 0.12);
+      --shadow-sm: 0 2px 12px rgba(0, 0, 0, 0.3);
+      --shadow-float: 0 12px 32px rgba(0, 0, 0, 0.5);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
       -webkit-tap-highlight-color: transparent;
     }
-    .no-scrollbar::-webkit-scrollbar { display: none; }
-    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
-    @keyframes pokeShake {
-      0%, 100% { transform: translateX(0); }
-      25% { transform: translateX(-5px) rotate(-3deg); }
-      75% { transform: translateX(5px) rotate(3deg); }
+
+    body {
+      font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      background-color: var(--bg-canvas);
+      color: var(--text-primary);
+      line-height: 1.5;
+      letter-spacing: -0.02em;
+      transition: background-color 0.3s var(--ease-spring), color 0.3s var(--ease-spring);
+      overflow-x: hidden;
+      padding-bottom: 108px; /* 하단 엄지손가락 탭 바 공간 */
     }
-    .animate-poke { animation: pokeShake 0.4s ease-in-out; }
-    @keyframes popIn {
-      0% { transform: scale(0.92); opacity: 0; }
-      100% { transform: scale(1); opacity: 1; }
+
+    /* 미세한 종이/필름 그레인 질감 (촉각적 깊이감) */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 9999;
+      opacity: 0.022;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
     }
-    .animate-pop { animation: popIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+
+    .app-shell {
+      max-width: 540px;
+      margin: 0 auto;
+      padding: 24px 20px;
+    }
+
+    /* 상단 에디토리얼 헤더 */
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      padding-bottom: 24px;
+      border-bottom: 1px solid var(--border-hairline);
+      margin-bottom: 24px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .eyebrow .dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background-color: var(--accent);
+    }
+
+    h1 {
+      font-size: 32px;
+      font-weight: 800;
+      line-height: 1.15;
+      letter-spacing: -0.035em;
+    }
+
+    .subtitle {
+      font-size: 14px;
+      color: var(--text-secondary);
+      margin-top: 6px;
+      font-weight: 400;
+    }
+
+    .theme-toggle {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      color: var(--text-primary);
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.2s var(--ease-spring), background 0.2s;
+      flex-shrink: 0;
+    }
+
+    .theme-toggle:active {
+      transform: scale(0.92);
+    }
+
+    /* 비대칭 벤토 그리드 (Bento Grid) */
+    .bento-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+
+    .bento-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 20px;
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.25s var(--ease-spring);
+    }
+
+    .bento-card.wide {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: center;
+      padding: 20px;
+    }
+
+    .bento-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-secondary);
+    }
+
+    .bento-metric {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.04em;
+      line-height: 1;
+      margin: 10px 0 4px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .bento-metric span {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      margin-left: 2px;
+    }
+
+    .bento-foot {
+      font-size: 12px;
+      color: var(--text-tertiary);
+    }
+
+    /* 미니멀 프로그레스 바 */
+    .progress-track {
+      width: 100%;
+      height: 6px;
+      background: var(--bg-subtle);
+      border-radius: 99px;
+      overflow: hidden;
+      margin-top: 12px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      background: var(--accent);
+      border-radius: 99px;
+      transition: width 0.5s var(--ease-spring);
+    }
+
+    /* 컨디션 체크 칩 */
+    .mood-pills {
+      display: flex;
+      gap: 6px;
+      margin-top: 10px;
+    }
+
+    .mood-btn {
+      flex: 1;
+      padding: 8px 4px;
+      border-radius: 10px;
+      border: 1px solid var(--border-hairline);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-spring);
+    }
+
+    .mood-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border-color: var(--text-primary);
+    }
+
+    /* 섹션 타이틀 & 필터 */
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 14px;
+    }
+
+    .section-head h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.025em;
+    }
+
+    .reset-btn {
+      background: none;
+      border: none;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-tertiary);
+      cursor: pointer;
+      padding: 4px 6px;
+    }
+
+    .reset-btn:hover {
+      color: var(--accent);
+    }
+
+    /* 루틴 리스트 (콘텐츠 퍼스트, 여백과 타이포 위계 중심) */
+    .routine-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .routine-item {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 18px;
+      padding: 16px 18px;
+      display: flex;
+      align-items: flex-start;
+      gap: 14px;
+      cursor: pointer;
+      transition: transform 0.22s var(--ease-spring), opacity 0.25s, border-color 0.2s;
+      user-select: none;
+    }
+
+    .routine-item:active {
+      transform: scale(0.985);
+    }
+
+    .routine-item.done {
+      opacity: 0.52;
+      background: var(--bg-subtle);
+    }
+
+    .routine-item.done .routine-title {
+      text-decoration: line-through;
+      color: var(--text-secondary);
+    }
+
+    .check-circle {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.8px solid var(--text-tertiary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: all 0.22s var(--ease-spring);
+    }
+
+    .routine-item.done .check-circle {
+      background: var(--accent);
+      border-color: var(--accent);
+      transform: scale(1.06);
+    }
+
+    .check-circle svg {
+      width: 13px;
+      height: 13px;
+      stroke: #FFFFFF;
+      stroke-width: 2.6;
+      fill: none;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 0.2s var(--ease-spring);
+    }
+
+    .routine-item.done .check-circle svg {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    .routine-body {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .routine-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 4px;
+    }
+
+    .routine-time {
+      font-size: 12px;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-secondary);
+    }
+
+    .routine-tag {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+    }
+
+    .routine-item.priority .routine-tag {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .routine-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.35;
+    }
+
+    .routine-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+      margin-top: 3px;
+      line-height: 1.45;
+    }
+
+    /* 직접 루틴 추가 인라인 폼 */
+    .add-box {
+      margin-top: 14px;
+      display: flex;
+      gap: 8px;
+    }
+
+    .add-input {
+      flex: 1;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-hairline);
+      border-radius: 14px;
+      padding: 13px 16px;
+      font-size: 14px;
+      color: var(--text-primary);
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .add-input:focus {
+      border-color: var(--text-primary);
+    }
+
+    .add-submit {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      border: none;
+      border-radius: 14px;
+      padding: 0 18px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.2s var(--ease-spring);
+    }
+
+    .add-submit:active {
+      transform: scale(0.95);
+    }
+
+    /* 엄지손가락 중심 하단 리퀴드 글래스 탭 바 (Thumb-Zone UI) */
+    .bottom-dock {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 440px;
+      background: var(--glass-bg);
+      backdrop-filter: blur(20px) saturate(180%);
+      -webkit-backdrop-filter: blur(20px) saturate(180%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--shadow-float);
+      border-radius: 999px;
+      padding: 6px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 4px;
+      z-index: 100;
+    }
+
+    .dock-btn {
+      background: transparent;
+      border: none;
+      border-radius: 999px;
+      padding: 10px 4px;
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      cursor: pointer;
+      transition: all 0.25s var(--ease-spring);
+    }
+
+    .dock-btn.active {
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      font-weight: 700;
+    }
+
+    /* 완료 토스트 알림 */
+    .toast {
+      position: fixed;
+      top: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-80px);
+      background: var(--text-primary);
+      color: var(--bg-surface);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      box-shadow: var(--shadow-float);
+      opacity: 0;
+      transition: all 0.35s var(--ease-spring);
+      z-index: 200;
+      pointer-events: none;
+    }
+
+    .toast.show {
+      transform: translateX(-50%) translateY(0);
+      opacity: 1;
+    }
   </style>
 </head>
-<body class="p-0 sm:p-6">
+<body>
 
-  <!-- 모바일에서는 화면 꽉 찬 네이티브 앱 모드, PC에서는 스마트폰 프레임 -->
-  <div class="relative w-full sm:max-w-[420px] h-[100dvh] sm:h-[840px] sm:max-h-[95vh] bg-white sm:rounded-[44px] sm:shadow-[0_25px_65px_-15px_rgba(79,70,229,0.22)] sm:border-[10px] sm:border-slate-900 overflow-hidden flex flex-col">
-    
-    <!-- Safari 초대 링크 접속 시 자동 복사 안내 배너 -->
-    <div id="invite-safari-banner" class="hidden bg-gradient-to-r from-indigo-600 to-violet-600 text-white px-4 py-2.5 text-[11px] z-30 shrink-0 shadow-md">
-      <div class="flex items-start justify-between gap-2">
-        <div class="space-y-0.5">
-          <p class="font-extrabold flex items-center gap-1.5">
-            <span>📩 초대코드 자동 복사 완료!</span>
-            <span id="banner-copied-code" class="bg-white/20 px-1.5 py-0.5 rounded font-mono tracking-wider"></span>
-          </p>
-          <p class="text-indigo-100 leading-snug">
-            홈 화면에 추가한 <b>영포티루틴 앱</b>을 열면 원클릭으로 방에 입장해요! (처음이라면 <b>공유 → 홈 화면에 추가</b>)
-          </p>
-        </div>
-        <button onclick="document.getElementById('invite-safari-banner').classList.add('hidden')" class="p-0.5 text-white/80 hover:text-white shrink-0">
-          <i data-lucide="x" class="w-4 h-4"></i>
-        </button>
-      </div>
-    </div>
+  <div class="toast" id="toast">루틴 완료! 오늘의 페이스 유지 중</div>
 
-    <!-- 상단 상태바 (PC 미리보기 전용) -->
-    <div class="hidden sm:flex bg-white pt-2 pb-1 px-6 items-center justify-between text-xs font-semibold text-slate-800 select-none z-20 shrink-0">
-      <span id="status-clock">9:41</span>
-      <div class="w-24 h-5 bg-slate-900 rounded-full mx-auto"></div>
-      <div class="flex items-center gap-1.5">
-        <span id="db-status-badge" class="text-[10px] font-extrabold text-emerald-600">● LIVE</span>
-        <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
+  <div class="app-shell">
+    <!-- 에디토리얼 헤더 -->
+    <header>
+      <div>
+        <div class="eyebrow"><span class="dot"></span>YOUNG FORTY OS · 2026</div>
+        <h1>내 몸과 커리어를<br>지키는 하루의 밀도</h1>
+        <p class="subtitle" id="todayDate">오늘도 과시 대신 지속 가능한 루틴에 집중합니다.</p>
       </div>
-    </div>
-
-    <!-- 앱 상단 헤더 -->
-    <header class="bg-white px-4 py-3 flex items-center justify-between border-b border-slate-100 shrink-0 z-10 gap-1.5">
-      <div class="flex items-center gap-2 min-w-0">
-        <div class="w-8 h-8 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center text-white font-extrabold text-[10px] shadow-xs shrink-0">
-          영포티
-        </div>
-        <div class="min-w-0">
-          <div class="flex items-center gap-1">
-            <h1 id="header-group-name" class="text-xs font-extrabold text-slate-900 tracking-tight truncate">영포티루틴</h1>
-            <span id="mobile-live-dot" class="sm:hidden text-[9px] font-extrabold text-emerald-600 bg-emerald-50 px-1.5 py-0.5 rounded-full shrink-0">● LIVE</span>
-          </div>
-          <span id="header-invite-code" class="text-[10px] text-indigo-600 font-bold block truncate">초대코드: 202601</span>
-        </div>
-      </div>
-
-      <!-- 우측: 친구목록(1:1메시지), 내 프로필 버튼 & 초대 -->
-      <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openFriendsListModal()" class="relative px-2 py-1.5 bg-amber-50 hover:bg-amber-100 border border-amber-200/80 text-amber-800 text-[11px] font-extrabold rounded-full transition active:scale-95 flex items-center gap-1" title="내 친구 목록 & 1:1 메시지">
-          <span>⭐</span>
-          <span id="header-friend-count" class="text-[10px]">0</span>
-          <span id="unread-dm-badge" class="hidden absolute -top-1 -right-1 w-2.5 h-2.5 bg-rose-500 rounded-full border-2 border-white"></span>
-        </button>
-        <button onclick="openProfileModal()" class="flex items-center gap-1.5 pl-1.5 pr-2 py-1 bg-slate-100 hover:bg-indigo-50 border border-slate-200/80 rounded-full transition active:scale-95" title="내 프로필 & 로그인 관리">
-          <span id="header-avatar-box" class="w-5 h-5 rounded-full bg-white flex items-center justify-center text-xs overflow-hidden shrink-0 border border-slate-200">🙋🏻‍♂️</span>
-          <span id="header-nickname-text" class="text-[11px] font-extrabold text-slate-800 max-w-[48px] truncate">게스트</span>
-        </button>
-        <button onclick="openInviteJoinModal()" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold rounded-full shadow-xs transition active:scale-95">
-          + 초대
-        </button>
-      </div>
+      <button class="theme-toggle" id="themeToggle" aria-label="다크모드 전환" title="테마 전환">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="12" cy="12" r="4"></circle>
+          <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+        </svg>
+      </button>
     </header>
 
-    <!-- 메인 콘텐츠 -->
-    <main id="app-content" class="flex-1 overflow-y-auto no-scrollbar bg-slate-50/80 pb-24">
-      
-      <!-- ================= 1. 오늘루틴 ================= -->
-      <section id="tab-today" class="p-4 space-y-4">
-        <div class="bg-gradient-to-br from-indigo-600 via-violet-600 to-purple-600 rounded-2xl p-4 text-white shadow-md shadow-indigo-500/20 relative overflow-hidden">
-          <div class="relative z-10">
-            <div class="flex items-center justify-between gap-2 mb-2">
-              <span id="today-date-badge" class="inline-flex items-center gap-1 bg-white/20 backdrop-blur-xs text-[10px] font-bold px-2.5 py-0.5 rounded-full">
-                2026.11.26 (목)
-              </span>
-              <button onclick="openRestCouponModal()" class="flex items-center gap-1 bg-amber-300 hover:bg-amber-200 text-slate-900 font-extrabold text-[11px] px-2.5 py-1 rounded-full shadow-xs transition active:scale-95">
-                <span>🎫 쉬는 날 쿠폰 (잔여 <span id="coupon-count-text">2</span>장)</span>
-              </button>
-            </div>
-            <p class="text-[13px] font-bold leading-snug">
-              ✨ 나만의 핵심 루틴(1~5개)을 등록하고 원클릭 체크로 소그룹 팀원들과 실시간 공유해 보세요!
-            </p>
-            <div class="mt-3 bg-black/15 rounded-xl p-2.5">
-              <div class="flex items-center justify-between text-xs mb-1.5">
-                <span class="text-indigo-100 font-medium">오늘 나의 달성률</span>
-                <strong id="my-progress-label" class="font-extrabold text-white">0% (0/0 완료)</strong>
-              </div>
-              <div class="w-full h-2 bg-white/20 rounded-full overflow-hidden">
-                <div id="my-progress-bar" class="h-full bg-gradient-to-r from-amber-300 to-emerald-300 rounded-full transition-all duration-500" style="width: 0%;"></div>
-              </div>
-            </div>
-          </div>
-          <div class="absolute -right-8 -bottom-8 w-28 h-28 bg-white/10 rounded-full pointer-events-none"></div>
+    <!-- 비대칭 벤토 그리드 -->
+    <section class="bento-grid" aria-label="오늘의 요약">
+      <div class="bento-card">
+        <span class="bento-label">오늘 달성률</span>
+        <div class="bento-metric" id="progressPercent">0<span>%</span></div>
+        <span class="bento-foot" id="progressCount">0 / 0개 완료</span>
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
         </div>
+      </div>
 
-        <!-- 나의 오늘 루틴 -->
+      <div class="bento-card">
+        <span class="bento-label">컨디션 체크</span>
+        <div class="bento-foot" style="margin-top: 6px; color: var(--text-primary); font-weight: 600;" id="moodText">회복 · 밸런스</div>
+        <div class="mood-pills">
+          <button class="mood-btn" data-mood="피곤함">저속</button>
+          <button class="mood-btn active" data-mood="밸런스">안정</button>
+          <button class="mood-btn" data-mood="최상">몰입</button>
+        </div>
+      </div>
+
+      <div class="bento-card wide">
         <div>
-          <div class="flex items-center justify-between mb-2 px-1">
-            <div class="flex items-center gap-1.5">
-              <h2 class="text-sm font-extrabold text-slate-800">나의 오늘 루틴</h2>
-              <span id="routine-count-pill" class="text-[10px] font-bold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">0/5개</span>
-            </div>
-            <button onclick="openRoutineFormModal()" class="px-2.5 py-1 bg-indigo-600 hover:bg-indigo-700 text-white text-[11px] font-extrabold rounded-lg shadow-2xs flex items-center gap-1 transition active:scale-95">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i> 루틴 추가
-            </button>
-          </div>
-          <div id="my-routines-list" class="space-y-2.5"></div>
-        </div>
-
-        <!-- 실시간 소그룹 현황 -->
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="flex items-center gap-1.5">
-                <h2 class="text-sm font-extrabold text-slate-800">소그룹 실시간 현황</h2>
-                <span id="group-member-count-badge" class="text-[10px] font-bold bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full">1명 참여중</span>
-              </div>
-              <p class="text-[11px] text-slate-400 mt-0.5">팀원 프로필을 누르면 상세 보기 · 친구 추가 · 1:1 메시지 가능</p>
-            </div>
-            <button onclick="openInviteJoinModal()" class="px-2.5 py-1.5 bg-slate-100 hover:bg-indigo-50 text-slate-700 hover:text-indigo-600 rounded-xl text-xs font-bold flex items-center gap-1 transition">
-              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> 초대
-            </button>
-          </div>
-
-          <!-- 소그룹 공동 목표 평균 게이지 -->
-          <div class="bg-slate-50 rounded-xl p-2.5 border border-slate-100">
-            <div class="flex items-center justify-between text-[11px] mb-1">
-              <span class="font-bold text-slate-600">🔥 우리 팀 오늘 평균 달성률</span>
-              <span id="group-avg-label" class="font-extrabold text-indigo-600">0%</span>
-            </div>
-            <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-              <div id="group-avg-bar" class="h-full bg-gradient-to-r from-indigo-500 to-violet-500 rounded-full transition-all duration-500" style="width: 0%;"></div>
-            </div>
-          </div>
-
-          <div id="group-members-list" class="space-y-2.5"></div>
-        </div>
-
-        <!-- 실시간 인증 피드 & 한 줄 회고 -->
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-sm font-extrabold text-slate-800 flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
-              실시간 완료 피드 & 한 줄 회고
-            </h2>
-            <button id="diary-privacy-toggle" onclick="toggleDiaryPrivacy()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 hover:bg-indigo-50 hover:text-indigo-600 transition flex items-center gap-1">
-              <i data-lucide="globe" class="w-3 h-3"></i>
-              <span id="diary-privacy-text">그룹 공유</span>
-            </button>
-          </div>
-
-          <div class="bg-indigo-50/60 border border-indigo-100 rounded-xl p-3 space-y-2">
-            <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-indigo-900">✍️ 오늘의 디지털 다이어리 한 줄 기록</span>
-              <div class="flex items-center gap-1 text-sm" id="quick-mood-selector">
-                <button onclick="selectQuickMood('🔥', this)" class="quick-mood-btn p-1 rounded-lg bg-white shadow-2xs ring-1 ring-indigo-400">🔥</button>
-                <button onclick="selectQuickMood('😊', this)" class="quick-mood-btn p-1 rounded-lg opacity-60 hover:opacity-100">😊</button>
-                <button onclick="selectQuickMood('📚', this)" class="quick-mood-btn p-1 rounded-lg opacity-60 hover:opacity-100">📚</button>
-                <button onclick="selectQuickMood('😴', this)" class="quick-mood-btn p-1 rounded-lg opacity-60 hover:opacity-100">😴</button>
-              </div>
-            </div>
-            <div class="flex gap-1.5">
-              <input id="today-diary-input" type="text" placeholder="오늘 루틴을 실천하며 느낀 점을 한 줄로 남겨보세요..." class="flex-1 bg-white border border-indigo-100 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-indigo-500" />
-              <button onclick="submitQuickDiary()" class="px-3 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold rounded-xl shrink-0 transition active:scale-95">
-                기록
-              </button>
-            </div>
-          </div>
-
-          <div id="live-feed-list" class="space-y-2"></div>
-        </div>
-      </section>
-
-      <!-- ================= 2. 탐색·설계 ================= -->
-      <section id="tab-explore" class="hidden p-4 space-y-4">
-        <div class="bg-slate-200/80 p-1 rounded-2xl grid grid-cols-2 gap-1">
-          <button id="subtab-market-btn" onclick="switchExploreSubtab('market')" class="py-2 text-xs font-extrabold rounded-xl bg-white text-indigo-700 shadow-xs transition">
-            🏆 루틴 참고 · 마켓
-          </button>
-          <button id="subtab-custom-btn" onclick="switchExploreSubtab('custom')" class="py-2 text-xs font-bold rounded-xl text-slate-500 hover:text-slate-700 transition">
-            ✨ AI 맞춤 루틴 추천
-          </button>
-        </div>
-
-        <div id="explore-market-view" class="space-y-3">
-          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            <button onclick="filterMarket('all')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shrink-0 transition" data-cat="all">전체</button>
-            <button onclick="filterMarket('univ')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition" data-cat="univ">대학생</button>
-            <button onclick="filterMarket('exam')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition" data-cat="exam">수험생</button>
-            <button onclick="filterMarket('worker')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition" data-cat="worker">직장인</button>
-          </div>
-          <div id="market-list-container" class="space-y-3"></div>
-        </div>
-
-        <div id="explore-custom-view" class="hidden space-y-4">
-          <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-100 space-y-4">
-            <div>
-              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">STEP 1</span>
-              <h3 class="text-sm font-extrabold text-slate-800 mt-1">목적 선택</h3>
-              <div class="grid grid-cols-3 gap-2 mt-2">
-                <button onclick="selectDesignOption('goal', '학업/자격증', this)" class="design-goal-btn py-2.5 px-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-bold flex flex-col items-center gap-1">
-                  <span>📚</span><span>학업/자격증</span>
-                </button>
-                <button onclick="selectDesignOption('goal', '건강/운동', this)" class="design-goal-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold flex flex-col items-center gap-1">
-                  <span>🏃🏻‍♂️</span><span>건강/운동</span>
-                </button>
-                <button onclick="selectDesignOption('goal', '생활습관', this)" class="design-goal-btn py-2.5 px-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold flex flex-col items-center gap-1">
-                  <span>🌿</span><span>생활습관</span>
-                </button>
-              </div>
-            </div>
-
-            <div>
-              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">STEP 2</span>
-              <h3 class="text-sm font-extrabold text-slate-800 mt-1">난이도 선택</h3>
-              <div class="grid grid-cols-3 gap-2 mt-2">
-                <button onclick="selectDesignOption('level', '입문', this)" class="design-level-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-bold">🌱 입문</button>
-                <button onclick="selectDesignOption('level', '보통', this)" class="design-level-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold">🔥 보통</button>
-                <button onclick="selectDesignOption('level', '챌린지', this)" class="design-level-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold">🚀 챌린지</button>
-              </div>
-            </div>
-
-            <div>
-              <span class="text-[10px] font-extrabold text-indigo-600 bg-indigo-50 px-2 py-0.5 rounded-md">STEP 3</span>
-              <h3 class="text-sm font-extrabold text-slate-800 mt-1">생활패턴 선택</h3>
-              <div class="grid grid-cols-3 gap-2 mt-2">
-                <button onclick="selectDesignOption('pattern', '아침형', this)" class="design-pattern-btn py-2 rounded-xl border-2 border-indigo-600 bg-indigo-50 text-indigo-700 text-xs font-bold">☀️ 아침형</button>
-                <button onclick="selectDesignOption('pattern', '올빼미형', this)" class="design-pattern-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold">🌙 올빼미형</button>
-                <button onclick="selectDesignOption('pattern', '유동적', this)" class="design-pattern-btn py-2 rounded-xl border border-slate-200 bg-white text-slate-600 text-xs font-bold">🔄 유동적</button>
-              </div>
-            </div>
-
-            <button onclick="generateCustomDrafts()" class="w-full py-3 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition">
-              ✨ 루틴 초안 자동 생성하기
-            </button>
-
-            <div id="custom-draft-result" class="hidden bg-slate-50 border border-indigo-100 rounded-2xl p-3.5 space-y-2.5 animate-pop">
-              <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-indigo-700">🤖 추천 루틴 초안</span>
-                <span id="draft-summary-tag" class="text-[10px] font-bold bg-white text-slate-600 px-2 py-0.5 rounded-md border border-slate-200">학업/자격증 · 입문 · 아침형</span>
-              </div>
-              <div id="generated-draft-items" class="space-y-1.5 text-xs"></div>
-              <button onclick="confirmCustomDrafts()" class="w-full py-2.5 bg-slate-900 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-xl transition">
-                오늘 루틴에 추가하기 ✅
-              </button>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 3. 리포트·일기 (더미 초기화 · 실제 달성률 & 28일 잔디 & 누적 일기) ================= -->
-      <section id="tab-report" class="hidden p-4 space-y-4">
-        <!-- 상단 실제 누적 통계 3칸 -->
-        <div class="grid grid-cols-3 gap-2">
-          <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-100 text-center">
-            <span class="text-[10px] font-bold text-slate-400 block">누적 평균 달성률</span>
-            <strong id="report-avg-rate" class="text-base font-extrabold text-indigo-600 mt-0.5 block">0%</strong>
-          </div>
-          <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-100 text-center">
-            <span class="text-[10px] font-bold text-slate-400 block">연속 달성일</span>
-            <strong id="report-streak-days" class="text-base font-extrabold text-violet-600 mt-0.5 block">0일</strong>
-          </div>
-          <div class="bg-white rounded-2xl p-3 shadow-xs border border-slate-100 text-center">
-            <span class="text-[10px] font-bold text-slate-400 block">기록된 일기</span>
-            <strong id="report-diary-count" class="text-base font-extrabold text-amber-600 mt-0.5 block">0편</strong>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h2 class="text-sm font-extrabold text-slate-800">실제 주간 루틴 달성률 리포트</h2>
-              <p class="text-[11px] text-slate-400">이번 주 월~일 실제 실천 기록 자동 반영</p>
-            </div>
-            <span id="weekly-avg-badge" class="bg-indigo-50 text-indigo-700 text-xs font-extrabold px-2.5 py-1 rounded-full">주간 평균 0%</span>
-          </div>
-
-          <!-- 이번 주 실제 요일별 그래프 -->
-          <div id="weekly-bars-grid" class="grid grid-cols-7 gap-2 items-end h-32 pt-3 px-1"></div>
-
-          <div class="mt-4 pt-3 border-t border-slate-100">
-            <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-bold text-slate-700">실제 습관 잔디 히트맵 (최근 28일)</span>
-              <div class="flex items-center gap-1 text-[10px] text-slate-400">
-                <span>0%</span>
-                <span class="w-2.5 h-2.5 rounded-xs bg-slate-100 inline-block"></span>
-                <span class="w-2.5 h-2.5 rounded-xs bg-indigo-200 inline-block"></span>
-                <span class="w-2.5 h-2.5 rounded-xs bg-indigo-400 inline-block"></span>
-                <span class="w-2.5 h-2.5 rounded-xs bg-indigo-600 inline-block"></span>
-                <span>100%</span>
-              </div>
-            </div>
-            <div class="grid grid-cols-7 gap-1.5" id="monthly-heatmap"></div>
-          </div>
-        </div>
-
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-indigo-100 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-800">📔 데이터 기반 주간 디지털 다이어리</h3>
-              <p class="text-[10px] text-slate-400 mt-0.5">저장 시 날짜·주차·달성률과 함께 계속 누적 기록됩니다</p>
-            </div>
-            <span id="diary-week-badge" class="text-[10px] font-bold bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full">오늘 기록</span>
-          </div>
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <span class="text-xs font-bold text-slate-600 mr-1">기분:</span>
-            <button type="button" onclick="selectReportMood('🥳 뿌듯함', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold">🥳 뿌듯함</button>
-            <button type="button" onclick="selectReportMood('😌 평온함', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">😌 평온함</button>
-            <button type="button" onclick="selectReportMood('💪 의욕충만', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold">💪 의욕충만</button>
-          </div>
-          <input id="weekly-diary-title" type="text" maxlength="40" placeholder="한 줄 제목 (예: 이번 주 루틴 80% 돌파!)" class="w-full bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-          <textarea id="weekly-diary-textarea" rows="3" placeholder="이번 주 루틴을 실천하며 느낀 나만의 회고를 자유롭게 기록해 보세요..." class="w-full bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-800 focus:outline-none focus:border-indigo-500"></textarea>
-          <button onclick="saveWeeklyDiary()" class="w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl transition active:scale-98">
-            주간 다이어리 누적 저장하기
-          </button>
-
-          <!-- 누적된 다이어리 아카이브 목록 -->
-          <div class="pt-3 border-t border-slate-100 space-y-2">
-            <h4 class="text-xs font-extrabold text-slate-700">누적 다이어리 보관함</h4>
-            <div id="saved-diaries-list" class="space-y-2"></div>
-          </div>
-        </div>
-      </section>
-
-      <!-- ================= 4. 플러스 ================= -->
-      <section id="tab-plus" class="hidden p-4 space-y-4">
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <h2 class="text-xs font-extrabold text-slate-800">📱 바탕화면 배너 위젯 실시간 미리보기</h2>
-            <span class="text-[10px] font-bold bg-violet-100 text-violet-700 px-2 py-0.5 rounded-full">PLUS 전용</span>
-          </div>
-          <div class="bg-gradient-to-br from-slate-900 via-indigo-950 to-violet-950 rounded-2xl p-4 text-white">
-            <p class="text-[11px] text-amber-300 font-bold">🔥 오늘 마감까지 3시간 남았어요!</p>
-            <p class="text-xs font-extrabold mt-0.5">나만의 핵심 루틴 · 그룹 실시간 연동</p>
-          </div>
-        </div>
-        <div class="bg-white rounded-2xl p-4 border-2 border-indigo-600 shadow-sm relative">
-          <span class="absolute -top-2.5 right-4 bg-gradient-to-r from-indigo-600 to-violet-600 text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">BEST · 최대 6명</span>
-          <div class="flex items-center justify-between">
-            <div>
-              <h4 class="text-sm font-extrabold text-slate-900">영포티루틴 그룹 플러스</h4>
-              <p class="text-[11px] text-slate-500 mt-0.5">최대 6명 그룹원 전원 플러스 혜택 (1인당 약 1,300원)</p>
-            </div>
-            <p class="text-base font-extrabold text-indigo-600 shrink-0">월 7,900원</p>
-          </div>
-          <button onclick="showToast('🎉 영포티루틴 그룹 플러스 7일 무료 체험이 적용되었습니다!')" class="mt-3 w-full py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl transition">
-            그룹 플러스 시작하기
-          </button>
-        </div>
-      </section>
-    </main>
-
-    <!-- 하단 내비게이션 탭 -->
-    <nav class="absolute bottom-0 inset-x-0 bg-white/95 backdrop-blur-md border-t border-slate-100 px-2 pt-2 pb-5 flex items-center justify-around z-20">
-      <button onclick="switchTab('today')" class="nav-btn flex flex-col items-center gap-1 text-indigo-600 font-extrabold transition" data-tab="today">
-        <i data-lucide="check-circle-2" class="w-5 h-5"></i><span class="text-[11px]">오늘루틴</span>
-      </button>
-      <button onclick="switchTab('explore')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition" data-tab="explore">
-        <i data-lucide="compass" class="w-5 h-5"></i><span class="text-[11px]">탐색·설계</span>
-      </button>
-      <button onclick="switchTab('report')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition" data-tab="report">
-        <i data-lucide="book-open-check" class="w-5 h-5"></i><span class="text-[11px]">리포트·일기</span>
-      </button>
-      <button onclick="switchTab('plus')" class="nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition" data-tab="plus">
-        <i data-lucide="sparkles" class="w-5 h-5"></i><span class="text-[11px]">플러스</span>
-      </button>
-    </nav>
-
-    <!-- ================= 모달 C: 상대방 프로필 상세 보기 & 사진 크게 보기 & 친구 추가 & 1:1 메시지 ================= -->
-    <div id="peer-profile-modal" class="hidden absolute inset-0 bg-slate-900/65 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-4">
-        <div class="flex items-center justify-between">
-          <span id="peer-modal-badge" class="text-xs font-extrabold bg-violet-50 text-violet-700 px-2.5 py-1 rounded-full">👤 팀원 프로필</span>
-          <button onclick="closePeerProfileModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-
-        <!-- 큼직한 프로필 사진 / 아바타 (사진 클릭 시 원본 크게 보기) -->
-        <div class="flex flex-col items-center text-center space-y-2">
-          <div id="peer-modal-avatar-box" onclick="openFullImageViewer()" class="w-24 h-24 rounded-full bg-indigo-50 border-4 border-indigo-100 flex items-center justify-center text-4xl overflow-hidden shadow-md cursor-pointer relative group">
-            🙋🏻‍♂️
-          </div>
-          <p id="peer-modal-zoom-hint" class="hidden text-[10px] font-bold text-indigo-500">🔍 사진을 누르면 크게 볼 수 있어요</p>
-          <div>
-            <h3 id="peer-modal-nickname" class="text-base font-extrabold text-slate-900">닉네임</h3>
-            <p id="peer-modal-bio" class="text-xs text-slate-500 mt-0.5">상태메시지</p>
-          </div>
-        </div>
-
-        <!-- 오늘 달성률 & 최근 피드 요약 -->
-        <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-100 space-y-2">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-slate-600">오늘 루틴 달성률</span>
-            <span id="peer-modal-progress-text" class="font-extrabold text-indigo-600">0%</span>
-          </div>
-          <div class="w-full h-2 bg-slate-200 rounded-full overflow-hidden">
-            <div id="peer-modal-progress-bar" class="h-full bg-indigo-600 rounded-full transition-all duration-300" style="width: 0%;"></div>
-          </div>
-          <div id="peer-modal-recent-feed" class="pt-1 text-[11px] text-slate-500 border-t border-slate-200/70">
-            최근 완료 기록이 없습니다.
-          </div>
-        </div>
-
-        <!-- 친구 추가 & 1:1 메시지 & 응원/찌르기 버튼 -->
-        <div id="peer-modal-actions" class="grid grid-cols-3 gap-1.5">
-          <button id="peer-friend-toggle-btn" onclick="toggleFriendFromModal()" class="py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-[11px] rounded-xl shadow-2xs transition">
-            ⭐ 친구 추가
-          </button>
-          <button onclick="openDmFromPeerModal()" class="py-2.5 bg-violet-600 hover:bg-violet-700 text-white font-extrabold text-[11px] rounded-xl shadow-2xs transition">
-            💬 1:1 메시지
-          </button>
-          <button id="peer-cheer-poke-btn" onclick="sendCheerFromPeerModal()" class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-[11px] rounded-xl shadow-2xs transition">
-            👏 응원하기
-          </button>
+          <span class="bento-label">YOUNG FORTY CORE PRINCIPLE</span>
+          <div style="font-size: 15px; font-weight: 700; margin-top: 4px;">저속노화 식단 · 근력 유지 · AI 레버리지 · 수면 7시간</div>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ================= 모달 D: 내 친구 목록 & 실시간 1:1 메시지 모달 ================= -->
-    <div id="friends-list-modal" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-3.5 max-h-[82vh] flex flex-col">
-        <div class="flex items-center justify-between shrink-0">
-          <div class="flex items-center gap-1.5">
-            <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">⭐ 친구 목록 & 1:1 메시지</span>
-            <span id="friends-modal-count" class="text-xs font-extrabold text-slate-500">0명</span>
-          </div>
-          <button onclick="closeFriendsListModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-
-        <!-- 친구 목록 뷰 -->
-        <div id="friends-directory-view" class="flex-1 flex flex-col space-y-3 overflow-hidden">
-          <!-- 닉네임으로 직접 친구 추가 입력창 -->
-          <div class="flex gap-1.5 shrink-0">
-            <input id="direct-add-friend-input" type="text" maxlength="16" placeholder="닉네임 입력해 친구 추가 & 대화..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-            <button onclick="addFriendByNicknameInput()" class="px-3 py-2 bg-slate-900 hover:bg-indigo-600 text-white text-xs font-extrabold rounded-xl shrink-0 transition">
-              + 추가
-            </button>
-          </div>
-
-          <!-- 저장된 친구 리스트 -->
-          <div id="friends-list-container" class="flex-1 overflow-y-auto no-scrollbar space-y-2 py-1"></div>
-
-          <button onclick="copyInviteInfo()" class="w-full py-2.5 bg-indigo-50 hover:bg-indigo-100 text-indigo-700 font-extrabold text-xs rounded-xl shrink-0 transition">
-            🔗 내 방 초대코드(<span id="friends-modal-code">202601</span>) 복사해서 친구 부르기
-          </button>
-        </div>
-
-        <!-- 실시간 1:1 메시지 채팅 뷰 -->
-        <div id="friends-dm-view" class="hidden flex-1 flex flex-col space-y-2.5 overflow-hidden min-h-[320px]">
-          <div class="flex items-center justify-between bg-slate-50 border border-slate-200/80 px-3 py-2 rounded-xl shrink-0">
-            <button onclick="backToFriendsDirectory()" class="text-xs font-bold text-slate-500 hover:text-indigo-600 flex items-center gap-1">
-              <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> 친구 목록
-            </button>
-            <span id="dm-chat-partner-name" class="text-xs font-extrabold text-slate-900">친구 닉네임</span>
-            <span class="text-[10px] font-extrabold text-emerald-600">● LIVE</span>
-          </div>
-
-          <div id="dm-chat-messages" class="flex-1 overflow-y-auto no-scrollbar bg-slate-50/70 border border-slate-100 rounded-2xl p-3 space-y-2"></div>
-
-          <form onsubmit="sendDirectMessage(event)" class="flex gap-1.5 shrink-0">
-            <input id="dm-message-input" type="text" maxlength="200" placeholder="실시간 1:1 메시지 입력..." class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-indigo-500" />
-            <button type="submit" class="px-3.5 py-2 bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-extrabold rounded-xl shrink-0 transition active:scale-95">
-              전송
-            </button>
-          </form>
-        </div>
+    <!-- 루틴 리스트 영역 -->
+    <section>
+      <div class="section-head">
+        <h2 id="listHeading">전체 루틴</h2>
+        <button class="reset-btn" id="resetBtn">초기화</button>
       </div>
-    </div>
 
-    <!-- ================= 모달 E: 프로필 사진 전체화면 확대 뷰어 ================= -->
-    <div id="full-image-viewer" onclick="closeFullImageViewer()" class="hidden absolute inset-0 bg-black/90 z-50 flex flex-col items-center justify-center p-5 cursor-pointer">
-      <img id="full-image-target" src="" alt="프로필 원본" class="max-w-full max-h-[75vh] rounded-2xl object-contain shadow-2xl" />
-      <p class="text-white/80 text-xs font-bold mt-4">화면을 터치하면 닫힙니다</p>
-    </div>
+      <div class="routine-list" id="routineList"></div>
 
-    <!-- ================= 모달 F: PWA 원클릭 초대코드 입장 팝업 ================= -->
-    <div id="clipboard-invite-modal" class="hidden absolute inset-0 bg-slate-900/70 backdrop-blur-xs z-40 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop text-center space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-indigo-50 text-indigo-600 flex items-center justify-center mx-auto">
-          <i data-lucide="sparkles" class="w-6 h-6"></i>
-        </div>
-        <div class="space-y-1">
-          <span class="text-[10px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">📩 초대코드 감지됨</span>
-          <h3 class="text-base font-extrabold text-slate-900 pt-1">소그룹 스터디룸에 바로 입장할까요?</h3>
-          <p class="text-xs text-slate-500">초대 링크의 숫자 6자리 코드가 확인되었습니다</p>
-        </div>
-        <div id="detected-invite-code" class="text-2xl font-extrabold font-mono tracking-widest text-indigo-700 bg-indigo-50/70 border border-indigo-100 py-2.5 rounded-2xl">
-          000000
-        </div>
-        <div class="grid grid-cols-2 gap-2">
-          <button onclick="dismissClipboardInvite()" class="py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition">
-            나중에
-          </button>
-          <button onclick="acceptClipboardInvite()" class="py-2.5 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-xs transition">
-            원클릭 입장 🚀
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= 모달 A: 디시인사이드식 닉네임+비밀번호 간편 로그인 모달 ================= -->
-    <div id="dc-login-modal" class="hidden absolute inset-0 bg-slate-900/70 backdrop-blur-xs z-40 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-3.5 max-h-[88vh] overflow-y-auto no-scrollbar">
-        <div class="flex items-center justify-between">
-          <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl bg-indigo-600 text-white font-extrabold text-[11px] flex items-center justify-center">영포티</div>
-            <div>
-              <h3 class="text-sm font-extrabold text-slate-900">간편 닉네임 입장 · 로그인</h3>
-              <p class="text-[10px] text-slate-400">로그인 상태 유지 및 기기 내 계정 저장/전환</p>
-            </div>
-          </div>
-          <button id="dc-login-close-btn" onclick="closeDcLoginModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-
-        <!-- 기기 내 저장된 계정 원클릭 전환 섹션 -->
-        <div id="saved-accounts-box" class="hidden bg-slate-50 border border-slate-200/80 rounded-2xl p-3 space-y-2">
-          <p class="text-[11px] font-extrabold text-slate-700">📱 이 기기에 저장된 계정 (터치 시 즉시 로그인)</p>
-          <div id="saved-accounts-list" class="space-y-1.5 max-h-28 overflow-y-auto no-scrollbar"></div>
-        </div>
-
-        <div class="bg-indigo-50/70 border border-indigo-100 rounded-2xl p-3 text-[11px] text-indigo-900 leading-relaxed">
-          💡 <strong>고정닉 모드:</strong> 닉네임과 4자리 비밀번호로 로그인하면 기기에 자동 저장되며, 다른 기기에서도 내 루틴·잔디·일기·친구 목록을 그대로 불러옵니다.
-        </div>
-
-        <div class="space-y-2.5">
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">닉네임</label>
-            <input id="login-nick-input" type="text" maxlength="16" placeholder="예: 동아대갓생러" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">비밀번호 (숫자/문자 4자리 이상)</label>
-            <input id="login-pw-input" type="password" maxlength="20" placeholder="••••" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <label class="flex items-center gap-2 text-[11px] font-bold text-slate-600 cursor-pointer pt-0.5">
-            <input id="login-remember-check" type="checkbox" checked class="w-4 h-4 rounded accent-indigo-600" />
-            <span>로그인 상태 유지 및 이 기기에 계정 저장</span>
-          </label>
-        </div>
-
-        <div class="space-y-2 pt-1">
-          <button id="dc-login-submit-btn" onclick="submitDcLogin()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition">
-            닉네임 · 비밀번호로 입장하기 🚀
-          </button>
-          <button onclick="enterAsGuest()" class="w-full py-2.5 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-xs rounded-xl transition">
-            유동(게스트)으로 바로 둘러보기
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= 모달 B: 내 프로필 수정 창 ================= -->
-    <div id="profile-edit-modal" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">👤 내 프로필 설정</span>
-          <button onclick="closeProfileModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-
-        <div class="flex flex-col items-center gap-2">
-          <input type="file" id="profile-photo-input" accept="image/*" class="hidden" onchange="handleProfilePhotoSelect(event)" />
-          <div onclick="document.getElementById('profile-photo-input').click()" class="relative cursor-pointer group">
-            <div id="profile-preview-circle" class="w-20 h-20 rounded-full bg-indigo-50 border-2 border-indigo-200 flex items-center justify-center text-3xl overflow-hidden shadow-xs">
-              🙋🏻‍♂️
-            </div>
-            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-indigo-600 text-white flex items-center justify-center shadow-sm border-2 border-white">
-              <i data-lucide="camera" class="w-3.5 h-3.5"></i>
-            </span>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" onclick="document.getElementById('profile-photo-input').click()" class="text-[11px] font-bold text-indigo-600 hover:underline">
-              📷 앨범에서 프로필 사진 선택
-            </button>
-            <button type="button" id="reset-profile-photo-btn" onclick="resetProfileToEmoji()" class="hidden text-[11px] font-bold text-slate-400 hover:text-rose-500">
-              · 사진 지우기
-            </button>
-          </div>
-
-          <div class="flex items-center gap-1.5 pt-1">
-            <button type="button" onclick="selectProfileEmoji('🙋🏻‍♂️')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-100 text-base flex items-center justify-center">🙋🏻‍♂️</button>
-            <button type="button" onclick="selectProfileEmoji('👩🏻‍🎓')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-100 text-base flex items-center justify-center">👩🏻‍🎓</button>
-            <button type="button" onclick="selectProfileEmoji('🧑🏻‍💻')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-100 text-base flex items-center justify-center">🧑🏻‍💻</button>
-            <button type="button" onclick="selectProfileEmoji('🦊')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-100 text-base flex items-center justify-center">🦊</button>
-            <button type="button" onclick="selectProfileEmoji('🐻')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-100 text-base flex items-center justify-center">🐻</button>
-            <button type="button" onclick="selectProfileEmoji('🔥')" class="w-8 h-8 rounded-full bg-slate-100 hover:bg-indigo-100 text-base flex items-center justify-center">🔥</button>
-          </div>
-        </div>
-
-        <div class="space-y-2.5">
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">닉네임</label>
-            <input id="profile-nick-input" type="text" maxlength="16" placeholder="닉네임 입력" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">비밀번호 (Supabase 관리 및 재로그인용)</label>
-            <input id="profile-pw-input" type="password" maxlength="20" placeholder="비밀번호 설정 또는 변경" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-          </div>
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">오늘의 한 줄 각오 (소그룹 멤버들에게 표시)</label>
-            <input id="profile-bio-input" type="text" maxlength="35" placeholder="예: 토익 900점 가자 🔥" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs text-slate-800 focus:outline-none focus:border-indigo-500" />
-          </div>
-        </div>
-
-        <div class="space-y-2">
-          <button id="save-profile-btn" onclick="saveProfileChanges()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition">
-            프로필 저장하기 ✅
-          </button>
-          <button onclick="switchAccountFromProfile()" class="w-full py-2 bg-slate-100 hover:bg-slate-200 text-slate-600 font-bold text-[11px] rounded-xl transition">
-            🔄 다른 닉네임·비밀번호로 로그인 / 계정 전환
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <!-- ================= 모달 0: 나만의 루틴 직접 추가/수정 모달 ================= -->
-    <div id="routine-form-modal" class="hidden absolute inset-0 bg-slate-900/55 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-3.5">
-        <div class="flex items-center justify-between">
-          <span id="routine-form-badge" class="text-xs font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">✨ 나만의 루틴 만들기</span>
-          <button onclick="closeRoutineFormModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-
-        <div class="space-y-2.5">
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">아이콘 & 루틴 이름</label>
-            <div class="flex gap-1.5 mt-1">
-              <select id="routine-emoji-input" class="bg-slate-50 border border-slate-200 rounded-xl px-2 py-2.5 text-base">
-                <option value="📚">📚</option>
-                <option value="💻">💻</option>
-                <option value="🏃🏻‍♂️">🏃🏻‍♂️</option>
-                <option value="💧">💧</option>
-                <option value="💪">💪</option>
-                <option value="🧘">🧘</option>
-                <option value="🇬🇧">🇬🇧</option>
-                <option value="⏰">⏰</option>
-              </select>
-              <input id="routine-title-input" type="text" maxlength="40" placeholder="예: 토익 RC 1세트 풀기" class="flex-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2.5 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-            </div>
-          </div>
-
-          <div>
-            <label class="text-[11px] font-bold text-slate-600">목표 시간</label>
-            <input id="routine-time-input" type="time" value="09:00" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold text-slate-800 focus:outline-none focus:border-indigo-500" />
-          </div>
-        </div>
-
-        <button onclick="saveCustomRoutine()" class="w-full py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold text-xs rounded-xl shadow-sm transition">
-          루틴 저장하기 ✅
-        </button>
-      </div>
-    </div>
-
-    <!-- ================= 모달 2: 쉬는 날 쿠폰 선택 모달 ================= -->
-    <div id="coupon-modal" class="hidden absolute inset-0 bg-slate-900/55 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-3">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1 rounded-full">🎫 쉬는 날 쿠폰 사용</span>
-          <button onclick="closeRestCouponModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-        <h3 class="text-base font-extrabold text-slate-900">오늘 쉬어갈 루틴을 선택하세요</h3>
-        <div id="coupon-routine-choices" class="space-y-2 py-1"></div>
-      </div>
-    </div>
-
-    <!-- ================= 모달 3: 실시간 초대코드 발급 & 입장 모달 ================= -->
-    <div id="invite-join-modal" class="hidden absolute inset-0 bg-slate-900/60 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4">
-        <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">🔗 실시간 소그룹 초대·입장</span>
-          <button onclick="closeInviteJoinModal()" class="p-1 text-slate-400 hover:text-slate-600"><i data-lucide="x" class="w-5 h-5"></i></button>
-        </div>
-
-        <div class="bg-indigo-50/80 border border-indigo-100 rounded-2xl p-3.5 space-y-2">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-bold text-indigo-900">현재 참여 중인 소그룹 초대코드 (숫자 6자리)</span>
-            <button onclick="createNewGroupRoom()" class="text-[10px] font-extrabold text-violet-700 underline">+ 새 방 만들기</button>
-          </div>
-          <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-indigo-200">
-            <span id="modal-current-code" class="text-base font-extrabold font-mono tracking-widest text-indigo-700">202601</span>
-            <button onclick="copyInviteInfo()" class="px-2.5 py-1 bg-indigo-600 text-white text-[11px] font-bold rounded-lg">링크·코드 복사</button>
-          </div>
-        </div>
-
-        <div class="space-y-2.5 pt-1 border-t border-slate-100">
-          <h4 class="text-xs font-extrabold text-slate-800">다른 초대코드 방으로 이동하기</h4>
-          <div>
-            <label class="text-[10px] font-bold text-slate-500">숫자 6자리 초대코드 입력</label>
-            <input id="join-code-input" type="text" inputmode="numeric" maxlength="10" placeholder="예: 482910" class="w-full mt-1 bg-slate-50 border border-slate-200 rounded-xl px-3 py-2 text-xs font-bold font-mono tracking-widest focus:outline-none focus:border-indigo-500" />
-          </div>
-          <button onclick="joinGroupWithCode()" class="w-full py-3 bg-slate-900 hover:bg-indigo-600 text-white font-extrabold text-xs rounded-xl transition">
-            초대코드 방으로 입장하기 🚀
-          </button>
-        </div>
-      </div>
-    </div>
-
-    <div id="toast-container" class="pointer-events-none absolute top-16 inset-x-4 z-40 flex flex-col items-center gap-2"></div>
+      <!-- 나만의 루틴 빠른 추가 -->
+      <form class="add-box" id="addForm">
+        <input type="text" class="add-input" id="newRoutineInput" placeholder="나만의 영포티 루틴 추가 (예: 점심 후 15분 산책)" required />
+        <button type="submit" class="add-submit">추가</button>
+      </form>
+    </section>
   </div>
 
+  <!-- 엄지손가락 중심 하단 리퀴드 글래스 내비게이션 -->
+  <nav class="bottom-dock" aria-label="시간대별 루틴 필터">
+    <button class="dock-btn active" data-filter="all">전체</button>
+    <button class="dock-btn" data-filter="morning">모닝·회복</button>
+    <button class="dock-btn" data-filter="work">워크·AI</button>
+    <button class="dock-btn" data-filter="night">운동·나이트</button>
+  </nav>
+
   <script>
-    // =========================================================================
-    // PWA Manifest & 앱 아이콘 동적 생성 (홈 화면 추가 시 네이티브 앱 모드 실행)
-    // =========================================================================
-    (function setupPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#4f46e5"/><stop offset="100%" stop-color="#7c3aed"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#g)"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="140">영포티</text></svg>`;
-      const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
-      document.getElementById('apple-touch-icon').href = iconUrl;
-
-      const manifest = {
-        name: '영포티루틴 - 실시간 소그룹 루틴',
-        short_name: '영포티루틴',
-        start_url: window.location.pathname,
-        display: 'standalone',
-        background_color: '#ffffff',
-        theme_color: '#4f46e5',
-        icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
-      document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
-    })();
-
-    // =========================================================================
-    // Supabase 연결 설정 (원본 index12.html의 실제 프로젝트 DB 테이블 연동)
-    // =========================================================================
-    const SUPABASE_URL = 'https://envyzxfscaxfrckhleqn.supabase.co';
-    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVudnl6eGZzY2F4ZnJja2hsZXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0OTI0ODgsImV4cCI6MjExMTA2ODQ4OH0.RDjM8UkVknTC75BR72vKAGVLpV15Fd9ek3fBiw6KppA';
-
-    const isSupabaseConfigured = !SUPABASE_URL.includes('YOUR_PROJECT_ID');
-    const sb = isSupabaseConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
-
-    function escapeHtml(str) {
-      return String(str ?? '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function normalize6DigitCode(raw) {
-      const digits = String(raw ?? '').replace(/^y40-/i, '').replace(/\D/g, '');
-      return digits.length === 6 ? digits : '';
-    }
-
-    function generateNumeric6Code() {
-      return String(Math.floor(100000 + Math.random() * 900000));
-    }
-
-    function getTodayStr() {
-      const now = new Date();
-      const y = now.getFullYear();
-      const m = String(now.getMonth() + 1).padStart(2, '0');
-      const d = String(now.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
-    }
-
-    function getWeekLabel(dateStr) {
-      const d = new Date(dateStr);
-      const firstDayOfMonth = new Date(d.getFullYear(), d.getMonth(), 1);
-      const weekNum = Math.ceil((d.getDate() + firstDayOfMonth.getDay()) / 7);
-      return `${d.getMonth() + 1}월 ${weekNum}주차`;
-    }
-
-    // 기존 'Y40-2026' 형태 코드가 저장되어 있다면 숫자 6자리로 자동 정리
-    const storedRawCode = localStorage.getItem('y40_invite_code');
-    const initialCode = normalize6DigitCode(storedRawCode) || '202601';
-
-    // 상태 관리
-    let currentGroup = {
-      id: localStorage.getItem('y40_group_id') || null,
-      name: localStorage.getItem('y40_group_name') || '영포티 스터디 루틴방',
-      code: initialCode
-    };
-
-    let currentMember = {
-      id: localStorage.getItem('y40_member_id') || null,
-      dcUserId: localStorage.getItem('y40_dc_user_id') || null,
-      nickname: localStorage.getItem('y40_nickname') || '',
-      password: localStorage.getItem('y40_password') || '',
-      avatar: localStorage.getItem('y40_avatar') || '🙋🏻‍♂️',
-      photoUrl: localStorage.getItem('y40_photo_url') || '',
-      bio: localStorage.getItem('y40_bio') || ''
-    };
-
-    // 기본 루틴 세팅 (날짜가 바뀌면 완료 여부만 리셋)
-    const todayDateKey = getTodayStr();
-    const lastSavedRoutineDate = localStorage.getItem('y40_routine_active_date');
-    let routines = JSON.parse(localStorage.getItem('y40_routines') || 'null') || [
-      { id: 1, title: '💧 아침 기상 후 물 한 잔 & 스트레칭', time: '07:30', type: 'check', completed: false, restProtected: false, streak: 1 },
-      { id: 2, title: '📚 오늘의 핵심 집중 학습 50분', time: '14:00', type: 'check', completed: false, restProtected: false, streak: 1 },
-      { id: 3, title: '🏃🏻‍♂️ 가벼운 산책 또는 운동 30분', time: '20:00', type: 'check', completed: false, restProtected: false, streak: 1 }
-    ];
-    if (lastSavedRoutineDate && lastSavedRoutineDate !== todayDateKey) {
-      routines = routines.map(r => ({ ...r, completed: false, restProtected: false }));
-    }
-    localStorage.setItem('y40_routine_active_date', todayDateKey);
-
-    // 실제 일별 달성률 기록 & 누적 주간 다이어리 (더미 데이터 제거)
-    let dailyHistory = JSON.parse(localStorage.getItem('y40_daily_history') || '{}');
-    let weeklyDiaries = JSON.parse(localStorage.getItem('y40_weekly_diaries') || '[]');
-
-    let restCoupons = Number(localStorage.getItem('y40_coupons') ?? 2);
-    let friendsList = JSON.parse(localStorage.getItem('y40_friends') || '[]');
-    let dmMessages = JSON.parse(localStorage.getItem('y40_dm_messages') || '{}');
-    let activeDmPartner = null;
-    let dmChannel = null;
-
-    let membersList = [];
-    let liveFeeds = [];
-    let selectedPeerMember = null;
-    let pendingClipboardCode = null;
-
-    let isDiaryPrivate = false;
-    let selectedQuickMood = '🔥';
-    let editingRoutineId = null;
-
-    // 프로필 모달 임시 상태
-    let tempProfileAvatar = '🙋🏻‍♂️';
-    let tempProfilePhotoUrl = '';
-    let tempProfilePhotoFile = null;
-
-    const marketItems = [
-      { id: 'mk-prof', category: 'univ', badge: '전문가 추천', title: '현직 교수 김민형 루틴', rate: '94%', preview: ['07:30 아침 논문 1편 정독', '12:30 캠퍼스 산책 20분'], importTask: { title: '📚 아침 논문 1편 정독', time: '07:30', type: 'check' } },
-      { id: 'mk-cpa', category: 'exam', badge: '합격생 추천', title: '세무사 1차 합격생 초단기 집중 루틴', rate: '91%', preview: ['08:00 세법 조문 암기 40분', '14:00 재무회계 기출 20문제'], importTask: { title: '💻 세법 조문 암기 40분 집중', time: '08:00', type: 'check' } },
-      { id: 'mk-worker', category: 'worker', badge: '직장인 추천', title: '직장인 퇴근 후 1시간 자기계발 루틴', rate: '86%', preview: ['19:30 퇴근 직후 15분 스트레칭', '20:00 직무 독서 30분'], importTask: { title: '📚 퇴근 후 직무 아티클·독서 30분', time: '20:00', type: 'check' } }
+    const DEFAULT_ROUTINES = [
+      {
+        id: 1,
+        period: 'morning',
+        time: '06:40',
+        tag: '저속노화',
+        title: '기상 직후 미온수 1잔 + 올리브오일 한 스푼',
+        desc: '밤사이 떨어진 대사를 깨우고 혈당 스파이크를 예방하는 첫 번째 의식',
+        priority: true,
+        done: false
+      },
+      {
+        id: 2,
+        period: 'morning',
+        time: '07:10',
+        tag: '모빌리티',
+        title: '12분 코어 & 흉추 스트레칭 + 단백질 30g 아침',
+        desc: '거북목·허리 통증 예방 및 근손실 방지를 위한 필수 단백질 섭취',
+        priority: false,
+        done: false
+      },
+      {
+        id: 3,
+        period: 'work',
+        time: '09:00',
+        tag: 'AI 레버리지',
+        title: '오전 딥워크 90분 & AI 워크플로우 브리핑',
+        desc: '반복 업무는 AI 에이전트에 위임하고 의사결정과 기획에만 집중',
+        priority: true,
+        done: false
+      },
+      {
+        id: 4,
+        period: 'work',
+        time: '12:30',
+        tag: '혈당 관리',
+        title: '채소 → 단백질 → 탄수화물 순서 식사 + 15분 산책',
+        desc: '식후 졸음(혈당 스파이크) 차단 및 오후 집중력 유지',
+        priority: false,
+        done: false
+      },
+      {
+        id: 5,
+        period: 'night',
+        time: '19:30',
+        tag: '스트렝스',
+        title: '주 3회 웨이트 트레이닝 또는 존2(Zone 2) 러닝 40분',
+        desc: '40대 이후 가장 확실한 자산인 하체 근력과 심폐 지구력 투자',
+        priority: true,
+        done: false
+      },
+      {
+        id: 6,
+        period: 'night',
+        time: '22:30',
+        tag: '리커버리',
+        title: '블루라이트 차단 · 마그네슘 섭취 · 다음 날 3가지 정리',
+        desc: '취침 1시간 전 스마트폰을 내려놓고 깊은 수면(7시간) 준비',
+        priority: false,
+        done: false
+      }
     ];
 
-    // 아바타 값에서 프로필 사진 URL 추출 헬퍼
-    function parseAvatarDisplay(rawAvatar) {
-      const val = String(rawAvatar || '🙋🏻‍♂️');
-      if (val.startsWith('IMG:')) {
-        return { isImage: true, src: val.slice(4), emoji: '🙋🏻‍♂️' };
-      }
-      if (val.startsWith('http://') || val.startsWith('https://') || val.startsWith('data:image/')) {
-        return { isImage: true, src: val, emoji: '🙋🏻‍♂️' };
-      }
-      return { isImage: false, src: '', emoji: val };
-    }
-
-    function getEncodedAvatarValue() {
-      if (currentMember.photoUrl) {
-        return `IMG:${currentMember.photoUrl}`;
-      }
-      return currentMember.avatar || '🙋🏻‍♂️';
-    }
-
-    function renderAvatarBadgeHtml(rawAvatar, sizeClass = 'w-8 h-8 text-lg') {
-      const parsed = parseAvatarDisplay(rawAvatar);
-      if (parsed.isImage) {
-        return `<img src="${escapeHtml(parsed.src)}" alt="프로필" class="${sizeClass} rounded-full object-cover border border-slate-200 shrink-0" />`;
-      }
-      return `<span class="${sizeClass} rounded-full bg-white border border-slate-200/80 flex items-center justify-center shrink-0">${escapeHtml(parsed.emoji)}</span>`;
-    }
-
-    // ================= Safari 초대 링크 접속 & PWA 원클릭 입장 감지 =================
-    async function handleInviteUrlAndClipboard() {
-      const urlParams = new URLSearchParams(window.location.search);
-      const rawUrlCode = urlParams.get('code');
-      const cleanUrlCode = normalize6DigitCode(rawUrlCode);
-      const isStandalone = window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone === true;
-
-      if (cleanUrlCode) {
-        try {
-          await navigator.clipboard.writeText(cleanUrlCode);
-        } catch (e) {}
-
-        window.history.replaceState({}, document.title, window.location.pathname);
-
-        if (!isStandalone) {
-          document.getElementById('banner-copied-code').textContent = cleanUrlCode;
-          document.getElementById('invite-safari-banner').classList.remove('hidden');
-          lucide.createIcons();
-        }
-        openClipboardInviteModal(cleanUrlCode);
-        return;
-      }
-
-      if (isStandalone && navigator.clipboard && navigator.clipboard.readText) {
-        try {
-          const clipText = (await navigator.clipboard.readText()).trim();
-          const extracted = normalize6DigitCode(clipText);
-          if (extracted && extracted !== currentGroup.code) {
-            openClipboardInviteModal(extracted);
-          }
-        } catch (e) {}
-      }
-    }
-
-    function openClipboardInviteModal(code) {
-      pendingClipboardCode = code;
-      document.getElementById('detected-invite-code').textContent = code;
-      document.getElementById('clipboard-invite-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function dismissClipboardInvite() {
-      pendingClipboardCode = null;
-      document.getElementById('clipboard-invite-modal').classList.add('hidden');
-    }
-
-    async function acceptClipboardInvite() {
-      if (!pendingClipboardCode) return;
-      const code = pendingClipboardCode;
-      dismissClipboardInvite();
-      document.getElementById('join-code-input').value = code;
-      await joinGroupWithCode(code);
-    }
-
-    // ================= A. 디시인사이드식 간편 로그인 & 기기 내 계정 저장/전환 =================
-    function renderSavedAccountsBox() {
-      const savedAccounts = JSON.parse(localStorage.getItem('y40_accounts') || '{}');
-      const nicks = Object.keys(savedAccounts);
-      const box = document.getElementById('saved-accounts-box');
-      const list = document.getElementById('saved-accounts-list');
-
-      if (nicks.length === 0) {
-        box.classList.add('hidden');
-        return;
-      }
-      box.classList.remove('hidden');
-      list.innerHTML = nicks.map(nick => {
-        const acc = savedAccounts[nick];
-        const avatarVal = acc.photoUrl ? `IMG:${acc.photoUrl}` : (acc.avatar || '🙋🏻‍♂️');
-        return `
-          <div class="flex items-center justify-between bg-white border border-slate-200/80 px-2.5 py-1.5 rounded-xl">
-            <button type="button" onclick="quickSwitchSavedAccount('${escapeHtml(nick)}')" class="flex items-center gap-2 flex-1 text-left min-w-0">
-              ${renderAvatarBadgeHtml(avatarVal, 'w-6 h-6 text-xs')}
-              <span class="text-xs font-extrabold text-slate-800 truncate">${escapeHtml(nick)}</span>
-              ${currentMember.nickname === nick ? '<span class="text-[9px] font-extrabold bg-emerald-50 text-emerald-600 px-1.5 py-0.5 rounded-full">현재 접속</span>' : ''}
-            </button>
-            <button type="button" onclick="deleteSavedAccount('${escapeHtml(nick)}')" class="text-[10px] font-bold text-slate-400 hover:text-rose-500 px-1.5">삭제</button>
-          </div>
-        `;
-      }).join('');
-    }
-
-    async function quickSwitchSavedAccount(nick) {
-      const savedAccounts = JSON.parse(localStorage.getItem('y40_accounts') || '{}');
-      const acc = savedAccounts[nick];
-      if (!acc) return;
-      document.getElementById('login-nick-input').value = nick;
-      document.getElementById('login-pw-input').value = acc.password || '';
-      await submitDcLogin();
-    }
-
-    function deleteSavedAccount(nick) {
-      const savedAccounts = JSON.parse(localStorage.getItem('y40_accounts') || '{}');
-      delete savedAccounts[nick];
-      localStorage.setItem('y40_accounts', JSON.stringify(savedAccounts));
-      renderSavedAccountsBox();
-    }
-
-    function openDcLoginModal(allowClose = true) {
-      renderSavedAccountsBox();
-      document.getElementById('login-nick-input').value = (currentMember.nickname === '게스트' || currentMember.nickname.startsWith('유동_')) ? '' : (currentMember.nickname || '');
-      document.getElementById('login-pw-input').value = currentMember.password || '';
-      document.getElementById('dc-login-close-btn').classList.toggle('hidden', !allowClose);
-      document.getElementById('dc-login-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeDcLoginModal() {
-      document.getElementById('dc-login-modal').classList.add('hidden');
-    }
-
-    async function syncDcUserToSupabase(nick, pw, profileOverrides = {}) {
-      if (!sb) return null;
-      try {
-        const { data: existingUser } = await sb
-          .from('dc_users')
-          .select('*')
-          .eq('nickname', nick)
-          .maybeSingle();
-
-        if (existingUser) {
-          if (existingUser.password && existingUser.password !== pw) {
-            return { error: 'PASSWORD_MISMATCH' };
-          }
-          const updatedPayload = {
-            password: pw,
-            avatar: profileOverrides.avatar ?? existingUser.avatar ?? '🙋🏻‍♂️',
-            photo_url: profileOverrides.photoUrl ?? existingUser.photo_url ?? '',
-            bio: profileOverrides.bio ?? existingUser.bio ?? '',
-            friends: profileOverrides.friends ?? existingUser.friends ?? friendsList,
-            routines: profileOverrides.routines ?? existingUser.routines ?? routines,
-            updated_at: new Date().toISOString()
-          };
-          const { data: updated } = await sb
-            .from('dc_users')
-            .update(updatedPayload)
-            .eq('id', existingUser.id)
-            .select()
-            .maybeSingle();
-          return { user: updated || { ...existingUser, ...updatedPayload }, isNew: false };
-        } else {
-          const insertPayload = {
-            nickname: nick,
-            password: pw,
-            avatar: profileOverrides.avatar || '🙋🏻‍♂️',
-            photo_url: profileOverrides.photoUrl || '',
-            bio: profileOverrides.bio || '',
-            friends: profileOverrides.friends || friendsList,
-            routines: profileOverrides.routines || routines
-          };
-          const { data: inserted } = await sb
-            .from('dc_users')
-            .insert([insertPayload])
-            .select()
-            .maybeSingle();
-          return { user: inserted || insertPayload, isNew: true };
-        }
-      } catch (e) {
-        return null;
-      }
-    }
-
-    async function submitDcLogin() {
-      const nick = document.getElementById('login-nick-input').value.trim();
-      const pw = document.getElementById('login-pw-input').value.trim();
-      const shouldRemember = document.getElementById('login-remember-check').checked;
-
-      if (!nick) { showToast('닉네임을 입력해 주세요!'); return; }
-      if (pw.length < 4) { showToast('비밀번호를 4자리 이상 입력해 주세요!'); return; }
-
-      const submitBtn = document.getElementById('dc-login-submit-btn');
-      submitBtn.textContent = '로그인 확인 중...';
-      submitBtn.disabled = true;
-
-      const savedAccounts = JSON.parse(localStorage.getItem('y40_accounts') || '{}');
-      const localExisting = savedAccounts[nick];
-
-      if (localExisting && localExisting.password !== pw) {
-        submitBtn.textContent = '닉네임 · 비밀번호로 입장하기 🚀';
-        submitBtn.disabled = false;
-        showToast('❌ 이미 사용 중인 닉네임이거나 비밀번호가 일치하지 않습니다.');
-        return;
-      }
-
-      const remoteRes = await syncDcUserToSupabase(nick, pw, localExisting || {});
-      if (remoteRes && remoteRes.error === 'PASSWORD_MISMATCH') {
-        submitBtn.textContent = '닉네임 · 비밀번호로 입장하기 🚀';
-        submitBtn.disabled = false;
-        showToast('❌ 서버에 등록된 닉네임의 비밀번호와 일치하지 않습니다.');
-        return;
-      }
-
-      if (remoteRes && remoteRes.user && !remoteRes.isNew) {
-        const u = remoteRes.user;
-        currentMember = {
-          id: localExisting?.id || null,
-          dcUserId: u.id || null,
-          nickname: nick,
-          password: pw,
-          avatar: u.avatar || localExisting?.avatar || '🙋🏻‍♂️',
-          photoUrl: u.photo_url || localExisting?.photoUrl || '',
-          bio: u.bio || localExisting?.bio || ''
-        };
-        if (Array.isArray(u.friends)) {
-          friendsList = u.friends;
-          localStorage.setItem('y40_friends', JSON.stringify(friendsList));
-        }
-        if (Array.isArray(u.routines) && u.routines.length > 0) {
-          routines = u.routines;
-          localStorage.setItem('y40_routines', JSON.stringify(routines));
-        }
-        if (localExisting?.dailyHistory) {
-          dailyHistory = { ...localExisting.dailyHistory, ...dailyHistory };
-          localStorage.setItem('y40_daily_history', JSON.stringify(dailyHistory));
-        }
-        if (Array.isArray(localExisting?.weeklyDiaries)) {
-          weeklyDiaries = localExisting.weeklyDiaries;
-          localStorage.setItem('y40_weekly_diaries', JSON.stringify(weeklyDiaries));
-        }
-        showToast(`🔓 '${nick}'님으로 로그인되었습니다!`);
-      } else if (localExisting) {
-        currentMember = {
-          id: localExisting.id || null,
-          dcUserId: remoteRes?.user?.id || localExisting.dcUserId || null,
-          nickname: nick,
-          password: pw,
-          avatar: localExisting.avatar || '🙋🏻‍♂️',
-          photoUrl: localExisting.photoUrl || '',
-          bio: localExisting.bio || ''
-        };
-        if (Array.isArray(localExisting.friends)) {
-          friendsList = localExisting.friends;
-          localStorage.setItem('y40_friends', JSON.stringify(friendsList));
-        }
-        if (localExisting.routines) {
-          routines = localExisting.routines;
-          localStorage.setItem('y40_routines', JSON.stringify(routines));
-        }
-        if (localExisting.dailyHistory) {
-          dailyHistory = localExisting.dailyHistory;
-          localStorage.setItem('y40_daily_history', JSON.stringify(dailyHistory));
-        }
-        if (Array.isArray(localExisting.weeklyDiaries)) {
-          weeklyDiaries = localExisting.weeklyDiaries;
-          localStorage.setItem('y40_weekly_diaries', JSON.stringify(weeklyDiaries));
-        }
-        showToast(`🔓 '${nick}'님으로 로그인되었습니다!`);
-      } else {
-        currentMember = {
-          id: null,
-          dcUserId: remoteRes?.user?.id || null,
-          nickname: nick,
-          password: pw,
-          avatar: currentMember.avatar || '🙋🏻‍♂️',
-          photoUrl: currentMember.photoUrl || '',
-          bio: currentMember.bio || ''
-        };
-        showToast(`🎉 '${nick}' 고정닉으로 입장 완료!`);
-      }
-
-      if (shouldRemember) {
-        saveAccountToLocalRegistry();
-      }
-      persistCurrentMember();
-
-      submitBtn.textContent = '닉네임 · 비밀번호로 입장하기 🚀';
-      submitBtn.disabled = false;
-
-      closeDcLoginModal();
-      updateHeaderUI();
-      renderTodayRoutines();
-      renderReportAndDiary();
-      initRealtimeDmChannel();
-      await initRealtimeGroup();
-    }
-
-    async function enterAsGuest() {
-      const randomNum = Math.floor(100 + Math.random() * 900);
-      currentMember = {
-        id: null,
-        dcUserId: null,
-        nickname: `유동_${randomNum}`,
-        password: '',
-        avatar: '🙋🏻‍♂️',
-        photoUrl: '',
-        bio: ''
-      };
-      persistCurrentMember();
-      closeDcLoginModal();
-      updateHeaderUI();
-      renderTodayRoutines();
-      initRealtimeDmChannel();
-      await initRealtimeGroup();
-      showToast(`👋 '${currentMember.nickname}'(유동)으로 입장했습니다.`);
-    }
-
-    function persistCurrentMember() {
-      if (currentMember.id) localStorage.setItem('y40_member_id', currentMember.id);
-      else localStorage.removeItem('y40_member_id');
-      if (currentMember.dcUserId) localStorage.setItem('y40_dc_user_id', currentMember.dcUserId);
-      else localStorage.removeItem('y40_dc_user_id');
-      localStorage.setItem('y40_nickname', currentMember.nickname);
-      localStorage.setItem('y40_password', currentMember.password || '');
-      localStorage.setItem('y40_avatar', currentMember.avatar || '🙋🏻‍♂️');
-      localStorage.setItem('y40_photo_url', currentMember.photoUrl || '');
-      localStorage.setItem('y40_bio', currentMember.bio || '');
-    }
-
-    function saveAccountToLocalRegistry() {
-      if (!currentMember.nickname || !currentMember.password) return;
-      const savedAccounts = JSON.parse(localStorage.getItem('y40_accounts') || '{}');
-      savedAccounts[currentMember.nickname] = {
-        id: currentMember.id,
-        dcUserId: currentMember.dcUserId,
-        password: currentMember.password,
-        avatar: currentMember.avatar,
-        photoUrl: currentMember.photoUrl,
-        bio: currentMember.bio,
-        friends: friendsList,
-        routines,
-        dailyHistory,
-        weeklyDiaries
-      };
-      localStorage.setItem('y40_accounts', JSON.stringify(savedAccounts));
-      if (sb && currentMember.password) {
-        syncDcUserToSupabase(currentMember.nickname, currentMember.password, {
-          avatar: currentMember.avatar,
-          photoUrl: currentMember.photoUrl,
-          bio: currentMember.bio,
-          friends: friendsList,
-          routines
-        });
-      }
-    }
-
-    // ================= B. 프로필 수정 모달 =================
-    function openProfileModal() {
-      tempProfileAvatar = currentMember.avatar || '🙋🏻‍♂️';
-      tempProfilePhotoUrl = currentMember.photoUrl || '';
-      tempProfilePhotoFile = null;
-
-      document.getElementById('profile-nick-input').value = currentMember.nickname || '';
-      document.getElementById('profile-pw-input').value = currentMember.password || '';
-      document.getElementById('profile-bio-input').value = currentMember.bio || '';
-      refreshProfilePreviewCircle();
-
-      document.getElementById('profile-edit-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeProfileModal() {
-      document.getElementById('profile-edit-modal').classList.add('hidden');
-    }
-
-    function refreshProfilePreviewCircle() {
-      const circle = document.getElementById('profile-preview-circle');
-      const resetBtn = document.getElementById('reset-profile-photo-btn');
-      if (tempProfilePhotoUrl) {
-        circle.innerHTML = `<img src="${escapeHtml(tempProfilePhotoUrl)}" class="w-full h-full object-cover" />`;
-        resetBtn.classList.remove('hidden');
-      } else {
-        circle.innerHTML = escapeHtml(tempProfileAvatar);
-        resetBtn.classList.add('hidden');
-      }
-    }
-
-    function handleProfilePhotoSelect(event) {
-      const file = event.target.files[0];
-      if (!file) return;
-      tempProfilePhotoFile = file;
-      tempProfilePhotoUrl = URL.createObjectURL(file);
-      refreshProfilePreviewCircle();
-    }
-
-    function resetProfileToEmoji() {
-      tempProfilePhotoFile = null;
-      tempProfilePhotoUrl = '';
-      refreshProfilePreviewCircle();
-    }
-
-    function selectProfileEmoji(emoji) {
-      tempProfilePhotoFile = null;
-      tempProfilePhotoUrl = '';
-      tempProfileAvatar = emoji;
-      refreshProfilePreviewCircle();
-    }
-
-    function fileToCompressedDataUrl(file, maxSize = 240) {
-      return new Promise((resolve) => {
-        const reader = new FileReader();
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onload = () => {
-            const canvas = document.createElement('canvas');
-            let w = img.width;
-            let h = img.height;
-            if (w > h && w > maxSize) { h = Math.round((h * maxSize) / w); w = maxSize; }
-            else if (h >= w && h > maxSize) { w = Math.round((w * maxSize) / h); h = maxSize; }
-            canvas.width = w;
-            canvas.height = h;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, w, h);
-            resolve(canvas.toDataURL('image/jpeg', 0.8));
-          };
-          img.src = e.target.result;
-        };
-        reader.readAsDataURL(file);
-      });
-    }
-
-    async function saveProfileChanges() {
-      const newNick = document.getElementById('profile-nick-input').value.trim();
-      const newPw = document.getElementById('profile-pw-input').value.trim();
-      const newBio = document.getElementById('profile-bio-input').value.trim();
-
-      if (!newNick) { showToast('닉네임을 입력해 주세요!'); return; }
-
-      const btn = document.getElementById('save-profile-btn');
-      btn.textContent = '프로필 저장 중...';
-      btn.disabled = true;
-
-      let finalPhotoUrl = tempProfilePhotoUrl;
-      if (tempProfilePhotoFile) {
-        let uploaded = null;
-        if (sb) {
-          const fileExt = tempProfilePhotoFile.name.split('.').pop();
-          const fileName = `avatar_${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
-          const { error } = await sb.storage.from('routine-photos').upload(fileName, tempProfilePhotoFile);
-          if (!error) {
-            const { data } = sb.storage.from('routine-photos').getPublicUrl(fileName);
-            uploaded = data.publicUrl;
-          }
-        }
-        finalPhotoUrl = uploaded || await fileToCompressedDataUrl(tempProfilePhotoFile);
-      }
-
-      currentMember.nickname = newNick;
-      currentMember.password = newPw;
-      currentMember.avatar = tempProfileAvatar;
-      currentMember.photoUrl = finalPhotoUrl;
-      currentMember.bio = newBio;
-
-      persistCurrentMember();
-      saveAccountToLocalRegistry();
-
-      btn.textContent = '프로필 저장하기 ✅';
-      btn.disabled = false;
-
-      closeProfileModal();
-      updateHeaderUI();
-      initRealtimeDmChannel();
-      await syncMyMemberRecord();
-      await fetchGroupMembers();
-      showToast('✅ 프로필이 저장되었습니다!');
-    }
-
-    function switchAccountFromProfile() {
-      closeProfileModal();
-      openDcLoginModal(true);
-    }
-
-    // ================= C & D & E. 상대방 프로필 상세 보기, 친구 목록 & 실시간 1:1 메시지 =================
-    function isFriend(nickname) {
-      return friendsList.some(f => f.nickname === nickname);
-    }
-
-    function saveFriendsList() {
-      localStorage.setItem('y40_friends', JSON.stringify(friendsList));
-      updateHeaderUI();
-      saveAccountToLocalRegistry();
-    }
-
-    function openPeerProfileModal(memberIdOrNick) {
-      const target = membersList.find(m => String(m.id) === String(memberIdOrNick) || m.nickname === memberIdOrNick);
-      if (!target) return;
-
-      const isMe = target.id === currentMember.id || target.nickname === currentMember.nickname;
-      if (isMe) {
-        openProfileModal();
-        return;
-      }
-
-      selectedPeerMember = target;
-      const parsed = parseAvatarDisplay(target.avatar);
-      const avatarBox = document.getElementById('peer-modal-avatar-box');
-      const zoomHint = document.getElementById('peer-modal-zoom-hint');
-
-      if (parsed.isImage) {
-        avatarBox.innerHTML = `<img src="${escapeHtml(parsed.src)}" alt="${escapeHtml(target.nickname)}" class="w-full h-full object-cover" />`;
-        zoomHint.classList.remove('hidden');
-      } else {
-        avatarBox.textContent = parsed.emoji;
-        zoomHint.classList.add('hidden');
-      }
-
-      document.getElementById('peer-modal-nickname').textContent = target.nickname;
-      const cleanBio = (target.status_text || '').replace(/^💬\s*/, '');
-      document.getElementById('peer-modal-bio').textContent = cleanBio || '함께 루틴 실천 중! 🔥';
-
-      const pct = Number(target.progress) || 0;
-      document.getElementById('peer-modal-progress-text').textContent = `${pct}%`;
-      document.getElementById('peer-modal-progress-bar').style.width = `${pct}%`;
-
-      const recentFeed = liveFeeds.find(f => f.author === target.nickname && !f.isPrivate);
-      document.getElementById('peer-modal-recent-feed').textContent = recentFeed
-        ? `최근 활동: ${recentFeed.text} (${recentFeed.time})`
-        : '오늘 공유된 완료 기록이 아직 없습니다.';
-
-      refreshPeerFriendButton();
-      document.getElementById('peer-profile-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closePeerProfileModal() {
-      selectedPeerMember = null;
-      document.getElementById('peer-profile-modal').classList.add('hidden');
-    }
-
-    function refreshPeerFriendButton() {
-      if (!selectedPeerMember) return;
-      const btn = document.getElementById('peer-friend-toggle-btn');
-      if (isFriend(selectedPeerMember.nickname)) {
-        btn.textContent = '✅ 친구 (해제)';
-        btn.className = 'py-2.5 bg-slate-200 hover:bg-rose-100 text-slate-700 hover:text-rose-700 font-extrabold text-[11px] rounded-xl transition';
-      } else {
-        btn.textContent = '⭐ 친구 추가';
-        btn.className = 'py-2.5 bg-amber-400 hover:bg-amber-300 text-slate-900 font-extrabold text-[11px] rounded-xl shadow-2xs transition';
-      }
-    }
-
-    function toggleFriendFromModal() {
-      if (!selectedPeerMember) return;
-      const nick = selectedPeerMember.nickname;
-      if (isFriend(nick)) {
-        friendsList = friendsList.filter(f => f.nickname !== nick);
-        showToast(`🗑️ '${nick}'님을 친구 목록에서 해제했습니다.`);
-      } else {
-        friendsList.push({
-          nickname: nick,
-          avatar: selectedPeerMember.avatar || '🙋🏻‍♂️',
-          bio: selectedPeerMember.status_text || '',
-          addedAt: new Date().toISOString()
-        });
-        showToast(`⭐ '${nick}'님을 내 친구 목록에 추가했습니다!`);
-      }
-      saveFriendsList();
-      refreshPeerFriendButton();
-      renderGroupMembers();
-    }
-
-    function openDmFromPeerModal() {
-      if (!selectedPeerMember) return;
-      const nick = selectedPeerMember.nickname;
-      if (!isFriend(nick)) {
-        friendsList.push({
-          nickname: nick,
-          avatar: selectedPeerMember.avatar || '🙋🏻‍♂️',
-          bio: selectedPeerMember.status_text || '',
-          addedAt: new Date().toISOString()
-        });
-        saveFriendsList();
-        renderGroupMembers();
-      }
-      closePeerProfileModal();
-      openFriendsListModal();
-      openDmChatWithFriend(nick);
-    }
-
-    async function sendCheerFromPeerModal() {
-      if (!selectedPeerMember) return;
-      const peer = selectedPeerMember;
-      closePeerProfileModal();
-      const type = (Number(peer.progress) || 0) >= 67 ? 'cheer' : 'poke';
-      await triggerPeerAction(peer.id, peer.nickname, type);
-    }
-
-    function openFullImageViewer() {
-      if (!selectedPeerMember) return;
-      const parsed = parseAvatarDisplay(selectedPeerMember.avatar);
-      if (!parsed.isImage) return;
-      document.getElementById('full-image-target').src = parsed.src;
-      document.getElementById('full-image-viewer').classList.remove('hidden');
-    }
-
-    function closeFullImageViewer() {
-      document.getElementById('full-image-viewer').classList.add('hidden');
-    }
-
-    function openFriendsListModal() {
-      document.getElementById('unread-dm-badge').classList.add('hidden');
-      document.getElementById('friends-modal-code').textContent = currentGroup.code;
-      backToFriendsDirectory();
-      document.getElementById('friends-list-modal').classList.remove('hidden');
-      lucide.createIcons();
-    }
-
-    function closeFriendsListModal() {
-      activeDmPartner = null;
-      document.getElementById('friends-list-modal').classList.add('hidden');
-    }
-
-    function backToFriendsDirectory() {
-      activeDmPartner = null;
-      document.getElementById('friends-dm-view').classList.add('hidden');
-      document.getElementById('friends-directory-view').classList.remove('hidden');
-      renderFriendsListModal();
-    }
-
-    function renderFriendsListModal() {
-      const container = document.getElementById('friends-list-container');
-      document.getElementById('friends-modal-count').textContent = `${friendsList.length}명`;
-
-      if (friendsList.length === 0) {
-        container.innerHTML = `
-          <div class="text-center py-8 text-xs text-slate-400 space-y-1">
-            <p class="font-bold text-slate-500">아직 등록된 친구가 없습니다</p>
-            <p>팀원 프로필을 누르거나 위 입력창에 닉네임을 입력해 친구를 추가하고 1:1 메시지를 보내보세요!</p>
-          </div>
-        `;
-        return;
-      }
-
-      container.innerHTML = friendsList.map(f => {
-        const activeMember = membersList.find(m => m.nickname === f.nickname);
-        const liveAvatar = activeMember ? activeMember.avatar : f.avatar;
-        const msgs = dmMessages[f.nickname] || [];
-        const lastMsgText = msgs.length > 0
-          ? `💬 ${msgs[msgs.length - 1].text}`
-          : (activeMember ? `🟢 방 참여중 · ${activeMember.progress}%` : (f.bio || '1:1 메시지 가능'));
-        return `
-          <div class="p-2.5 rounded-2xl bg-slate-50 border border-slate-100 flex items-center justify-between gap-2">
-            <div class="flex items-center gap-2.5 min-w-0 flex-1">
-              ${renderAvatarBadgeHtml(liveAvatar, 'w-9 h-9 text-base')}
-              <div class="min-w-0">
-                <p class="text-xs font-extrabold text-slate-900 truncate">${escapeHtml(f.nickname)}</p>
-                <p class="text-[10px] text-slate-500 truncate">${escapeHtml(lastMsgText)}</p>
-              </div>
-            </div>
-            <div class="flex items-center gap-1 shrink-0">
-              <button onclick="openDmChatWithFriend('${escapeHtml(f.nickname)}')" class="px-2.5 py-1.5 bg-indigo-600 hover:bg-indigo-700 text-white text-[10px] font-extrabold rounded-lg transition">💬 메시지</button>
-              <button onclick="removeFriendByNickname('${escapeHtml(f.nickname)}')" class="p-1.5 text-slate-400 hover:text-rose-500 rounded-lg" title="친구 삭제">
-                <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
-              </button>
-            </div>
-          </div>
-        `;
-      }).join('');
-      lucide.createIcons();
-    }
-
-    function openDmChatWithFriend(partnerNick) {
-      activeDmPartner = partnerNick;
-      document.getElementById('dm-chat-partner-name').textContent = partnerNick;
-      document.getElementById('friends-directory-view').classList.add('hidden');
-      document.getElementById('friends-dm-view').classList.remove('hidden');
-      renderDmChatMessages();
-      lucide.createIcons();
-    }
-
-    function renderDmChatMessages() {
-      if (!activeDmPartner) return;
-      const box = document.getElementById('dm-chat-messages');
-      const msgs = dmMessages[activeDmPartner] || [];
-      const myNick = currentMember.nickname || '게스트';
-
-      if (msgs.length === 0) {
-        box.innerHTML = `<p class="text-center text-[11px] text-slate-400 py-12">첫 응원 메시지를 보내보세요! 👋</p>`;
-        return;
-      }
-
-      box.innerHTML = msgs.map(m => {
-        const isMe = m.sender === myNick;
-        return `
-          <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-            <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-snug ${isMe ? 'bg-indigo-600 text-white rounded-br-xs' : 'bg-white border border-slate-200 text-slate-800 rounded-bl-xs'}">
-              ${escapeHtml(m.text)}
-            </div>
-            <span class="text-[9px] text-slate-400 mt-0.5 px-1">${escapeHtml(m.time)}</span>
-          </div>
-        `;
-      }).join('');
-      box.scrollTop = box.scrollHeight;
-    }
-
-    function initRealtimeDmChannel() {
-      if (!sb || !currentMember.nickname || currentMember.nickname === '게스트') return;
-      if (dmChannel) sb.removeChannel(dmChannel);
-
-      dmChannel = sb.channel(`y40_dm_${currentMember.nickname}`);
-      dmChannel
-        .on('broadcast', { event: 'direct_msg' }, ({ payload }) => {
-          if (!payload || payload.to !== currentMember.nickname) return;
-          const sender = payload.from;
-          if (!isFriend(sender)) {
-            friendsList.push({
-              nickname: sender,
-              avatar: payload.avatar || '🙋🏻‍♂️',
-              bio: '',
-              addedAt: new Date().toISOString()
-            });
-            saveFriendsList();
-          }
-          if (!dmMessages[sender]) dmMessages[sender] = [];
-          dmMessages[sender].push({
-            sender,
-            text: payload.text,
-            time: payload.time
-          });
-          localStorage.setItem('y40_dm_messages', JSON.stringify(dmMessages));
-
-          if (activeDmPartner === sender) {
-            renderDmChatMessages();
-          } else {
-            document.getElementById('unread-dm-badge').classList.remove('hidden');
-            showToast(`💬 ${sender}: ${payload.text}`);
-          }
-        })
-        .subscribe();
-    }
-
-    async function sendDirectMessage(event) {
-      event.preventDefault();
-      if (!activeDmPartner) return;
-      const input = document.getElementById('dm-message-input');
-      const text = input.value.trim();
-      if (!text) return;
-
-      const myNick = currentMember.nickname || '게스트';
-      const timeStr = new Date().toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' });
-
-      if (!dmMessages[activeDmPartner]) dmMessages[activeDmPartner] = [];
-      dmMessages[activeDmPartner].push({
-        sender: myNick,
-        text,
-        time: timeStr
-      });
-      localStorage.setItem('y40_dm_messages', JSON.stringify(dmMessages));
-      input.value = '';
-      renderDmChatMessages();
-
-      if (sb) {
-        const targetCh = sb.channel(`y40_dm_${activeDmPartner}`);
-        targetCh.subscribe(async (status) => {
-          if (status === 'SUBSCRIBED') {
-            await targetCh.send({
-              type: 'broadcast',
-              event: 'direct_msg',
-              payload: {
-                from: myNick,
-                to: activeDmPartner,
-                avatar: getEncodedAvatarValue(),
-                text,
-                time: timeStr
-              }
-            });
-            sb.removeChannel(targetCh);
-          }
-        });
-      }
-    }
-
-    async function addFriendByNicknameInput() {
-      const input = document.getElementById('direct-add-friend-input');
-      const nick = input.value.trim();
-      if (!nick) { showToast('추가할 친구 닉네임을 입력해 주세요!'); return; }
-      if (nick === currentMember.nickname) { showToast('본인은 친구로 추가할 수 없습니다.'); return; }
-      if (isFriend(nick)) { showToast('이미 친구 목록에 등록된 사용자입니다.'); return; }
-
-      let foundAvatar = '🙋🏻‍♂️';
-      let foundBio = '';
-
-      const inRoom = membersList.find(m => m.nickname === nick);
-      if (inRoom) {
-        foundAvatar = inRoom.avatar || '🙋🏻‍♂️';
-        foundBio = inRoom.status_text || '';
-      } else if (sb) {
-        const { data: dcUser } = await sb.from('dc_users').select('*').eq('nickname', nick).maybeSingle();
-        if (dcUser) {
-          foundAvatar = dcUser.photo_url ? `IMG:${dcUser.photo_url}` : (dcUser.avatar || '🙋🏻‍♂️');
-          foundBio = dcUser.bio || '';
-        }
-      }
-
-      friendsList.push({
-        nickname: nick,
-        avatar: foundAvatar,
-        bio: foundBio,
-        addedAt: new Date().toISOString()
-      });
-      input.value = '';
-      saveFriendsList();
-      renderFriendsListModal();
-      renderGroupMembers();
-      showToast(`⭐ '${nick}'님이 친구 목록에 추가되었습니다!`);
-    }
-
-    function removeFriendByNickname(nick) {
-      friendsList = friendsList.filter(f => f.nickname !== nick);
-      saveFriendsList();
-      renderFriendsListModal();
-      renderGroupMembers();
-      showToast(`🗑️ '${nick}'님을 친구 목록에서 삭제했습니다.`);
-    }
-
-    // ================= 0. 나만의 루틴 직접 추가 / 수정 / 삭제 =================
-    function openRoutineFormModal(editId = null) {
-      if (!editId && routines.length >= 5) {
-        showToast('핵심 루틴은 최대 5개까지 등록할 수 있습니다.');
-        return;
-      }
-      editingRoutineId = editId;
-      const badge = document.getElementById('routine-form-badge');
-      const titleInput = document.getElementById('routine-title-input');
-      const timeInput = document.getElementById('routine-time-input');
-      const emojiInput = document.getElementById('routine-emoji-input');
-
-      if (editId) {
-        const target = routines.find(r => r.id === editId);
-        if (!target) return;
-        badge.textContent = '✏️ 내 루틴 수정하기';
-        const firstSpace = target.title.indexOf(' ');
-        const possibleEmoji = firstSpace > 0 ? target.title.slice(0, firstSpace) : '';
-        const hasOption = Array.from(emojiInput.options).some(opt => opt.value === possibleEmoji);
-        if (hasOption) {
-          emojiInput.value = possibleEmoji;
-          titleInput.value = target.title.slice(firstSpace + 1);
-        } else {
-          emojiInput.value = '📚';
-          titleInput.value = target.title;
-        }
-        timeInput.value = target.time || '09:00';
-      } else {
-        badge.textContent = '✨ 나만의 루틴 만들기';
-        emojiInput.value = '📚';
-        titleInput.value = '';
-        timeInput.value = '09:00';
-      }
-      document.getElementById('routine-form-modal').classList.remove('hidden');
-      setTimeout(() => titleInput.focus(), 50);
-    }
-
-    function closeRoutineFormModal() {
-      editingRoutineId = null;
-      document.getElementById('routine-form-modal').classList.add('hidden');
-    }
-
-    function saveCustomRoutine() {
-      const emoji = document.getElementById('routine-emoji-input').value;
-      const rawTitle = document.getElementById('routine-title-input').value.trim();
-      const time = document.getElementById('routine-time-input').value || '09:00';
-
-      if (!rawTitle) {
-        showToast('루틴 이름을 입력해 주세요!');
-        return;
-      }
-
-      const fullTitle = `${emoji} ${rawTitle}`;
-
-      if (editingRoutineId) {
-        const idx = routines.findIndex(r => r.id === editingRoutineId);
-        if (idx !== -1) {
-          routines[idx] = { ...routines[idx], title: fullTitle, time, type: 'check' };
-        }
-        showToast('✏️ 루틴이 수정되었습니다.');
-      } else {
-        routines.push({
-          id: Date.now(),
-          title: fullTitle,
-          time,
-          type: 'check',
-          completed: false,
-          restProtected: false,
-          streak: 1
-        });
-        showToast(`✅ '${rawTitle}' 루틴이 추가되었습니다!`);
-      }
-
-      localStorage.setItem('y40_routines', JSON.stringify(routines));
-      saveAccountToLocalRegistry();
-      closeRoutineFormModal();
-      renderTodayRoutines();
-    }
-
-    function deleteCustomRoutine(id) {
-      if (routines.length <= 1) {
-        showToast('최소 1개 이상의 루틴은 유지해야 합니다.');
-        return;
-      }
-      routines = routines.filter(r => r.id !== id);
-      localStorage.setItem('y40_routines', JSON.stringify(routines));
-      saveAccountToLocalRegistry();
-      renderTodayRoutines();
-      showToast('🗑️ 루틴이 삭제되었습니다.');
-    }
-
-    // ================= 1. 실시간 소그룹 초기화 및 구독 (숫자 6자리 전용 코드) =================
-    async function initRealtimeGroup() {
-      updateHeaderUI();
-
-      if (!sb) {
-        document.getElementById('db-status-badge').textContent = '● LOCAL';
-        document.getElementById('db-status-badge').className = 'text-[10px] font-extrabold text-amber-600';
-        const bioPrefix = currentMember.bio ? `"${currentMember.bio}" · ` : '';
-        membersList = [{
-          id: 'local-me',
-          nickname: currentMember.nickname,
-          avatar: getEncodedAvatarValue(),
-          progress: calcMyProgress().pct,
-          status_text: `${bioPrefix}${calcMyProgress().done}/${calcMyProgress().total} 완료`
-        }];
-        renderGroupMembers();
-        return;
-      }
-
-      let { data: groupData } = await sb.from('groups').select('*').eq('invite_code', currentGroup.code).maybeSingle();
-      if (!groupData) {
-        const { data: created } = await sb.from('groups').insert([{ name: currentGroup.name, invite_code: currentGroup.code }]).select().single();
-        groupData = created;
-      }
-      if (groupData) {
-        currentGroup.id = groupData.id;
-        currentGroup.name = groupData.name;
-        currentGroup.code = groupData.invite_code;
-        localStorage.setItem('y40_group_id', currentGroup.id);
-        localStorage.setItem('y40_group_name', currentGroup.name);
-        localStorage.setItem('y40_invite_code', currentGroup.code);
-        updateHeaderUI();
-      }
-
-      await syncMyMemberRecord();
-      await fetchGroupMembers();
-      await fetchGroupFeeds();
-
-      sb.channel(`room-${currentGroup.id}`)
-        .on('postgres_changes', { event: '*', schema: 'public', table: 'group_members', filter: `group_id=eq.${currentGroup.id}` }, payload => {
-          fetchGroupMembers();
-          if (payload.eventType === 'INSERT' && payload.new.id !== currentMember.id) {
-            showToast(`🎉 새로운 멤버 '${payload.new.nickname}'님이 초대코드로 입장했습니다!`);
-          }
-        })
-        .on('postgres_changes', { event: 'INSERT', schema: 'public', table: 'feeds', filter: `group_id=eq.${currentGroup.id}` }, payload => {
-          fetchGroupFeeds();
-          if (payload.new.author_name !== currentMember.nickname) {
-            showToast(`🔔 ${payload.new.author_name}: ${payload.new.content}`);
-          }
-        })
-        .subscribe();
-    }
-
-    async function syncMyMemberRecord() {
-      const { pct, done, total } = calcMyProgress();
-      const bioPrefix = currentMember.bio ? `💬 ${currentMember.bio} · ` : '';
-      const statusText = `${bioPrefix}${done}/${total} 루틴 완료`;
-      const encodedAvatar = getEncodedAvatarValue();
-
-      if (!sb || !currentGroup.id) {
-        membersList = [{
-          id: 'local-me',
-          nickname: currentMember.nickname,
-          avatar: encodedAvatar,
-          progress: pct,
-          status_text: statusText
-        }];
-        renderGroupMembers();
-        return;
-      }
-
-      if (currentMember.id) {
-        const { data } = await sb.from('group_members').update({
-          group_id: currentGroup.id,
-          nickname: currentMember.nickname,
-          avatar: encodedAvatar,
-          progress: pct,
-          completed_count: done,
-          total_count: total,
-          status_text: statusText,
-          updated_at: new Date().toISOString()
-        }).eq('id', currentMember.id).select().maybeSingle();
-
-        if (data) return;
-      }
-
-      const { data: inserted } = await sb.from('group_members').insert([{
-        group_id: currentGroup.id,
-        nickname: currentMember.nickname,
-        avatar: encodedAvatar,
-        progress: pct,
-        completed_count: done,
-        total_count: total,
-        status_text: statusText
-      }]).select().single();
-
-      if (inserted) {
-        currentMember.id = inserted.id;
-        localStorage.setItem('y40_member_id', inserted.id);
-        saveAccountToLocalRegistry();
-      }
-    }
-
-    async function fetchGroupMembers() {
-      if (!sb || !currentGroup.id) return;
-      const { data } = await sb.from('group_members').select('*').eq('group_id', currentGroup.id).order('created_at', { ascending: true });
-      if (data) {
-        membersList = data;
-        renderGroupMembers();
-      }
-    }
-
-    async function fetchGroupFeeds() {
-      if (!sb || !currentGroup.id) return;
-      const { data } = await sb.from('feeds').select('*').eq('group_id', currentGroup.id).order('created_at', { ascending: false }).limit(25);
-      if (data) {
-        liveFeeds = data.map(f => ({
-          id: f.id,
-          author: f.author_name,
-          text: f.content,
-          photoUrl: f.photo_url,
-          time: new Date(f.created_at).toLocaleTimeString('ko-KR', { hour: '2-digit', minute: '2-digit' }),
-          isPrivate: f.is_private
-        }));
-        renderLiveFeeds();
-      }
-    }
-
-    // ================= 2. 숫자 6자리 초대코드 생성 & 방 이동 =================
-    function openInviteJoinModal() {
-      document.getElementById('modal-current-code').textContent = currentGroup.code;
-      document.getElementById('join-code-input').value = '';
-      document.getElementById('invite-join-modal').classList.remove('hidden');
-    }
-
-    function closeInviteJoinModal() {
-      document.getElementById('invite-join-modal').classList.add('hidden');
-    }
-
-    async function createNewGroupRoom() {
-      const randomCode = generateNumeric6Code();
-      currentGroup.code = randomCode;
-      currentGroup.name = `소그룹 (${randomCode})`;
-      currentMember.id = null;
-      localStorage.removeItem('y40_member_id');
-      localStorage.setItem('y40_invite_code', randomCode);
-      localStorage.setItem('y40_group_name', currentGroup.name);
-
-      if (sb) {
-        const { data } = await sb.from('groups').insert([{ name: currentGroup.name, invite_code: randomCode }]).select().single();
-        if (data) currentGroup.id = data.id;
-        await initRealtimeGroup();
-      } else {
-        updateHeaderUI();
-      }
-      document.getElementById('modal-current-code').textContent = randomCode;
-      showToast(`✨ 새 소그룹 방과 숫자 6자리 코드(${randomCode})가 생성되었습니다!`);
-    }
-
-    async function joinGroupWithCode(overrideCode = null) {
-      const rawInput = overrideCode ?? document.getElementById('join-code-input').value;
-      const code = normalize6DigitCode(rawInput);
-      if (!code) {
-        showToast('숫자 6자리 초대코드를 정확히 입력해 주세요!');
-        return;
-      }
-
-      currentMember.id = null;
-      localStorage.removeItem('y40_member_id');
-      currentGroup.code = code;
-      localStorage.setItem('y40_invite_code', code);
-
-      closeInviteJoinModal();
-
-      if (!sb) {
-        currentGroup.name = `소그룹 (${code})`;
-        updateHeaderUI();
-        showToast(`⚠️ 로컬 모드에서 방 코드(${code})로 전환되었습니다.`);
-        return;
-      }
-
-      let { data: targetGroup } = await sb.from('groups').select('*').eq('invite_code', code).maybeSingle();
-      if (!targetGroup) {
-        const { data: created } = await sb.from('groups').insert([{ name: `소그룹 (${code})`, invite_code: code }]).select().single();
-        targetGroup = created;
-      }
-
-      if (targetGroup) {
-        currentGroup.id = targetGroup.id;
-        currentGroup.name = targetGroup.name;
-        localStorage.setItem('y40_group_id', targetGroup.id);
-        localStorage.setItem('y40_group_name', targetGroup.name);
-      }
-
-      await initRealtimeGroup();
-      await pushFeedToBackend({
-        author: currentMember.nickname,
-        text: `초대코드(${code})로 소그룹에 합류했습니다! 👋`,
-        isPrivate: false
-      });
-      showToast(`🎉 '${currentMember.nickname}'님으로 [${currentGroup.name}]에 입장 완료!`);
-    }
-
-    function copyInviteInfo() {
-      const baseUrl = window.location.origin + window.location.pathname;
-      const inviteUrl = `${baseUrl}?code=${currentGroup.code}`;
-      const shareText = `[영포티루틴 초대]
-우리 소그룹 루틴방에 함께해요!
-링크: ${inviteUrl}
-초대코드: ${currentGroup.code}`;
-      navigator.clipboard?.writeText(shareText);
-      showToast(`🔗 초대 링크와 숫자 코드(${currentGroup.code})가 복사되었습니다!`);
-    }
-
-    function updateHeaderUI() {
-      document.getElementById('header-group-name').textContent = currentGroup.name;
-      document.getElementById('header-invite-code').textContent = `초대코드: ${currentGroup.code}`;
-      document.getElementById('header-nickname-text').textContent = currentMember.nickname || '게스트';
-      document.getElementById('header-friend-count').textContent = String(friendsList.length);
-
-      const avatarBox = document.getElementById('header-avatar-box');
-      if (currentMember.photoUrl) {
-        avatarBox.innerHTML = `<img src="${escapeHtml(currentMember.photoUrl)}" class="w-full h-full object-cover" />`;
-      } else {
-        avatarBox.textContent = currentMember.avatar || '🙋🏻‍♂️';
-      }
-    }
-
-    // ================= 3. 루틴 & 멤버 렌더링 + 실제 달성률 히스토리 누적 =================
-    function calcMyProgress() {
-      const total = routines.length;
-      const done = routines.filter(r => r.completed).length;
-      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
-      return { pct, done, total };
-    }
-
-    function recordTodayProgressSnapshot() {
-      const today = getTodayStr();
-      const { pct, done, total } = calcMyProgress();
-      if (total > 0) {
-        dailyHistory[today] = { done, total, pct };
-      } else {
-        delete dailyHistory[today];
-      }
-      localStorage.setItem('y40_daily_history', JSON.stringify(dailyHistory));
-      saveAccountToLocalRegistry();
-    }
-
-    function renderTodayRoutines() {
-      const container = document.getElementById('my-routines-list');
-      container.innerHTML = '';
-      document.getElementById('coupon-count-text').textContent = restCoupons;
-      document.getElementById('routine-count-pill').textContent = `${routines.length}/5개`;
-
-      routines.forEach(r => {
-        const card = document.createElement('div');
-        card.className = `p-3.5 rounded-2xl border transition flex items-center justify-between gap-2 ${
-          r.completed ? 'bg-indigo-50/40 border-indigo-200/80' : 'bg-white border-slate-100 shadow-xs'
-        }`;
-
-        let actionHtml = '';
-        if (r.restProtected) {
-          actionHtml = `<span class="text-[11px] font-extrabold bg-amber-100 text-amber-800 px-2.5 py-1.5 rounded-xl">🎫 쉬는 날 보호</span>`;
-        } else if (r.completed) {
-          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-indigo-600 text-white text-xs font-bold px-3 py-1.5 rounded-xl shadow-2xs active:scale-95 transition"><i data-lucide="check" class="w-3.5 h-3.5"></i> 완료</button>`;
-        } else {
-          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-slate-100 hover:bg-indigo-50 text-slate-700 border border-slate-200 text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition"><span>☑️</span> 체크</button>`;
-        }
-
-        card.innerHTML = `
-          <div class="flex items-center gap-2.5 min-w-0 flex-1">
-            <button onclick="toggleCheckRoutine(${r.id})" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${r.completed ? 'bg-indigo-600 text-white' : 'border-2 border-slate-300'}">
-              ${r.completed ? '<i data-lucide="check" class="w-3.5 h-3.5"></i>' : ''}
-            </button>
-            <div class="min-w-0 flex-1">
-              <p class="text-xs font-extrabold truncate ${r.completed ? 'line-through text-slate-400' : 'text-slate-800'}">${escapeHtml(r.title)}</p>
-              <div class="flex items-center gap-2 mt-1 text-[11px] text-slate-400">
-                <span>⏰ ${escapeHtml(r.time)}</span>
-                <span>·</span>
-                <span class="text-indigo-600 font-bold">🔥 ${r.streak}일</span>
-                <button onclick="openRoutineFormModal(${r.id})" class="text-slate-400 hover:text-indigo-600 ml-1" title="수정"><i data-lucide="pencil" class="w-3 h-3"></i></button>
-                <button onclick="deleteCustomRoutine(${r.id})" class="text-slate-400 hover:text-rose-500" title="삭제"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
-              </div>
-            </div>
-          </div>
-          <div class="shrink-0">${actionHtml}</div>
-        `;
-        container.appendChild(card);
-      });
-
-      const { pct, done, total } = calcMyProgress();
-      document.getElementById('my-progress-label').textContent = `${pct}% (${done}/${total} 완료)`;
-      document.getElementById('my-progress-bar').style.width = `${pct}%`;
-
-      recordTodayProgressSnapshot();
-      renderReportAndDiary();
-      syncMyMemberRecord();
-      lucide.createIcons();
-    }
-
-    function renderGroupMembers() {
-      const container = document.getElementById('group-members-list');
-      document.getElementById('group-member-count-badge').textContent = `${membersList.length}명 실시간 참여중`;
-      container.innerHTML = '';
-
-      const avgPct = membersList.length === 0
-        ? 0
-        : Math.round(membersList.reduce((acc, m) => acc + (Number(m.progress) || 0), 0) / membersList.length);
-      document.getElementById('group-avg-label').textContent = `${avgPct}%`;
-      document.getElementById('group-avg-bar').style.width = `${avgPct}%`;
-
-      membersList.forEach(m => {
-        const isMe = m.id === currentMember.id || m.nickname === currentMember.nickname;
-        const isHigh = m.progress >= 67;
-        const friendMark = !isMe && isFriend(m.nickname) ? '<span class="text-[10px] font-extrabold text-amber-600">⭐친구</span>' : '';
-        const card = document.createElement('div');
-        card.id = `peer-card-${m.id}`;
-        card.className = `p-3 rounded-xl border space-y-2 transition ${isMe ? 'bg-indigo-50/70 border-indigo-200/80' : 'bg-slate-50 border-slate-100'}`;
-        card.innerHTML = `
-          <div class="flex items-center justify-between gap-2">
-            <div onclick="openPeerProfileModal('${escapeHtml(m.id)}')" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer group">
-              ${renderAvatarBadgeHtml(m.avatar, 'w-8 h-8 text-base')}
-              <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-xs font-extrabold text-slate-900 group-hover:text-indigo-600 truncate transition">${escapeHtml(m.nickname)} ${isMe ? '(나)' : ''}</span>
-                  ${friendMark}
-                  <span class="text-[10px] font-bold px-1.5 py-0.2 rounded shrink-0 ${isMe ? 'bg-indigo-600 text-white' : 'bg-slate-200 text-slate-700'}">${m.progress}%</span>
-                </div>
-                <p class="text-[11px] text-slate-500 truncate">${escapeHtml(m.status_text || '')}</p>
-              </div>
-            </div>
-            <div class="shrink-0">
-              ${isMe
-                ? `<button onclick="openProfileModal()" class="text-[11px] font-bold text-indigo-700 hover:bg-indigo-50 bg-white px-2.5 py-1 rounded-lg border border-indigo-100 transition">프로필 수정</button>`
-                : isHigh
-                  ? `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'cheer')" class="px-2.5 py-1.5 bg-indigo-100 hover:bg-indigo-200 text-indigo-700 text-[11px] font-extrabold rounded-xl transition">👏 응원</button>`
-                  : `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'poke')" class="px-2.5 py-1.5 bg-violet-100 hover:bg-violet-200 text-violet-700 text-[11px] font-extrabold rounded-xl transition">👉 찌르기</button>`
-              }
-            </div>
-          </div>
-          <div class="w-full h-1.5 bg-slate-200 rounded-full overflow-hidden">
-            <div class="h-full ${m.progress === 100 ? 'bg-indigo-600' : 'bg-violet-500'} rounded-full transition-all duration-500" style="width: ${m.progress}%;"></div>
-          </div>
-        `;
-        container.appendChild(card);
-      });
-    }
-
-    function renderLiveFeeds() {
-      const list = document.getElementById('live-feed-list');
-      list.innerHTML = '';
-      liveFeeds.forEach(f => {
-        const item = document.createElement('div');
-        item.className = `p-2.5 rounded-xl text-xs space-y-1.5 ${f.isPrivate ? 'bg-violet-50/80 border border-violet-100' : 'bg-slate-50'}`;
-        item.innerHTML = `
-          <div class="flex items-start justify-between gap-2">
-            <div class="text-slate-700 leading-snug">
-              ${f.isPrivate ? '<span class="inline-block text-[10px] font-extrabold bg-violet-600 text-white px-1.5 py-0.2 rounded mr-1">🔒 나만 보기</span>' : ''}
-              <strong onclick="openPeerProfileModal('${escapeHtml(f.author)}')" class="font-extrabold text-slate-900 hover:text-indigo-600 cursor-pointer">${escapeHtml(f.author)}</strong> · ${escapeHtml(f.text)}
-            </div>
-            <span class="text-[10px] text-slate-400 shrink-0">${escapeHtml(f.time)}</span>
-          </div>
-          ${f.photoUrl ? `<img src="${escapeHtml(f.photoUrl)}" class="w-full h-36 object-cover rounded-lg border border-slate-200" />` : ''}
-        `;
-        list.appendChild(item);
-      });
-    }
-
-    async function pushFeedToBackend(feedObj) {
-      if (sb && currentGroup.id) {
-        await sb.from('feeds').insert([{
-          group_id: currentGroup.id,
-          author_name: feedObj.author,
-          content: feedObj.text,
-          photo_url: feedObj.photoUrl || null,
-          is_private: feedObj.isPrivate || false
-        }]);
-      } else {
-        liveFeeds.unshift({ ...feedObj, id: Date.now(), time: '방금 전' });
-        renderLiveFeeds();
-      }
-    }
-
-    // ================= 4. 루틴 체크 & 상호작용 =================
-    async function toggleCheckRoutine(id) {
-      const target = routines.find(r => r.id === id);
-      if (!target) return;
-      if (target.restProtected) { showToast('🎫 쉬는 날 쿠폰이 적용된 루틴입니다.'); return; }
-      target.completed = !target.completed;
-      if (target.completed) {
-        target.streak += 1;
-        await pushFeedToBackend({ author: currentMember.nickname, text: `[${target.title}] 완료! ☑️`, isPrivate: false });
-        showToast(`✅ '${target.title}' 완료!`);
-      }
-      localStorage.setItem('y40_routines', JSON.stringify(routines));
-      renderTodayRoutines();
-    }
-
-    async function triggerPeerAction(peerId, name, type) {
-      const el = document.getElementById(`peer-card-${peerId}`);
-      if (el) { el.classList.remove('animate-poke'); void el.offsetWidth; el.classList.add('animate-poke'); }
-      const text = type === 'poke' ? `${name}님에게 찌르기 알림을 보냈습니다! 👉` : `${name}님에게 응원 박수를 보냈습니다! 👏`;
-      showToast(text);
-      await pushFeedToBackend({ author: currentMember.nickname, text, isPrivate: false });
-    }
-
-    function toggleDiaryPrivacy() {
-      isDiaryPrivate = !isDiaryPrivate;
-      const btn = document.getElementById('diary-privacy-toggle');
-      const txt = document.getElementById('diary-privacy-text');
-      btn.className = isDiaryPrivate ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-violet-600 text-white transition flex items-center gap-1' : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 transition flex items-center gap-1';
-      txt.textContent = isDiaryPrivate ? '나만 보기 🔒' : '그룹 공유';
-    }
-    function selectQuickMood(emoji, btn) { selectedQuickMood = emoji; document.querySelectorAll('.quick-mood-btn').forEach(b => b.className = 'quick-mood-btn p-1 rounded-lg opacity-60'); btn.className = 'quick-mood-btn p-1 rounded-lg bg-white shadow-2xs ring-1 ring-indigo-500'; }
-    async function submitQuickDiary() {
-      const input = document.getElementById('today-diary-input');
-      const val = input.value.trim();
-      if (!val) return;
-      await pushFeedToBackend({ author: currentMember.nickname, text: `${selectedQuickMood} 오늘의 한 줄 일기: "${val}"`, isPrivate: isDiaryPrivate });
-      input.value = '';
-      showToast(isDiaryPrivate ? '🔒 나만 보기 다이어리에 기록되었습니다.' : '✨ 소그룹 피드에 공유되었습니다.');
-    }
-
-    function openRestCouponModal() {
-      if (restCoupons <= 0) { showToast('잔여 쉬는 날 쿠폰이 없습니다.'); return; }
-      const list = document.getElementById('coupon-routine-choices');
-      list.innerHTML = '';
-      routines.forEach(r => {
-        const btn = document.createElement('button');
-        btn.disabled = r.completed;
-        btn.className = `w-full p-3 rounded-xl border text-left flex items-center justify-between ${r.completed ? 'bg-slate-50 text-slate-400' : 'bg-amber-50/50 border-amber-200 text-slate-800'}`;
-        btn.innerHTML = `<span class="text-xs font-bold truncate">${escapeHtml(r.title)}</span><span class="text-[11px] font-extrabold">${r.completed ? '완료됨' : '쿠폰 적용 →'}</span>`;
-        if (!r.completed) btn.onclick = async () => {
-          restCoupons--; r.completed = true; r.restProtected = true;
-          localStorage.setItem('y40_coupons', String(restCoupons));
-          localStorage.setItem('y40_routines', JSON.stringify(routines));
-          await pushFeedToBackend({ author: currentMember.nickname, text: `🎫 [${r.title}]에 쉬는 날 쿠폰을 사용했습니다.`, isPrivate: false });
-          renderTodayRoutines(); closeRestCouponModal();
-        };
-        list.appendChild(btn);
-      });
-      document.getElementById('coupon-modal').classList.remove('hidden');
-    }
-    function closeRestCouponModal() { document.getElementById('coupon-modal').classList.add('hidden'); }
-
-    // ================= 5. 탐색·설계 탭 =================
-    function renderMarketList(cat = 'all') {
-      const container = document.getElementById('market-list-container');
-      const items = cat === 'all' ? marketItems : marketItems.filter(m => m.category === cat);
-      container.innerHTML = items.map(item => `
-        <div class="bg-white rounded-2xl p-4 shadow-xs border border-slate-100 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold bg-indigo-50 text-indigo-700 px-2.5 py-0.5 rounded-full">${item.badge}</span>
-            <span class="text-xs font-extrabold text-violet-600">평균 달성률 ${item.rate}</span>
-          </div>
-          <h3 class="text-sm font-extrabold text-slate-900">${item.title}</h3>
-          <div class="bg-slate-50 rounded-xl p-2.5 space-y-1">${item.preview.map(p => `<p class="text-xs text-slate-700">• ${p}</p>`).join('')}</div>
-          <button onclick="importRoutineToToday('${item.id}')" class="w-full py-2 bg-indigo-600 text-white text-xs font-extrabold rounded-xl">내 루틴에 추가하기</button>
-        </div>
-      `).join('');
-    }
-    function filterMarket(cat) {
-      document.querySelectorAll('.market-cat-btn').forEach(btn => {
-        btn.className = btn.dataset.cat === cat
-          ? 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-indigo-600 text-white shrink-0 transition'
-          : 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-slate-600 border border-slate-200 shrink-0 transition';
-      });
-      renderMarketList(cat);
-    }
-    function importRoutineToToday(id) {
-      if (routines.length >= 5) {
-        showToast('핵심 루틴은 최대 5개까지 등록할 수 있습니다.');
-        return;
-      }
-      const item = marketItems.find(m => m.id === id);
-      if (!item) return;
-      const newObj = { id: Date.now(), title: item.importTask.title, time: item.importTask.time, type: 'check', completed: false, restProtected: false, streak: 1 };
-      routines.push(newObj);
-      localStorage.setItem('y40_routines', JSON.stringify(routines));
-      renderTodayRoutines();
-      switchTab('today');
-      showToast(`📥 '${item.importTask.title}' 루틴이 추가되었습니다!`);
-    }
-
-    let customSelection = { goal: '학업/자격증', level: '입문', pattern: '아침형' }, generatedDrafts = [];
-    function selectDesignOption(key, value, btn) {
-      customSelection[key] = value;
-      const cls = key === 'goal' ? '.design-goal-btn' : key === 'level' ? '.design-level-btn' : '.design-pattern-btn';
-      document.querySelectorAll(cls).forEach(b => b.className = b.className.replace('border-2 border-indigo-600 bg-indigo-50 text-indigo-700', 'border border-slate-200 bg-white text-slate-600'));
-      btn.className = btn.className.replace('border border-slate-200 bg-white text-slate-600', 'border-2 border-indigo-600 bg-indigo-50 text-indigo-700');
-    }
-    function generateCustomDrafts() {
-      const { goal, level, pattern } = customSelection;
-      const baseTime = pattern === '아침형' ? '07:30' : pattern === '올빼미형' ? '22:00' : '15:00';
-      const duration = level === '입문' ? '15분' : level === '보통' ? '30분' : '50분';
-      generatedDrafts = [
-        { title: `🎯 ${pattern} ${goal} 핵심 ${duration} 집중`, time: baseTime, type: 'check' },
-        { title: '📝 오늘 실천 한 줄 기록 남기기', time: '21:30', type: 'check' }
-      ];
-      document.getElementById('draft-summary-tag').textContent = `${goal} · ${level} · ${pattern}`;
-      document.getElementById('generated-draft-items').innerHTML = generatedDrafts.map((d, i) => `<div class="bg-white p-2.5 rounded-xl border border-slate-200 font-bold text-slate-800">${i + 1}. ${d.title} (${d.time})</div>`).join('');
-      document.getElementById('custom-draft-result').classList.remove('hidden');
-    }
-    function confirmCustomDrafts() {
-      const remainingSlots = 5 - routines.length;
-      if (remainingSlots <= 0) {
-        showToast('핵심 루틴이 이미 5개 꽉 찼습니다. 기존 루틴을 정리한 뒤 추가해 주세요.');
-        return;
-      }
-      const toAdd = generatedDrafts.slice(0, remainingSlots).map((d, i) => ({
-        id: Date.now() + i,
-        title: d.title,
-        time: d.time,
-        type: 'check',
-        completed: false,
-        restProtected: false,
-        streak: 1
-      }));
-      routines = [...routines, ...toAdd];
-      localStorage.setItem('y40_routines', JSON.stringify(routines));
-      renderTodayRoutines();
-      switchTab('today');
-      showToast('✅ 맞춤 추천 루틴이 오늘 목록에 추가되었습니다!');
-    }
-
-    // ================= 6. 리포트·일기 탭 (실제 달성률 그래프 + 28일 잔디 + 주간 다이어리 누적 저장) =================
-    let selectedWeeklyMood = '🥳 뿌듯함';
-    function selectReportMood(mood, btn) {
-      selectedWeeklyMood = mood;
-      document.querySelectorAll('.report-mood-btn').forEach(b => b.className = 'report-mood-btn px-2.5 py-1 rounded-lg bg-slate-100 text-slate-600 text-xs font-bold');
-      btn.className = 'report-mood-btn px-2.5 py-1 rounded-lg bg-indigo-100 text-indigo-700 text-xs font-bold';
-    }
-
-    function saveWeeklyDiary() {
-      const titleInput = document.getElementById('weekly-diary-title');
-      const textArea = document.getElementById('weekly-diary-textarea');
-      const title = titleInput.value.trim();
-      const text = textArea.value.trim();
-      if (!text) {
-        showToast('회고 일기 내용을 입력해 주세요!');
-        return;
-      }
-
-      const today = getTodayStr();
-      const { pct } = calcMyProgress();
-      const newEntry = {
-        id: Date.now(),
-        date: today,
-        weekLabel: getWeekLabel(today),
-        mood: selectedWeeklyMood,
-        title: title || `${getWeekLabel(today)} 회고 기록`,
-        content: text,
-        rate: pct
-      };
-
-      weeklyDiaries.unshift(newEntry);
-      localStorage.setItem('y40_weekly_diaries', JSON.stringify(weeklyDiaries));
-      saveAccountToLocalRegistry();
-
-      titleInput.value = '';
-      textArea.value = '';
-      renderReportAndDiary();
-      showToast('📔 주간 디지털 다이어리가 누적 저장되었습니다!');
-    }
-
-    function deleteWeeklyDiary(id) {
-      weeklyDiaries = weeklyDiaries.filter(d => d.id !== id);
-      localStorage.setItem('y40_weekly_diaries', JSON.stringify(weeklyDiaries));
-      saveAccountToLocalRegistry();
-      renderReportAndDiary();
-      showToast('🗑️ 다이어리 기록이 삭제되었습니다.');
-    }
-
-    function renderReportAndDiary() {
-      const today = getTodayStr();
-      const weekBadge = document.getElementById('diary-week-badge');
-      if (weekBadge) weekBadge.textContent = `${getWeekLabel(today)} · ${today}`;
-
-      // 1) 상단 실제 통계 3칸
-      const recordedDates = Object.keys(dailyHistory).sort();
-      let overallAvg = 0;
-      if (recordedDates.length > 0) {
-        const sum = recordedDates.reduce((acc, k) => acc + (Number(dailyHistory[k].pct) || 0), 0);
-        overallAvg = Math.round(sum / recordedDates.length);
-      }
-
-      let streakDays = 0;
-      const cursor = new Date();
-      for (let i = 0; i < 365; i++) {
-        const key = `${cursor.getFullYear()}-${String(cursor.getMonth() + 1).padStart(2, '0')}-${String(cursor.getDate()).padStart(2, '0')}`;
-        if (dailyHistory[key] && dailyHistory[key].pct > 0) {
-          streakDays++;
-          cursor.setDate(cursor.getDate() - 1);
-        } else if (i === 0) {
-          cursor.setDate(cursor.getDate() - 1);
-        } else {
-          break;
-        }
-      }
-
-      const avgEl = document.getElementById('report-avg-rate');
-      const streakEl = document.getElementById('report-streak-days');
-      const countEl = document.getElementById('report-diary-count');
-      if (avgEl) avgEl.textContent = `${overallAvg}%`;
-      if (streakEl) streakEl.textContent = `${streakDays}일`;
-      if (countEl) countEl.textContent = `${weeklyDiaries.length}편`;
-
-      // 2) 이번 주 월~일 실제 달성률 막대 그래프
-      const weeklyGrid = document.getElementById('weekly-bars-grid');
-      if (weeklyGrid) {
-        const now = new Date();
-        const dayOfWeek = now.getDay(); // 0(일)~6(토)
-        const mondayOffset = dayOfWeek === 0 ? -6 : 1 - dayOfWeek;
-        const monday = new Date(now);
-        monday.setDate(now.getDate() + mondayOffset);
-
-        const dayNames = ['월', '화', '수', '목', '금', '토', '일'];
-        let weekSum = 0;
-        let activeDays = 0;
-        const barsHtml = [];
-
-        for (let i = 0; i < 7; i++) {
-          const d = new Date(monday);
-          d.setDate(monday.getDate() + i);
-          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          const rec = dailyHistory[key];
-          const pct = rec ? Number(rec.pct) || 0 : 0;
-          const isToday = key === today;
-
-          if (rec) {
-            weekSum += pct;
-            activeDays++;
-          }
-
-          const barHeight = pct > 0 ? Math.max(14, Math.round(pct * 0.85)) : 8;
-          const barColor = pct === 0
-            ? 'bg-slate-100'
-            : isToday
-              ? 'bg-violet-600'
-              : pct >= 80
-                ? 'bg-indigo-600'
-                : 'bg-indigo-300';
-
-          barsHtml.push(`
-            <div class="flex flex-col items-center gap-1 h-full justify-end">
-              <span class="text-[10px] font-bold ${isToday ? 'text-violet-600' : 'text-slate-500'}">${pct}%</span>
-              <div class="w-full ${barColor} rounded-t-lg transition-all duration-300" style="height: ${barHeight}%;"></div>
-              <span class="text-xs ${isToday ? 'font-extrabold text-violet-600' : 'font-bold text-slate-600'}">${dayNames[i]}</span>
-            </div>
-          `);
-        }
-        weeklyGrid.innerHTML = barsHtml.join('');
-        const weeklyAvg = activeDays > 0 ? Math.round(weekSum / activeDays) : 0;
-        document.getElementById('weekly-avg-badge').textContent = `주간 평균 ${weeklyAvg}%`;
-      }
-
-      // 3) 최근 28일 실제 잔디 히트맵
-      const hm = document.getElementById('monthly-heatmap');
-      if (hm) {
-        const cells = [];
-        for (let i = 27; i >= 0; i--) {
-          const d = new Date();
-          d.setDate(d.getDate() - i);
-          const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-          const pct = dailyHistory[key] ? Number(dailyHistory[key].pct) || 0 : 0;
-          const isToday = key === today;
-
-          let bgCls = 'bg-slate-100 text-slate-400';
-          if (pct >= 90) bgCls = 'bg-indigo-600 text-white';
-          else if (pct >= 50) bgCls = 'bg-indigo-400 text-white';
-          else if (pct > 0) bgCls = 'bg-indigo-200 text-indigo-900';
-
-          cells.push(`
-            <div title="${key}: 달성률 ${pct}%" class="h-6 rounded-md ${bgCls} ${isToday ? 'ring-2 ring-violet-500' : ''} flex items-center justify-center text-[9px] font-bold">
-              ${d.getDate()}
-            </div>
-          `);
-        }
-        hm.innerHTML = cells.join('');
-      }
-
-      // 4) 누적 다이어리 보관함 렌더링
-      const listEl = document.getElementById('saved-diaries-list');
-      if (listEl) {
-        if (weeklyDiaries.length === 0) {
-          listEl.innerHTML = `
-            <div class="text-center py-6 bg-slate-50 rounded-xl border border-dashed border-slate-200 text-[11px] text-slate-400">
-              아직 기록된 다이어리가 없습니다.<br/>위 입력창에서 첫 회고를 남기면 날짜와 달성률이 함께 누적됩니다.
-            </div>
-          `;
-        } else {
-          listEl.innerHTML = weeklyDiaries.map(item => `
-            <div class="bg-slate-50 rounded-xl p-3 border border-slate-200/80 text-xs space-y-1.5">
-              <div class="flex items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-extrabold bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">${escapeHtml(item.weekLabel)}</span>
-                  <span class="text-[10px] text-slate-400">${escapeHtml(item.date)}</span>
-                  <span class="text-[10px] font-extrabold text-violet-600 bg-violet-50 px-1.5 py-0.5 rounded">달성률 ${item.rate}%</span>
-                </div>
-                <button onclick="deleteWeeklyDiary(${item.id})" class="text-[10px] text-slate-400 hover:text-rose-500 shrink-0">삭제</button>
-              </div>
-              <div class="flex items-center gap-1.5">
-                <span class="font-extrabold text-indigo-600 shrink-0">${escapeHtml(item.mood)}</span>
-                <strong class="font-extrabold text-slate-900 truncate">${escapeHtml(item.title)}</strong>
-              </div>
-              <p class="text-slate-700 leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p>
-            </div>
-          `).join('');
-        }
-      }
-    }
-
-    // ================= 7. 탭 전환 & 토스트 =================
-    function switchTab(tabName) {
-      ['today', 'explore', 'report', 'plus'].forEach(t => document.getElementById(`tab-${t}`).classList.add('hidden'));
-      document.getElementById(`tab-${tabName}`).classList.remove('hidden');
-      document.querySelectorAll('.nav-btn').forEach(btn => {
-        btn.className = btn.dataset.tab === tabName ? 'nav-btn flex flex-col items-center gap-1 text-indigo-600 font-extrabold transition' : 'nav-btn flex flex-col items-center gap-1 text-slate-400 hover:text-slate-600 font-medium transition';
-      });
-      if (tabName === 'report') renderReportAndDiary();
-    }
-
-    function switchExploreSubtab(sub) {
-      document.getElementById('explore-market-view').classList.toggle('hidden', sub !== 'market');
-      document.getElementById('explore-custom-view').classList.toggle('hidden', sub === 'market');
-      document.getElementById('subtab-market-btn').className = sub === 'market'
-        ? 'py-2 text-xs font-extrabold rounded-xl bg-white text-indigo-700 shadow-xs transition'
-        : 'py-2 text-xs font-bold rounded-xl text-slate-500 hover:text-slate-700 transition';
-      document.getElementById('subtab-custom-btn').className = sub !== 'market'
-        ? 'py-2 text-xs font-extrabold rounded-xl bg-white text-indigo-700 shadow-xs transition'
-        : 'py-2 text-xs font-bold rounded-xl text-slate-500 hover:text-slate-700 transition';
+    let routines = JSON.parse(localStorage.getItem('yf_routines_v1')) || DEFAULT_ROUTINES;
+    let currentFilter = 'all';
+
+    const listEl = document.getElementById('routineList');
+    const progressPercentEl = document.getElementById('progressPercent');
+    const progressCountEl = document.getElementById('progressCount');
+    const progressFillEl = document.getElementById('progressFill');
+    const listHeadingEl = document.getElementById('listHeading');
+    const toastEl = document.getElementById('toast');
+
+    // 날짜 표시
+    const now = new Date();
+    const days = ['일', '월', '화', '수', '목', '금', '토'];
+    document.getElementById('todayDate').textContent =
+      `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일 (${days[now.getDay()]}) · 나이를 거스르는 감각적 루틴`;
+
+    function save() {
+      localStorage.setItem('yf_routines_v1', JSON.stringify(routines));
     }
 
     function showToast(msg) {
-      const container = document.getElementById('toast-container');
-      const toast = document.createElement('div');
-      toast.className = 'bg-slate-900/95 text-white text-xs font-bold px-4 py-2.5 rounded-2xl shadow-lg animate-pop text-center max-w-[340px]';
-      toast.textContent = msg;
-      container.appendChild(toast);
-      setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 250); }, 2500);
+      toastEl.textContent = msg;
+      toastEl.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => toastEl.classList.remove('show'), 1800);
     }
 
-    function updateTodayDateBadge() {
-      const now = new Date();
-      const days = ['일', '월', '화', '수', '목', '금', '토'];
-      const yyyy = now.getFullYear();
-      const mm = String(now.getMonth() + 1).padStart(2, '0');
-      const dd = String(now.getDate()).padStart(2, '0');
-      document.getElementById('today-date-badge').textContent = `${yyyy}.${mm}.${dd} (${days[now.getDay()]})`;
+    function updateMetrics() {
+      const total = routines.length;
+      const doneCount = routines.filter(r => r.done).length;
+      const pct = total === 0 ? 0 : Math.round((doneCount / total) * 100);
+
+      progressPercentEl.innerHTML = `${pct}<span>%</span>`;
+      progressCountEl.textContent = `${doneCount} / ${total}개 완료`;
+      progressFillEl.style.width = `${pct}%`;
     }
 
-    window.addEventListener('DOMContentLoaded', () => {
-      updateTodayDateBadge();
-      renderMarketList('all');
-      handleInviteUrlAndClipboard();
+    function render() {
+      const filtered = currentFilter === 'all'
+        ? routines
+        : routines.filter(r => r.period === currentFilter);
 
-      if (!currentMember.nickname) {
-        currentMember.nickname = '게스트';
-        updateHeaderUI();
-        renderTodayRoutines();
-        renderReportAndDiary();
-        openDcLoginModal(true);
-      } else {
-        updateHeaderUI();
-        renderTodayRoutines();
-        renderReportAndDiary();
-        initRealtimeDmChannel();
-        initRealtimeGroup();
+      const titles = {
+        all: '전체 루틴',
+        morning: '모닝 · 저속노화 루틴',
+        work: '워크 · AI 생산성 루틴',
+        night: '운동 · 나이트 리커버리'
+      };
+      listHeadingEl.textContent = titles[currentFilter];
+
+      listEl.innerHTML = filtered.map(item => `
+        <article class="routine-item ${item.done ? 'done' : ''} ${item.priority ? 'priority' : ''}" data-id="${item.id}">
+          <div class="check-circle" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          </div>
+          <div class="routine-body">
+            <div class="routine-meta">
+              <span class="routine-time">${item.time}</span>
+              <span class="routine-tag">${item.tag}</span>
+            </div>
+            <div class="routine-title">${item.title}</div>
+            ${item.desc ? `<div class="routine-desc">${item.desc}</div>` : ''}
+          </div>
+        </article>
+      `).join('');
+
+      updateMetrics();
+    }
+
+    // 루틴 체크 토글 + 햅틱 피드백
+    listEl.addEventListener('click', (e) => {
+      const card = e.target.closest('.routine-item');
+      if (!card) return;
+      const id = Number(card.dataset.id);
+      const target = routines.find(r => r.id === id);
+      if (!target) return;
+
+      target.done = !target.done;
+      if (navigator.vibrate) navigator.vibrate(12);
+      if (target.done) {
+        showToast(`✓ '${target.tag}' 루틴 완료`);
       }
-      lucide.createIcons();
+      save();
+      render();
     });
+
+    // 하단 엄지 탭 바 필터
+    document.querySelectorAll('.dock-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.dock-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        currentFilter = btn.dataset.filter;
+        if (navigator.vibrate) navigator.vibrate(8);
+        render();
+      });
+    });
+
+    // 컨디션 버튼
+    document.querySelectorAll('.mood-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.mood-btn').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById('moodText').textContent = `컨디션 · ${btn.dataset.mood}`;
+      });
+    });
+
+    // 새 루틴 추가
+    document.getElementById('addForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const input = document.getElementById('newRoutineInput');
+      const text = input.value.trim();
+      if (!text) return;
+
+      const period = currentFilter === 'all' ? 'work' : currentFilter;
+      routines.push({
+        id: Date.now(),
+        period,
+        time: 'CUSTOM',
+        tag: '마이 루틴',
+        title: text,
+        desc: '',
+        priority: false,
+        done: false
+      });
+      input.value = '';
+      save();
+      render();
+      showToast('새 루틴이 추가되었습니다');
+    });
+
+    // 초기화
+    document.getElementById('resetBtn').addEventListener('click', () => {
+      routines = DEFAULT_ROUTINES.map(r => ({ ...r, done: false }));
+      save();
+      render();
+      showToast('오늘의 루틴이 초기화되었습니다');
+    });
+
+    // 라이트/다크 모드 전환
+    const themeToggle = document.getElementById('themeToggle');
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      document.documentElement.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    });
+
+    render();
   </script>
 </body>
 </html>
