@@ -152,6 +152,7 @@
         <div class="min-w-0">
           <div class="flex items-center gap-1">
             <h1 id="header-group-name" class="text-[13px] font-extrabold text-[#1F1E1C] tracking-tight truncate">홈 · 내 루틴 라운지</h1>
+            <span id="header-room-mode-badge" class="hidden text-[9px] font-extrabold bg-[#1F1E1C] text-[#DF5B2B] px-1.5 py-0.2 rounded-full shrink-0">🔒 고정</span>
             <span id="header-plus-badge" class="hidden text-[9px] font-extrabold bg-[#DF5B2B] text-white px-1.5 py-0.2 rounded-full shrink-0">PLUS</span>
           </div>
           <span id="header-invite-code" class="text-[10px] text-[#5F5C58] font-bold block truncate tabular-nums">참여 중인 방 0개</span>
@@ -210,14 +211,14 @@
         <div>
           <div class="flex items-center justify-between mb-2.5 px-0.5 gap-1.5">
             <div class="flex items-center gap-1.5 min-w-0">
-              <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight truncate">나의 오늘 루틴</h2>
+              <h2 id="routine-section-heading" class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight truncate">나의 오늘 루틴</h2>
               <span id="routine-count-pill" class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-full tabular-nums shrink-0">0/5개</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
               <button id="routine-section-home-btn" onclick="goToLobbyHome()" class="hidden px-2.5 py-1 bg-[#EFECE6] hover:bg-neutral-200 text-[#1F1E1C] text-[11px] font-extrabold rounded-lg transition active:scale-95">
                 🏠 홈으로
               </button>
-              <button onclick="openRoutineFormModal()" class="accent-btn px-2.5 py-1 text-[11px] font-extrabold rounded-lg flex items-center gap-1">
+              <button id="add-routine-action-btn" onclick="openRoutineFormModal()" class="accent-btn px-2.5 py-1 text-[11px] font-extrabold rounded-lg flex items-center gap-1">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i> 루틴 추가
               </button>
             </div>
@@ -244,7 +245,7 @@
             <div id="saved-rooms-list" class="space-y-2"></div>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button onclick="createNewGroupRoom()" class="py-2.5 px-3 bg-[#F7F6F3] hover:bg-[#EFECE6] border border-black/[0.08] text-[#1F1E1C] font-extrabold text-xs rounded-xl transition">
+              <button onclick="openCreateRoomModeModal()" class="py-2.5 px-3 bg-[#F7F6F3] hover:bg-[#EFECE6] border border-black/[0.08] text-[#1F1E1C] font-extrabold text-xs rounded-xl transition">
                 ✨ 새 소그룹 방 만들기
               </button>
               <button onclick="openInviteJoinModal()" class="py-2.5 px-3 bg-[#F7F6F3] hover:bg-[#EFECE6] border border-black/[0.08] text-[#1F1E1C] font-extrabold text-xs rounded-xl transition">
@@ -882,7 +883,7 @@
         <div id="invite-modal-active-room-box" class="bg-[#F7F6F3] border border-black/[0.06] rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-[#5F5C58]">현재 소그룹 초대코드 (숫자 6자리)</span>
-            <button onclick="createNewGroupRoom()" class="text-[10px] font-extrabold text-[#DF5B2B] underline">+ 새 방 만들기</button>
+            <button onclick="closeInviteJoinModal(); openCreateRoomModeModal();" class="text-[10px] font-extrabold text-[#DF5B2B] underline">+ 새 방 만들기</button>
           </div>
           <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-black/[0.08]">
             <span id="modal-current-code" class="text-base font-extrabold font-mono tracking-widest text-[#1F1E1C]">202601</span>
@@ -893,7 +894,7 @@
         <div class="space-y-2.5 pt-1 border-t border-black/[0.06]">
           <div class="flex items-center justify-between">
             <h4 class="text-xs font-extrabold text-[#1F1E1C]">숫자 6자리 초대코드로 방 입장하기</h4>
-            <button onclick="createNewGroupRoom()" class="text-[11px] font-extrabold text-[#DF5B2B] hover:underline">+ 새 방 생성</button>
+            <button onclick="closeInviteJoinModal(); openCreateRoomModeModal();" class="text-[11px] font-extrabold text-[#DF5B2B] hover:underline">+ 새 방 생성</button>
           </div>
           <div>
             <input id="join-code-input" type="text" inputmode="numeric" maxlength="10" placeholder="예: 482910" class="w-full bg-[#F7F6F3] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold font-mono tracking-widest focus:outline-none focus:border-[#1F1E1C]" />
@@ -1008,6 +1009,46 @@
             월 1,900원 구독하기 🚀
           </button>
         </div>
+      </div>
+    </div>
+
+
+    <!-- ================= 모달 7: 새 소그룹 방 생성 방식 선택 모달 (그룹 고정 vs 개인 공유) ================= -->
+    <div id="create-room-mode-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-center justify-center p-5">
+      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1 rounded-full">✨ 새 소그룹 방 만들기</span>
+          <button onclick="closeCreateRoomModeModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+
+        <div class="space-y-1">
+          <label class="text-[11px] font-bold text-[#5F5C58]">방 이름 (선택)</label>
+          <input id="new-room-title-input" type="text" maxlength="24" placeholder="예: 영포티 새벽 기상 & 독서방" class="w-full bg-[#F7F6F3] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
+        </div>
+
+        <div class="space-y-2">
+          <p class="text-[11px] font-bold text-[#5F5C58]">방의 루틴 운영 방식을 선택하세요</p>
+
+          <label id="mode-card-fixed" class="flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#1F1E1C] bg-[#F7F6F3] cursor-pointer transition">
+            <input type="radio" name="roomRoutineMode" value="FIXED_GROUP" checked onchange="updateCreateRoomModeCardStyle()" class="mt-0.5 accent-[#DF5B2B]" />
+            <div class="space-y-0.5">
+              <p class="text-xs font-extrabold text-[#1F1E1C]">🔒 그룹 고정 스케줄 (방장 루틴 동기화)</p>
+              <p class="text-[11px] text-[#5F5C58] leading-snug">방장이 등록한 공통 루틴으로 멤버 전체가 고정됩니다. 멤버는 수정 없이 사진/체크 인증만 가능하며, <b>🏠 홈으로</b> 나가면 내 원래 개인 루틴으로 돌아옵니다.</p>
+            </div>
+          </label>
+
+          <label id="mode-card-personal" class="flex items-start gap-2.5 p-3 rounded-2xl border border-black/[0.1] bg-white cursor-pointer transition">
+            <input type="radio" name="roomRoutineMode" value="PERSONAL_SHARE" onchange="updateCreateRoomModeCardStyle()" class="mt-0.5 accent-[#DF5B2B]" />
+            <div class="space-y-0.5">
+              <p class="text-xs font-extrabold text-[#1F1E1C]">👤 개인 스케줄 인증 공유</p>
+              <p class="text-[11px] text-[#5F5C58] leading-snug">각자 자신의 개인 루틴을 그대로 띄워두고, 달성률과 인증 피드만 팀원들과 실시간으로 공유합니다.</p>
+            </div>
+          </label>
+        </div>
+
+        <button onclick="submitCreateRoomWithMode()" class="accent-btn w-full py-3 font-extrabold text-xs rounded-xl">
+          방 개설하고 초대코드 발급받기 🚀
+        </button>
       </div>
     </div>
 
@@ -1170,8 +1211,51 @@
     let currentGroup = {
       id: localStorage.getItem('y40_group_id') || null,
       name: localStorage.getItem('y40_group_name') || '영포티 스터디 루틴방',
-      code: initialCode
+      code: initialCode,
+      routineMode: localStorage.getItem('y40_group_mode') || 'PERSONAL_SHARE',
+      hostNickname: localStorage.getItem('y40_group_host') || '',
+      fixedRoutines: JSON.parse(localStorage.getItem('y40_group_fixed_routines') || '[]')
     };
+
+    // 그룹 고정 방에서 내 개인별 오늘 인증/체크 상태만 별도 보관 (방장 원본/내 개인루틴과 완전히 분리)
+    let groupMemberChecks = JSON.parse(localStorage.getItem('y40_group_member_checks') || '{}');
+
+    function isViewingFixedGroupRoom() {
+      return !isInLobbyHome && currentGroup.routineMode === 'FIXED_GROUP';
+    }
+
+    function isCurrentRoomHost() {
+      if (!isViewingFixedGroupRoom()) return true;
+      const myNick = (currentMember.nickname || '').trim();
+      const hostNick = (currentGroup.hostNickname || '').trim();
+      if (!hostNick) return true;
+      return myNick === hostNick;
+    }
+
+    function getActiveRoutinesList() {
+      if (!isViewingFixedGroupRoom()) {
+        return routines;
+      }
+      const today = getTodayStr();
+      const roomChecks = (groupMemberChecks[currentGroup.code] && groupMemberChecks[currentGroup.code][today]) || {};
+      return (currentGroup.fixedRoutines || []).map(fr => {
+        const chk = roomChecks[String(fr.id)] || {};
+        return {
+          ...fr,
+          completed: !!chk.completed,
+          restProtected: !!chk.restProtected,
+          verifyMethod: chk.verifyMethod || null,
+          streak: chk.streak || fr.streak || 1
+        };
+      });
+    }
+
+    function persistFixedGroupState() {
+      localStorage.setItem('y40_group_mode', currentGroup.routineMode || 'PERSONAL_SHARE');
+      localStorage.setItem('y40_group_host', currentGroup.hostNickname || '');
+      localStorage.setItem('y40_group_fixed_routines', JSON.stringify(currentGroup.fixedRoutines || []));
+      localStorage.setItem('y40_group_member_checks', JSON.stringify(groupMemberChecks));
+    }
 
     let savedRooms = JSON.parse(localStorage.getItem('y40_saved_rooms') || '[]');
     if (savedRooms.length === 0 && initialCode) {
@@ -1180,6 +1264,9 @@
         name: currentGroup.name,
         id: currentGroup.id,
         memberId: localStorage.getItem('y40_member_id') || null,
+        routineMode: currentGroup.routineMode || 'PERSONAL_SHARE',
+        hostNickname: currentGroup.hostNickname || '',
+        fixedRoutines: currentGroup.fixedRoutines || [],
         lastVisited: new Date().toISOString()
       }];
       localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
@@ -1200,11 +1287,15 @@
     function upsertSavedRoom(roomObj) {
       if (!roomObj || !roomObj.code) return;
       const idx = savedRooms.findIndex(r => r.code === roomObj.code);
+      const prev = idx >= 0 ? savedRooms[idx] : {};
       const entry = {
         code: roomObj.code,
-        name: roomObj.name || `소그룹 (${roomObj.code})`,
-        id: roomObj.id || (idx >= 0 ? savedRooms[idx].id : null),
-        memberId: roomObj.memberId !== undefined ? roomObj.memberId : (idx >= 0 ? savedRooms[idx].memberId : null),
+        name: roomObj.name || prev.name || `소그룹 (${roomObj.code})`,
+        id: roomObj.id || prev.id || null,
+        memberId: roomObj.memberId !== undefined ? roomObj.memberId : (prev.memberId || null),
+        routineMode: roomObj.routineMode || prev.routineMode || 'PERSONAL_SHARE',
+        hostNickname: roomObj.hostNickname !== undefined ? roomObj.hostNickname : (prev.hostNickname || ''),
+        fixedRoutines: roomObj.fixedRoutines !== undefined ? roomObj.fixedRoutines : (prev.fixedRoutines || []),
         lastVisited: new Date().toISOString()
       };
       if (idx >= 0) {
@@ -1235,8 +1326,9 @@
         activeRoomChannel = null;
       }
       applyLobbyOrRoomView();
+      renderTodayRoutines();
       renderSavedRoomsLobby();
-      showToast('🏠 홈 화면(내 방 목록)으로 이동했습니다.');
+      showToast('🏠 홈 화면(내 원래 개인 루틴)으로 복귀했습니다.');
     }
 
     async function enterSavedRoom(code) {
@@ -1247,16 +1339,21 @@
       currentGroup.code = code;
       currentGroup.name = target?.name || `소그룹 (${code})`;
       currentGroup.id = target?.id || null;
+      currentGroup.routineMode = target?.routineMode || 'PERSONAL_SHARE';
+      currentGroup.hostNickname = target?.hostNickname || '';
+      currentGroup.fixedRoutines = target?.fixedRoutines || [];
       currentMember.id = target?.memberId || null;
 
       localStorage.setItem('y40_invite_code', currentGroup.code);
       localStorage.setItem('y40_group_name', currentGroup.name);
+      persistFixedGroupState();
       if (currentGroup.id) localStorage.setItem('y40_group_id', currentGroup.id);
       else localStorage.removeItem('y40_group_id');
       if (currentMember.id) localStorage.setItem('y40_member_id', currentMember.id);
       else localStorage.removeItem('y40_member_id');
 
       applyLobbyOrRoomView();
+      renderTodayRoutines();
       await initRealtimeGroup();
       showToast(`🚪 [${currentGroup.name}] 방에 입장했습니다!`);
     }
@@ -1268,6 +1365,9 @@
       const headerBrandIcon = document.getElementById('header-brand-icon');
       const routineHomeBtn = document.getElementById('routine-section-home-btn');
       const dashSub = document.getElementById('dashboard-subtitle-text');
+      const modeBadge = document.getElementById('header-room-mode-badge');
+      const secHeading = document.getElementById('routine-section-heading');
+      const addRoutineBtn = document.getElementById('add-routine-action-btn');
 
       if (isInLobbyHome) {
         lobbySec.classList.remove('hidden');
@@ -1275,6 +1375,9 @@
         headerHomeBtn.classList.add('hidden');
         headerBrandIcon.classList.remove('hidden');
         routineHomeBtn.classList.add('hidden');
+        if (modeBadge) modeBadge.classList.add('hidden');
+        if (secHeading) secHeading.textContent = '나의 오늘 루틴';
+        if (addRoutineBtn) addRoutineBtn.classList.remove('hidden');
         dashSub.textContent = '나만의 핵심 루틴을 관리하고, 아래 참여 중인 소그룹 방을 선택해 입장하세요.';
       } else {
         lobbySec.classList.add('hidden');
@@ -1282,7 +1385,27 @@
         headerHomeBtn.classList.remove('hidden');
         headerBrandIcon.classList.add('hidden');
         routineHomeBtn.classList.remove('hidden');
-        dashSub.textContent = '나만의 핵심 루틴을 등록하고 사진 또는 체크 인증으로 소그룹 팀원들과 실시간 공유하세요.';
+
+        if (isViewingFixedGroupRoom()) {
+          const isHost = isCurrentRoomHost();
+          if (modeBadge) {
+            modeBadge.classList.remove('hidden');
+            modeBadge.textContent = isHost ? '🔒 고정·방장' : '🔒 그룹고정';
+          }
+          if (secHeading) secHeading.textContent = '우리 방 고정 루틴';
+          if (addRoutineBtn) addRoutineBtn.classList.toggle('hidden', !isHost);
+          dashSub.textContent = isHost
+            ? '방장 권한으로 우리 방의 공통 고정 루틴을 추가·수정하면 모든 멤버에게 동일하게 동기화됩니다.'
+            : '방장이 설정한 공통 고정 루틴입니다. 수정은 불가하며 사진 또는 체크 인증만 가능합니다.';
+        } else {
+          if (modeBadge) {
+            modeBadge.classList.remove('hidden');
+            modeBadge.textContent = '👤 개인공유';
+          }
+          if (secHeading) secHeading.textContent = '나의 오늘 루틴';
+          if (addRoutineBtn) addRoutineBtn.classList.remove('hidden');
+          dashSub.textContent = '나만의 핵심 루틴을 등록하고 사진 또는 체크 인증으로 소그룹 팀원들과 실시간 공유하세요.';
+        }
       }
       updateHeaderUI();
       lucide.createIcons();
@@ -1304,7 +1427,12 @@
         return;
       }
 
-      container.innerHTML = savedRooms.map(room => `
+      container.innerHTML = savedRooms.map(room => {
+        const isFixed = room.routineMode === 'FIXED_GROUP';
+        const modeTag = isFixed
+          ? '<span class="text-[9px] font-extrabold bg-[#DF5B2B]/12 text-[#DF5B2B] px-1.5 py-0.2 rounded shrink-0">🔒 그룹고정</span>'
+          : '<span class="text-[9px] font-extrabold bg-black/[0.06] text-[#5F5C58] px-1.5 py-0.2 rounded shrink-0">👤 개인공유</span>';
+        return `
         <div onclick="enterSavedRoom('${escapeHtml(room.code)}')" class="p-3 rounded-2xl bg-[#F7F6F3] hover:bg-[#EFECE6] border border-black/[0.07] flex items-center justify-between gap-2 cursor-pointer transition group">
           <div class="flex items-center gap-3 min-w-0 flex-1">
             <div class="w-10 h-10 rounded-xl bg-[#1F1E1C] text-white flex flex-col items-center justify-center shrink-0">
@@ -1312,7 +1440,10 @@
               <span class="text-[11px] font-mono font-extrabold tracking-tight mt-0.5">${escapeHtml(room.code)}</span>
             </div>
             <div class="min-w-0">
-              <p class="text-xs font-extrabold text-[#1F1E1C] group-hover:text-[#DF5B2B] truncate transition">${escapeHtml(room.name)}</p>
+              <div class="flex items-center gap-1.5">
+                <p class="text-xs font-extrabold text-[#1F1E1C] group-hover:text-[#DF5B2B] truncate transition">${escapeHtml(room.name)}</p>
+                ${modeTag}
+              </div>
               <p class="text-[10px] text-[#5F5C58] mt-0.5">초대코드: <span class="font-mono font-bold">${escapeHtml(room.code)}</span> · 터치하여 입장</p>
             </div>
           </div>
@@ -1323,7 +1454,8 @@
             </button>
           </div>
         </div>
-      `).join('');
+      `;
+      }).join('');
       lucide.createIcons();
     }
 
@@ -2332,9 +2464,35 @@
     }
 
     // ================= 0. 나만의 루틴 직접 추가 / 수정 / 삭제 (무료 5개 vs PLUS 무제한) =================
+    async function syncFixedRoutinesToSupabase() {
+      persistFixedGroupState();
+      upsertSavedRoom({
+        code: currentGroup.code,
+        name: currentGroup.name,
+        id: currentGroup.id,
+        routineMode: currentGroup.routineMode,
+        hostNickname: currentGroup.hostNickname,
+        fixedRoutines: currentGroup.fixedRoutines
+      });
+      if (sb && currentGroup.id) {
+        await sb.from('groups').update({
+          fixed_routines: currentGroup.fixedRoutines,
+          routine_mode: currentGroup.routineMode,
+          host_nickname: currentGroup.hostNickname
+        }).eq('id', currentGroup.id);
+      }
+    }
+
     function openRoutineFormModal(editId = null) {
+      const isFixedMode = isViewingFixedGroupRoom();
+      if (isFixedMode && !isCurrentRoomHost()) {
+        showToast('🔒 그룹 고정 방에서는 방장만 루틴을 추가·수정할 수 있습니다.');
+        return;
+      }
+
+      const activeList = getActiveRoutinesList();
       const maxLimit = getMaxRoutinesLimit();
-      if (!editId && routines.length >= maxLimit) {
+      if (!editId && activeList.length >= maxLimit) {
         openPlusUpsellModal(
           '무료 플랜은 하루 최대 5개까지 등록할 수 있어요',
           '영포티루틴 PLUS(월 1,900원)로 업그레이드하면 개수 제한 없이 무제한으로 루틴을 구성할 수 있습니다!'
@@ -2348,9 +2506,9 @@
       const emojiInput = document.getElementById('routine-emoji-input');
 
       if (editId) {
-        const target = routines.find(r => r.id === editId);
+        const target = activeList.find(r => String(r.id) === String(editId));
         if (!target) return;
-        badge.textContent = '✏️ 내 루틴 수정하기';
+        badge.textContent = isFixedMode ? '🔒 우리 방 고정 루틴 수정' : '✏️ 내 루틴 수정하기';
         const firstSpace = target.title.indexOf(' ');
         const possibleEmoji = firstSpace > 0 ? target.title.slice(0, firstSpace) : '';
         const hasOption = Array.from(emojiInput.options).some(opt => opt.value === possibleEmoji);
@@ -2363,7 +2521,7 @@
         }
         timeInput.value = target.time || '09:00';
       } else {
-        badge.textContent = '✨ 나만의 루틴 만들기';
+        badge.textContent = isFixedMode ? '🔒 우리 방 고정 루틴 추가' : '✨ 나만의 루틴 만들기';
         emojiInput.value = '📚';
         titleInput.value = '';
         timeInput.value = '09:00';
@@ -2377,7 +2535,7 @@
       document.getElementById('routine-form-modal').classList.add('hidden');
     }
 
-    function saveCustomRoutine() {
+    async function saveCustomRoutine() {
       const emoji = document.getElementById('routine-emoji-input').value;
       const rawTitle = document.getElementById('routine-title-input').value.trim();
       const time = document.getElementById('routine-time-input').value || '09:00';
@@ -2388,6 +2546,31 @@
       }
 
       const fullTitle = `${emoji} ${rawTitle}`;
+      const isFixedMode = isViewingFixedGroupRoom();
+
+      if (isFixedMode) {
+        if (!isCurrentRoomHost()) return;
+        if (editingRoutineId) {
+          const idx = currentGroup.fixedRoutines.findIndex(r => String(r.id) === String(editingRoutineId));
+          if (idx !== -1) {
+            currentGroup.fixedRoutines[idx] = { ...currentGroup.fixedRoutines[idx], title: fullTitle, time, type: 'check' };
+          }
+          showToast('🔒 고정 루틴이 수정되어 전 멤버에게 동기화됩니다.');
+        } else {
+          currentGroup.fixedRoutines.push({
+            id: 'gr_' + Date.now(),
+            title: fullTitle,
+            time,
+            type: 'check',
+            streak: 1
+          });
+          showToast(`🔒 '${rawTitle}' 고정 루틴이 방 전체에 추가되었습니다!`);
+        }
+        closeRoutineFormModal();
+        await syncFixedRoutinesToSupabase();
+        renderTodayRoutines();
+        return;
+      }
 
       if (editingRoutineId) {
         const idx = routines.findIndex(r => r.id === editingRoutineId);
@@ -2415,7 +2598,19 @@
       renderTodayRoutines();
     }
 
-    function deleteCustomRoutine(id) {
+    async function deleteCustomRoutine(id) {
+      if (isViewingFixedGroupRoom()) {
+        if (!isCurrentRoomHost()) {
+          showToast('🔒 방장만 고정 루틴을 삭제할 수 있습니다.');
+          return;
+        }
+        currentGroup.fixedRoutines = currentGroup.fixedRoutines.filter(r => String(r.id) !== String(id));
+        await syncFixedRoutinesToSupabase();
+        renderTodayRoutines();
+        showToast('🗑️ 고정 루틴이 삭제되었습니다.');
+        return;
+      }
+
       if (routines.length <= 1) {
         showToast('최소 1개 이상의 루틴은 유지해야 합니다.');
         return;
@@ -2449,17 +2644,28 @@
 
       let { data: groupData } = await sb.from('groups').select('*').eq('invite_code', currentGroup.code).maybeSingle();
       if (!groupData) {
-        const { data: created } = await sb.from('groups').insert([{ name: currentGroup.name, invite_code: currentGroup.code }]).select().single();
+        const { data: created } = await sb.from('groups').insert([{
+          name: currentGroup.name,
+          invite_code: currentGroup.code,
+          routine_mode: currentGroup.routineMode || 'PERSONAL_SHARE',
+          host_nickname: currentGroup.hostNickname || currentMember.nickname || '',
+          fixed_routines: currentGroup.fixedRoutines || []
+        }]).select().single();
         groupData = created;
       }
       if (groupData) {
         currentGroup.id = groupData.id;
         currentGroup.name = groupData.name;
         currentGroup.code = groupData.invite_code;
+        currentGroup.routineMode = groupData.routine_mode || currentGroup.routineMode || 'PERSONAL_SHARE';
+        currentGroup.hostNickname = groupData.host_nickname || currentGroup.hostNickname || '';
+        currentGroup.fixedRoutines = Array.isArray(groupData.fixed_routines) ? groupData.fixed_routines : (currentGroup.fixedRoutines || []);
         localStorage.setItem('y40_group_id', currentGroup.id);
         localStorage.setItem('y40_group_name', currentGroup.name);
         localStorage.setItem('y40_invite_code', currentGroup.code);
-        updateHeaderUI();
+        persistFixedGroupState();
+        applyLobbyOrRoomView();
+        renderTodayRoutines();
       }
 
       await syncMyMemberRecord();
@@ -2470,13 +2676,37 @@
         code: currentGroup.code,
         name: currentGroup.name,
         id: currentGroup.id,
-        memberId: currentMember.id
+        memberId: currentMember.id,
+        routineMode: currentGroup.routineMode,
+        hostNickname: currentGroup.hostNickname,
+        fixedRoutines: currentGroup.fixedRoutines
       });
 
       if (activeRoomChannel) {
         sb.removeChannel(activeRoomChannel);
       }
       activeRoomChannel = sb.channel(`room-${currentGroup.id}`)
+        .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'groups', filter: `id=eq.${currentGroup.id}` }, payload => {
+          if (payload.new) {
+            currentGroup.routineMode = payload.new.routine_mode || currentGroup.routineMode;
+            currentGroup.hostNickname = payload.new.host_nickname || currentGroup.hostNickname;
+            currentGroup.fixedRoutines = Array.isArray(payload.new.fixed_routines) ? payload.new.fixed_routines : [];
+            persistFixedGroupState();
+            upsertSavedRoom({
+              code: currentGroup.code,
+              name: currentGroup.name,
+              id: currentGroup.id,
+              routineMode: currentGroup.routineMode,
+              hostNickname: currentGroup.hostNickname,
+              fixedRoutines: currentGroup.fixedRoutines
+            });
+            applyLobbyOrRoomView();
+            renderTodayRoutines();
+            if (!isCurrentRoomHost()) {
+              showToast('🔒 방장이 우리 방 고정 루틴을 업데이트했습니다!');
+            }
+          }
+        })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'group_members', filter: `group_id=eq.${currentGroup.id}` }, payload => {
           fetchGroupMembers();
           if (payload.eventType === 'INSERT' && payload.new.id !== currentMember.id) {
@@ -2589,11 +2819,48 @@
       document.getElementById('invite-join-modal').classList.add('hidden');
     }
 
-    async function createNewGroupRoom() {
+    function openCreateRoomModeModal() {
+      document.getElementById('new-room-title-input').value = '';
+      const fixedRadio = document.querySelector('input[name="roomRoutineMode"][value="FIXED_GROUP"]');
+      if (fixedRadio) fixedRadio.checked = true;
+      updateCreateRoomModeCardStyle();
+      document.getElementById('create-room-mode-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeCreateRoomModeModal() {
+      document.getElementById('create-room-mode-modal').classList.add('hidden');
+    }
+
+    function updateCreateRoomModeCardStyle() {
+      const val = document.querySelector('input[name="roomRoutineMode"]:checked')?.value || 'FIXED_GROUP';
+      const fixedCard = document.getElementById('mode-card-fixed');
+      const personalCard = document.getElementById('mode-card-personal');
+      if (!fixedCard || !personalCard) return;
+      if (val === 'FIXED_GROUP') {
+        fixedCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#1F1E1C] bg-[#F7F6F3] cursor-pointer transition';
+        personalCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border border-black/[0.1] bg-white cursor-pointer transition';
+      } else {
+        personalCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#1F1E1C] bg-[#F7F6F3] cursor-pointer transition';
+        fixedCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border border-black/[0.1] bg-white cursor-pointer transition';
+      }
+    }
+
+    async function submitCreateRoomWithMode() {
+      const customTitle = document.getElementById('new-room-title-input').value.trim();
+      const selectedMode = document.querySelector('input[name="roomRoutineMode"]:checked')?.value || 'FIXED_GROUP';
+      closeCreateRoomModeModal();
+      await createNewGroupRoom(selectedMode, customTitle);
+    }
+
+    async function createNewGroupRoom(routineMode = 'FIXED_GROUP', customTitle = '') {
       const randomCode = generateNumeric6Code();
       currentGroup.code = randomCode;
-      currentGroup.name = `소그룹 (${randomCode})`;
+      currentGroup.name = customTitle || `소그룹 (${randomCode})`;
       currentGroup.id = null;
+      currentGroup.routineMode = routineMode;
+      currentGroup.hostNickname = currentMember.nickname || '게스트';
+      currentGroup.fixedRoutines = [];
       currentMember.id = null;
       isInLobbyHome = false;
 
@@ -2602,19 +2869,36 @@
       localStorage.setItem('y40_invite_code', randomCode);
       localStorage.setItem('y40_group_name', currentGroup.name);
       localStorage.setItem('y40_in_lobby', 'false');
+      persistFixedGroupState();
 
       closeInviteJoinModal();
       applyLobbyOrRoomView();
+      renderTodayRoutines();
 
       if (sb) {
-        const { data } = await sb.from('groups').insert([{ name: currentGroup.name, invite_code: randomCode }]).select().single();
+        const { data } = await sb.from('groups').insert([{
+          name: currentGroup.name,
+          invite_code: randomCode,
+          routine_mode: routineMode,
+          host_nickname: currentGroup.hostNickname,
+          fixed_routines: []
+        }]).select().single();
         if (data) currentGroup.id = data.id;
         await initRealtimeGroup();
       } else {
-        upsertSavedRoom({ code: randomCode, name: currentGroup.name, id: null, memberId: 'local-me' });
+        upsertSavedRoom({
+          code: randomCode,
+          name: currentGroup.name,
+          id: null,
+          memberId: 'local-me',
+          routineMode,
+          hostNickname: currentGroup.hostNickname,
+          fixedRoutines: []
+        });
         updateHeaderUI();
       }
-      showToast(`✨ 새 소그룹 방과 숫자 6자리 코드(${randomCode})가 생성되었습니다!`);
+      const modeDesc = routineMode === 'FIXED_GROUP' ? '그룹 고정 스케줄 방' : '개인 스케줄 공유 방';
+      showToast(`✨ ${modeDesc}(${randomCode})이 개설되었습니다!`);
     }
 
     async function joinGroupWithCode(overrideCode = null) {
@@ -2631,16 +2915,29 @@
       else localStorage.removeItem('y40_member_id');
 
       currentGroup.code = code;
+      currentGroup.routineMode = existingSaved?.routineMode || 'PERSONAL_SHARE';
+      currentGroup.hostNickname = existingSaved?.hostNickname || '';
+      currentGroup.fixedRoutines = existingSaved?.fixedRoutines || [];
       isInLobbyHome = false;
       localStorage.setItem('y40_invite_code', code);
       localStorage.setItem('y40_in_lobby', 'false');
+      persistFixedGroupState();
 
       closeInviteJoinModal();
       applyLobbyOrRoomView();
+      renderTodayRoutines();
 
       if (!sb) {
         currentGroup.name = existingSaved?.name || `소그룹 (${code})`;
-        upsertSavedRoom({ code, name: currentGroup.name, id: null, memberId: 'local-me' });
+        upsertSavedRoom({
+          code,
+          name: currentGroup.name,
+          id: null,
+          memberId: 'local-me',
+          routineMode: currentGroup.routineMode,
+          hostNickname: currentGroup.hostNickname,
+          fixedRoutines: currentGroup.fixedRoutines
+        });
         updateHeaderUI();
         showToast(`🚪 방 코드(${code})로 입장했습니다.`);
         return;
@@ -2648,15 +2945,27 @@
 
       let { data: targetGroup } = await sb.from('groups').select('*').eq('invite_code', code).maybeSingle();
       if (!targetGroup) {
-        const { data: created } = await sb.from('groups').insert([{ name: `소그룹 (${code})`, invite_code: code }]).select().single();
+        const { data: created } = await sb.from('groups').insert([{
+          name: `소그룹 (${code})`,
+          invite_code: code,
+          routine_mode: 'PERSONAL_SHARE',
+          host_nickname: currentMember.nickname || '',
+          fixed_routines: []
+        }]).select().single();
         targetGroup = created;
       }
 
       if (targetGroup) {
         currentGroup.id = targetGroup.id;
         currentGroup.name = targetGroup.name;
+        currentGroup.routineMode = targetGroup.routine_mode || 'PERSONAL_SHARE';
+        currentGroup.hostNickname = targetGroup.host_nickname || '';
+        currentGroup.fixedRoutines = Array.isArray(targetGroup.fixed_routines) ? targetGroup.fixed_routines : [];
         localStorage.setItem('y40_group_id', targetGroup.id);
         localStorage.setItem('y40_group_name', targetGroup.name);
+        persistFixedGroupState();
+        applyLobbyOrRoomView();
+        renderTodayRoutines();
       }
 
       await initRealtimeGroup();
@@ -2702,15 +3011,19 @@
 
     // ================= 3. 루틴 & 멤버 렌더링 =================
     function calcMyProgress() {
-      const total = routines.length;
-      const done = routines.filter(r => r.completed).length;
+      const activeList = getActiveRoutinesList();
+      const total = activeList.length;
+      const done = activeList.filter(r => r.completed).length;
       const pct = total === 0 ? 0 : Math.round((done / total) * 100);
       return { pct, done, total };
     }
 
     function recordTodayProgressSnapshot() {
+      if (isViewingFixedGroupRoom()) return;
       const today = getTodayStr();
-      const { pct, done, total } = calcMyProgress();
+      const total = routines.length;
+      const done = routines.filter(r => r.completed).length;
+      const pct = total === 0 ? 0 : Math.round((done / total) * 100);
       if (total > 0) {
         dailyHistory[today] = { done, total, pct };
       } else {
@@ -2723,12 +3036,26 @@
     function renderTodayRoutines() {
       const container = document.getElementById('my-routines-list');
       container.innerHTML = '';
+      const activeList = getActiveRoutinesList();
+      const isFixedMode = isViewingFixedGroupRoom();
+      const canEditItem = !isFixedMode || isCurrentRoomHost();
+
       document.getElementById('coupon-count-text').textContent = restCoupons;
       document.getElementById('routine-count-pill').textContent = isPlusMember
-        ? `${routines.length}개 · 무제한`
-        : `${routines.length}/5개`;
+        ? `${activeList.length}개 · 무제한`
+        : `${activeList.length}/5개`;
 
-      routines.forEach(r => {
+      if (activeList.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-7 bg-white rounded-2xl border border-dashed border-black/15 space-y-1">
+            <p class="text-xs font-extrabold text-[#5F5C58]">${isFixedMode && !canEditItem ? '방장이 아직 고정 루틴을 등록하지 않았습니다' : '등록된 루틴이 없습니다'}</p>
+            <p class="text-[11px] text-[#94908A]">${isFixedMode && !canEditItem ? '방장이 공통 루틴을 추가하면 자동으로 화면에 나타납니다.' : '우측 상단 "+ 루틴 추가" 버튼을 눌러 시작해 보세요!'}</p>
+          </div>
+        `;
+      }
+
+      activeList.forEach(r => {
+        const safeIdArg = `'${escapeHtml(String(r.id))}'`;
         const card = document.createElement('div');
         card.className = `p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-2 ${
           r.completed ? 'bg-[#EFECE6]/80 border-black/[0.05] opacity-75' : 'surface-card'
@@ -2739,14 +3066,19 @@
           actionHtml = `<span class="text-[11px] font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1.5 rounded-xl">🎫 쉬는 날 보호</span>`;
         } else if (r.completed) {
           const doneLabel = r.verifyMethod === 'photo' ? '📸 사진인증됨' : '☑️ 인증완료';
-          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-[#1F1E1C] text-white text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition">${doneLabel}</button>`;
+          actionHtml = `<button onclick="toggleCheckRoutine(${safeIdArg})" class="flex items-center gap-1 bg-[#1F1E1C] text-white text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition">${doneLabel}</button>`;
         } else {
-          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-[#F7F6F3] hover:bg-[#1F1E1C] hover:text-white text-[#1F1E1C] border border-black/[0.12] text-xs font-extrabold px-3.5 py-1.5 rounded-xl active:scale-95 transition">인증</button>`;
+          actionHtml = `<button onclick="toggleCheckRoutine(${safeIdArg})" class="flex items-center gap-1 bg-[#F7F6F3] hover:bg-[#1F1E1C] hover:text-white text-[#1F1E1C] border border-black/[0.12] text-xs font-extrabold px-3.5 py-1.5 rounded-xl active:scale-95 transition">인증</button>`;
         }
+
+        const editDeleteBtns = canEditItem
+          ? `<button onclick="openRoutineFormModal(${safeIdArg})" class="text-[#94908A] hover:text-[#1F1E1C] ml-1" title="수정"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+             <button onclick="deleteCustomRoutine(${safeIdArg})" class="text-[#94908A] hover:text-rose-500" title="삭제"><i data-lucide="trash-2" class="w-3 h-3"></i></button>`
+          : `<span class="text-[10px] font-bold text-[#94908A]">· 방장고정</span>`;
 
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0 flex-1">
-            <button onclick="toggleCheckRoutine(${r.id})" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${r.completed ? 'bg-[#DF5B2B] text-white' : 'border-2 border-neutral-300 hover:border-[#1F1E1C]'}">
+            <button onclick="toggleCheckRoutine(${safeIdArg})" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${r.completed ? 'bg-[#DF5B2B] text-white' : 'border-2 border-neutral-300 hover:border-[#1F1E1C]'}">
               ${r.completed ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.5]"></i>' : ''}
             </button>
             <div class="min-w-0 flex-1">
@@ -2754,9 +3086,8 @@
               <div class="flex items-center gap-2 mt-1 text-[11px] text-[#94908A] tabular-nums">
                 <span>${escapeHtml(r.time)}</span>
                 <span>·</span>
-                <span class="text-[#DF5B2B] font-bold">🔥 ${r.streak}일</span>
-                <button onclick="openRoutineFormModal(${r.id})" class="text-[#94908A] hover:text-[#1F1E1C] ml-1" title="수정"><i data-lucide="pencil" class="w-3 h-3"></i></button>
-                <button onclick="deleteCustomRoutine(${r.id})" class="text-[#94908A] hover:text-rose-500" title="삭제"><i data-lucide="trash-2" class="w-3 h-3"></i></button>
+                <span class="text-[#DF5B2B] font-bold">🔥 ${r.streak || 1}일</span>
+                ${editDeleteBtns}
               </div>
             </div>
           </div>
@@ -2886,17 +3217,38 @@
     let verifyingPhotoFile = null;
     let verifyingPhotoPreviewUrl = '';
 
+    function setFixedGroupRoutineStatus(routineId, statusObj) {
+      const today = getTodayStr();
+      if (!groupMemberChecks[currentGroup.code]) groupMemberChecks[currentGroup.code] = {};
+      if (!groupMemberChecks[currentGroup.code][today]) groupMemberChecks[currentGroup.code][today] = {};
+      groupMemberChecks[currentGroup.code][today][String(routineId)] = statusObj;
+      persistFixedGroupState();
+    }
+
     function toggleCheckRoutine(id) {
-      const target = routines.find(r => r.id === id);
+      const activeList = getActiveRoutinesList();
+      const target = activeList.find(r => String(r.id) === String(id));
       if (!target) return;
       if (target.restProtected) { showToast('🎫 쉬는 날 쿠폰이 적용된 루틴입니다.'); return; }
 
       if (target.completed) {
-        target.completed = false;
-        target.completedDate = null;
-        target.verifyMethod = null;
-        if (target.streak > 1) target.streak -= 1;
-        localStorage.setItem('y40_routines', JSON.stringify(routines));
+        if (isViewingFixedGroupRoom()) {
+          setFixedGroupRoutineStatus(id, {
+            completed: false,
+            restProtected: false,
+            verifyMethod: null,
+            streak: Math.max(1, (target.streak || 1) - 1)
+          });
+        } else {
+          const realTarget = routines.find(r => String(r.id) === String(id));
+          if (realTarget) {
+            realTarget.completed = false;
+            realTarget.completedDate = null;
+            realTarget.verifyMethod = null;
+            if (realTarget.streak > 1) realTarget.streak -= 1;
+            localStorage.setItem('y40_routines', JSON.stringify(routines));
+          }
+        }
         renderTodayRoutines();
         showToast(`↩️ '${target.title}' 인증이 취소되었습니다.`);
         return;
@@ -2948,23 +3300,38 @@
     }
 
     async function confirmCheckOnlyVerification() {
-      const target = routines.find(r => r.id === verifyingRoutineId);
+      const activeList = getActiveRoutinesList();
+      const target = activeList.find(r => String(r.id) === String(verifyingRoutineId));
       if (!target) return;
-      target.completed = true;
-      target.completedDate = getTodayStr();
-      target.verifyMethod = 'check';
-      target.streak += 1;
+
+      if (isViewingFixedGroupRoom()) {
+        setFixedGroupRoutineStatus(target.id, {
+          completed: true,
+          restProtected: false,
+          verifyMethod: 'check',
+          streak: (target.streak || 1) + 1
+        });
+      } else {
+        const realTarget = routines.find(r => String(r.id) === String(verifyingRoutineId));
+        if (realTarget) {
+          realTarget.completed = true;
+          realTarget.completedDate = getTodayStr();
+          realTarget.verifyMethod = 'check';
+          realTarget.streak += 1;
+          localStorage.setItem('y40_routines', JSON.stringify(routines));
+        }
+      }
       if (navigator.vibrate) navigator.vibrate(12);
 
       closeRoutineVerifyModal();
-      localStorage.setItem('y40_routines', JSON.stringify(routines));
       renderTodayRoutines();
       await pushFeedToBackend({ author: currentMember.nickname, text: `[${target.title}] 체크 인증 완료! ☑️`, isPrivate: false });
       showToast(`☑️ '${target.title}' 체크 인증 완료!`);
     }
 
     async function submitPhotoVerification() {
-      const target = routines.find(r => r.id === verifyingRoutineId);
+      const activeList = getActiveRoutinesList();
+      const target = activeList.find(r => String(r.id) === String(verifyingRoutineId));
       if (!target || !verifyingPhotoFile) return;
 
       const btn = document.getElementById('submit-photo-verify-btn');
@@ -2986,17 +3353,29 @@
       }
 
       const memo = document.getElementById('verify-photo-memo-input').value.trim();
-      target.completed = true;
-      target.completedDate = getTodayStr();
-      target.verifyMethod = 'photo';
-      target.streak += 1;
+      if (isViewingFixedGroupRoom()) {
+        setFixedGroupRoutineStatus(target.id, {
+          completed: true,
+          restProtected: false,
+          verifyMethod: 'photo',
+          streak: (target.streak || 1) + 1
+        });
+      } else {
+        const realTarget = routines.find(r => String(r.id) === String(verifyingRoutineId));
+        if (realTarget) {
+          realTarget.completed = true;
+          realTarget.completedDate = getTodayStr();
+          realTarget.verifyMethod = 'photo';
+          realTarget.streak += 1;
+          localStorage.setItem('y40_routines', JSON.stringify(routines));
+        }
+      }
       if (navigator.vibrate) navigator.vibrate(15);
 
       btn.textContent = '사진 인증 완료 📸';
       btn.disabled = false;
 
       closeRoutineVerifyModal();
-      localStorage.setItem('y40_routines', JSON.stringify(routines));
       renderTodayRoutines();
 
       const feedText = memo
@@ -3043,15 +3422,31 @@
       if (restCoupons <= 0) { showToast('잔여 쉬는 날 쿠폰이 없습니다.'); return; }
       const list = document.getElementById('coupon-routine-choices');
       list.innerHTML = '';
-      routines.forEach(r => {
+      const activeList = getActiveRoutinesList();
+      activeList.forEach(r => {
         const btn = document.createElement('button');
         btn.disabled = r.completed;
         btn.className = `w-full p-3 rounded-xl border text-left flex items-center justify-between ${r.completed ? 'bg-[#F7F6F3] text-[#94908A] border-black/[0.05]' : 'bg-white border-[#1F1E1C] text-[#1F1E1C]'}`;
         btn.innerHTML = `<span class="text-xs font-bold truncate">${escapeHtml(r.title)}</span><span class="text-[11px] font-extrabold text-[#DF5B2B]">${r.completed ? '완료됨' : '쿠폰 적용 →'}</span>`;
         if (!r.completed) btn.onclick = async () => {
-          restCoupons--; r.completed = true; r.restProtected = true; r.completedDate = getTodayStr();
+          restCoupons--;
           localStorage.setItem('y40_coupons', String(restCoupons));
-          localStorage.setItem('y40_routines', JSON.stringify(routines));
+          if (isViewingFixedGroupRoom()) {
+            setFixedGroupRoutineStatus(r.id, {
+              completed: true,
+              restProtected: true,
+              verifyMethod: 'coupon',
+              streak: r.streak || 1
+            });
+          } else {
+            const realTarget = routines.find(item => String(item.id) === String(r.id));
+            if (realTarget) {
+              realTarget.completed = true;
+              realTarget.restProtected = true;
+              realTarget.completedDate = getTodayStr();
+              localStorage.setItem('y40_routines', JSON.stringify(routines));
+            }
+          }
           await pushFeedToBackend({ author: currentMember.nickname, text: `🎫 [${r.title}]에 쉬는 날 쿠폰을 사용했습니다.`, isPrivate: false });
           renderTodayRoutines(); closeRestCouponModal();
         };
