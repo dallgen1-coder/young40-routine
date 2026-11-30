@@ -26,7 +26,7 @@
       --text-secondary: #5F5C58;
       --text-tertiary: #94908A;
       --border-hairline: rgba(31, 30, 28, 0.08);
-      --accent: #DF5B2B; /* 절제된 단 하나의 시그니처 포인트 컬러 */
+      --accent: #DF5B2B;
       --accent-hover: #C74D21;
       --accent-soft: rgba(223, 91, 43, 0.10);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
@@ -49,13 +49,11 @@
     .no-scrollbar::-webkit-scrollbar { display: none; }
     .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
-    /* 미세한 종이 그레인 질감 (촉각적 깊이감) */
     .grain-overlay {
       background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
       opacity: 0.018;
     }
 
-    /* AI스러운 보라/파랑 그라데이션을 절제된 무채색 캔버스 & 시그니처 오렌지 위계로 재정의 */
     .app-shell {
       background-color: var(--bg-canvas);
       color: var(--text-primary);
@@ -86,9 +84,8 @@
     .accent-text { color: var(--accent); }
     .accent-soft-bg { background-color: var(--accent-soft); color: var(--accent); }
 
-    /* 리퀴드 글래스 하단 플로팅 독 (Thumb-Zone UI) */
     .liquid-glass-dock {
-      background: rgba(255, 255, 255, 0.82);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(20px) saturate(180%);
       -webkit-backdrop-filter: blur(20px) saturate(180%);
       border: 1px solid rgba(31, 30, 28, 0.08);
@@ -111,10 +108,8 @@
 </head>
 <body class="p-0 sm:p-6">
 
-  <!-- 모바일에서는 화면 꽉 찬 네이티브 앱 모드, PC에서는 정제된 하드웨어 프레임 -->
   <div class="app-shell relative w-full sm:max-w-[420px] h-[100dvh] sm:h-[840px] sm:max-h-[95vh] sm:rounded-[44px] sm:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.14)] sm:border-[10px] sm:border-[#242220] overflow-hidden flex flex-col">
     
-    <!-- 미세 종이 질감 레이어 -->
     <div class="grain-overlay pointer-events-none absolute inset-0 z-50"></div>
 
     <!-- Safari 초대 링크 접속 시 자동 복사 안내 배너 -->
@@ -147,16 +142,19 @@
 
     <!-- 앱 상단 에디토리얼 헤더 -->
     <header class="bg-[#F7F6F3]/90 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-black/[0.06] shrink-0 z-10 gap-1.5">
-      <div class="flex items-center gap-2.5 min-w-0">
-        <div class="w-8 h-8 rounded-xl bg-[#1F1E1C] flex items-center justify-center text-white font-extrabold text-[10px] tracking-tighter shrink-0">
+      <div class="flex items-center gap-2 min-w-0">
+        <button id="header-home-btn" onclick="goToLobbyHome()" class="hidden px-2 py-1 bg-[#EFECE6] hover:bg-neutral-200 text-[#1F1E1C] text-[10px] font-extrabold rounded-lg shrink-0 transition active:scale-95" title="홈(방 목록)으로 나가기">
+          🏠 홈으로
+        </button>
+        <div id="header-brand-icon" class="w-8 h-8 rounded-xl bg-[#1F1E1C] flex items-center justify-center text-white font-extrabold text-[10px] tracking-tighter shrink-0">
           Y40
         </div>
         <div class="min-w-0">
-          <div class="flex items-center gap-1.5">
-            <h1 id="header-group-name" class="text-[13px] font-extrabold text-[#1F1E1C] tracking-tight truncate">영포티루틴</h1>
-            <span id="mobile-live-dot" class="sm:hidden text-[9px] font-extrabold text-emerald-700 bg-emerald-50 border border-emerald-200/60 px-1.5 py-0.2 rounded-full shrink-0">● LIVE</span>
+          <div class="flex items-center gap-1">
+            <h1 id="header-group-name" class="text-[13px] font-extrabold text-[#1F1E1C] tracking-tight truncate">홈 · 내 루틴 라운지</h1>
+            <span id="header-plus-badge" class="hidden text-[9px] font-extrabold bg-[#DF5B2B] text-white px-1.5 py-0.2 rounded-full shrink-0">PLUS</span>
           </div>
-          <span id="header-invite-code" class="text-[10px] text-[#DF5B2B] font-bold block truncate tabular-nums">초대코드: 202601</span>
+          <span id="header-invite-code" class="text-[10px] text-[#5F5C58] font-bold block truncate tabular-nums">참여 중인 방 0개</span>
         </div>
       </div>
 
@@ -169,10 +167,10 @@
         </button>
         <button onclick="openProfileModal()" class="flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 bg-white hover:bg-neutral-100 border border-black/[0.08] rounded-full transition active:scale-95" title="내 프로필 & 로그인 관리">
           <span id="header-avatar-box" class="w-5 h-5 rounded-full bg-[#EFECE6] flex items-center justify-center text-xs overflow-hidden shrink-0 border border-black/[0.06]">🙋🏻‍♂️</span>
-          <span id="header-nickname-text" class="text-[11px] font-extrabold text-[#1F1E1C] max-w-[48px] truncate">게스트</span>
+          <span id="header-nickname-text" class="text-[11px] font-extrabold text-[#1F1E1C] max-w-[44px] truncate">게스트</span>
         </button>
         <button onclick="openInviteJoinModal()" class="primary-dark-btn px-2.5 py-1.5 text-[11px] font-extrabold rounded-full">
-          + 초대
+          + 방입장
         </button>
       </div>
     </header>
@@ -180,21 +178,21 @@
     <!-- 메인 콘텐츠 -->
     <main id="app-content" class="flex-1 overflow-y-auto no-scrollbar bg-[#F7F6F3] pb-28">
       
-      <!-- ================= 1. 오늘루틴 ================= -->
+      <!-- ================= 1. 오늘루틴 (홈 로비 + 소그룹 방 겸용) ================= -->
       <section id="tab-today" class="p-4 space-y-4">
-        <!-- 상단 에디토리얼 대시보드 카드 (무채색 고대비 + 단 하나의 오렌지 액센트) -->
+        <!-- 상단 에디토리얼 대시보드 카드 -->
         <div class="bg-[#1F1E1C] rounded-2xl p-4 text-white shadow-sm relative overflow-hidden">
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-2 mb-2.5">
               <span id="today-date-badge" class="inline-flex items-center gap-1.5 bg-white/10 text-neutral-200 text-[10px] font-bold px-2.5 py-1 rounded-full tabular-nums">
-                2026.11.26 (목)
+                2026.11.30 (월)
               </span>
               <button onclick="openRestCouponModal()" class="flex items-center gap-1 bg-white hover:bg-neutral-100 text-[#1F1E1C] font-extrabold text-[11px] px-2.5 py-1 rounded-full transition active:scale-95">
                 <span>🎫 쉬는 날 쿠폰 <span class="text-[#DF5B2B] tabular-nums" id="coupon-count-text">2</span>장</span>
               </button>
             </div>
-            <p class="text-[13px] font-bold leading-snug text-neutral-100">
-              나만의 핵심 루틴(1~5개)을 등록하고 원클릭 체크로 소그룹 팀원들과 실시간 공유하세요.
+            <p id="dashboard-subtitle-text" class="text-[13px] font-bold leading-snug text-neutral-100">
+              나만의 핵심 루틴을 등록하고 사진 또는 체크 인증으로 매일의 성취를 기록하세요.
             </p>
             <div class="mt-3.5 bg-white/[0.07] border border-white/[0.08] rounded-xl p-3">
               <div class="flex items-center justify-between text-xs mb-2">
@@ -210,83 +208,122 @@
 
         <!-- 나의 오늘 루틴 -->
         <div>
-          <div class="flex items-center justify-between mb-2.5 px-0.5">
-            <div class="flex items-center gap-1.5">
-              <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight">나의 오늘 루틴</h2>
-              <span id="routine-count-pill" class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-full tabular-nums">0/5개</span>
+          <div class="flex items-center justify-between mb-2.5 px-0.5 gap-1.5">
+            <div class="flex items-center gap-1.5 min-w-0">
+              <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight truncate">나의 오늘 루틴</h2>
+              <span id="routine-count-pill" class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-full tabular-nums shrink-0">0/5개</span>
             </div>
-            <button onclick="openRoutineFormModal()" class="accent-btn px-2.5 py-1 text-[11px] font-extrabold rounded-lg flex items-center gap-1">
-              <i data-lucide="plus" class="w-3.5 h-3.5"></i> 루틴 추가
-            </button>
+            <div class="flex items-center gap-1.5 shrink-0">
+              <button id="routine-section-home-btn" onclick="goToLobbyHome()" class="hidden px-2.5 py-1 bg-[#EFECE6] hover:bg-neutral-200 text-[#1F1E1C] text-[11px] font-extrabold rounded-lg transition active:scale-95">
+                🏠 홈으로
+              </button>
+              <button onclick="openRoutineFormModal()" class="accent-btn px-2.5 py-1 text-[11px] font-extrabold rounded-lg flex items-center gap-1">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> 루틴 추가
+              </button>
+            </div>
           </div>
           <div id="my-routines-list" class="space-y-2"></div>
         </div>
 
-        <!-- 실시간 소그룹 현황 -->
-        <div class="surface-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <div>
-              <div class="flex items-center gap-1.5">
-                <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight">소그룹 실시간 현황</h2>
-                <span id="group-member-count-badge" class="text-[10px] font-bold bg-[#EFECE6] text-[#5F5C58] px-2 py-0.5 rounded-full">1명 참여중</span>
-              </div>
-              <p class="text-[11px] text-[#94908A] mt-0.5">팀원 프로필 터치 시 상세 보기 · 친구 추가 · 1:1 메시지</p>
-            </div>
-            <button onclick="openInviteJoinModal()" class="px-2.5 py-1.5 bg-[#EFECE6] hover:bg-neutral-200 text-[#1F1E1C] rounded-xl text-xs font-bold flex items-center gap-1 transition">
-              <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> 초대
-            </button>
-          </div>
-
-          <!-- 소그룹 공동 목표 평균 게이지 -->
-          <div class="bg-[#F7F6F3] rounded-xl p-3 border border-black/[0.05]">
-            <div class="flex items-center justify-between text-[11px] mb-1.5">
-              <span class="font-bold text-[#5F5C58]">우리 팀 오늘 평균 달성률</span>
-              <span id="group-avg-label" class="font-extrabold text-[#1F1E1C] tabular-nums">0%</span>
-            </div>
-            <div class="w-full h-1.5 bg-black/[0.07] rounded-full overflow-hidden">
-              <div id="group-avg-bar" class="h-full bg-[#1F1E1C] rounded-full transition-all duration-500" style="width: 0%;"></div>
-            </div>
-          </div>
-
-          <div id="group-members-list" class="space-y-2"></div>
-        </div>
-
-        <!-- 실시간 인증 피드 & 한 줄 회고 -->
-        <div class="surface-card rounded-2xl p-4 space-y-3">
-          <div class="flex items-center justify-between">
-            <h2 class="text-[14px] font-extrabold text-[#1F1E1C] flex items-center gap-1.5">
-              <span class="w-2 h-2 rounded-full bg-[#DF5B2B]"></span>
-              실시간 완료 피드 & 한 줄 회고
-            </h2>
-            <button id="diary-privacy-toggle" onclick="toggleDiaryPrivacy()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EFECE6] text-[#5F5C58] hover:text-[#1F1E1C] transition flex items-center gap-1">
-              <i data-lucide="globe" class="w-3 h-3"></i>
-              <span id="diary-privacy-text">그룹 공유</span>
-            </button>
-          </div>
-
-          <div class="bg-[#F7F6F3] border border-black/[0.06] rounded-xl p-3 space-y-2">
+        <!-- ================= VIEW A: 홈 화면 (로비: 내가 참여 중인 방 목록 & 새 방 입장) ================= -->
+        <div id="home-lobby-section" class="space-y-4">
+          <div class="surface-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <span class="text-[11px] font-bold text-[#1F1E1C]">오늘의 디지털 다이어리 한 줄 기록</span>
-              <div class="flex items-center gap-1 text-sm" id="quick-mood-selector">
-                <button onclick="selectQuickMood('🔥', this)" class="quick-mood-btn p-1 rounded-lg bg-white border border-black/15">🔥</button>
-                <button onclick="selectQuickMood('😊', this)" class="quick-mood-btn p-1 rounded-lg opacity-50 hover:opacity-100">😊</button>
-                <button onclick="selectQuickMood('📚', this)" class="quick-mood-btn p-1 rounded-lg opacity-50 hover:opacity-100">📚</button>
-                <button onclick="selectQuickMood('😴', this)" class="quick-mood-btn p-1 rounded-lg opacity-50 hover:opacity-100">😴</button>
+              <div>
+                <div class="flex items-center gap-1.5">
+                  <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight">📌 내가 참여 중인 소그룹 방</h2>
+                  <span id="saved-rooms-count-badge" class="text-[10px] font-extrabold bg-[#EFECE6] text-[#1F1E1C] px-2 py-0.5 rounded-full tabular-nums">0개</span>
+                </div>
+                <p class="text-[11px] text-[#94908A] mt-0.5">한 번 입장한 방은 자동 저장되며, 터치하면 즉시 재입장합니다</p>
               </div>
+              <button onclick="openInviteJoinModal()" class="primary-dark-btn px-2.5 py-1.5 rounded-xl text-[11px] font-extrabold flex items-center gap-1 shrink-0">
+                <i data-lucide="plus" class="w-3.5 h-3.5"></i> 방 추가
+              </button>
             </div>
-            <div class="flex gap-1.5">
-              <input id="today-diary-input" type="text" placeholder="오늘 루틴을 실천하며 느낀 점을 한 줄로 남겨보세요..." class="flex-1 bg-white border border-black/[0.1] rounded-xl px-3 py-2 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
-              <button onclick="submitQuickDiary()" class="primary-dark-btn px-3.5 py-2 text-xs font-extrabold rounded-xl shrink-0">
-                기록
+
+            <div id="saved-rooms-list" class="space-y-2"></div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="createNewGroupRoom()" class="py-2.5 px-3 bg-[#F7F6F3] hover:bg-[#EFECE6] border border-black/[0.08] text-[#1F1E1C] font-extrabold text-xs rounded-xl transition">
+                ✨ 새 소그룹 방 만들기
+              </button>
+              <button onclick="openInviteJoinModal()" class="py-2.5 px-3 bg-[#F7F6F3] hover:bg-[#EFECE6] border border-black/[0.08] text-[#1F1E1C] font-extrabold text-xs rounded-xl transition">
+                🔑 초대코드로 입장
               </button>
             </div>
           </div>
+        </div>
 
-          <div id="live-feed-list" class="space-y-2"></div>
+        <!-- ================= VIEW B: 소그룹 방 내부 (실시간 팀원 현황 & 피드) ================= -->
+        <div id="active-room-section" class="hidden space-y-4">
+          <!-- 실시간 소그룹 현황 -->
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="min-w-0">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight">소그룹 실시간 현황</h2>
+                  <span id="group-member-count-badge" class="text-[10px] font-bold bg-[#EFECE6] text-[#5F5C58] px-2 py-0.5 rounded-full tabular-nums">1/3명</span>
+                </div>
+                <p class="text-[11px] text-[#94908A] mt-0.5">팀원 프로필 터치 시 상세 보기 · 친구 추가 · 1:1 메시지</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button onclick="openInviteJoinModal()" class="px-2.5 py-1.5 bg-[#EFECE6] hover:bg-neutral-200 text-[#1F1E1C] rounded-xl text-xs font-bold flex items-center gap-1 transition">
+                  <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> 초대
+                </button>
+              </div>
+            </div>
+
+            <!-- 소그룹 공동 목표 평균 게이지 -->
+            <div class="bg-[#F7F6F3] rounded-xl p-3 border border-black/[0.05]">
+              <div class="flex items-center justify-between text-[11px] mb-1.5">
+                <span class="font-bold text-[#5F5C58]">우리 팀 오늘 평균 달성률</span>
+                <span id="group-avg-label" class="font-extrabold text-[#1F1E1C] tabular-nums">0%</span>
+              </div>
+              <div class="w-full h-1.5 bg-black/[0.07] rounded-full overflow-hidden">
+                <div id="group-avg-bar" class="h-full bg-[#1F1E1C] rounded-full transition-all duration-500" style="width: 0%;"></div>
+              </div>
+            </div>
+
+            <div id="group-members-list" class="space-y-2"></div>
+          </div>
+
+          <!-- 실시간 인증 피드 & 한 줄 회고 -->
+          <div class="surface-card rounded-2xl p-4 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-[14px] font-extrabold text-[#1F1E1C] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#DF5B2B]"></span>
+                실시간 인증 피드 & 한 줄 회고
+              </h2>
+              <button id="diary-privacy-toggle" onclick="toggleDiaryPrivacy()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EFECE6] text-[#5F5C58] hover:text-[#1F1E1C] transition flex items-center gap-1">
+                <i data-lucide="globe" class="w-3 h-3"></i>
+                <span id="diary-privacy-text">그룹 공유</span>
+              </button>
+            </div>
+
+            <div class="bg-[#F7F6F3] border border-black/[0.06] rounded-xl p-3 space-y-2">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-bold text-[#1F1E1C]">오늘의 디지털 다이어리 한 줄 기록</span>
+                <div class="flex items-center gap-1 text-sm" id="quick-mood-selector">
+                  <button onclick="selectQuickMood('🔥', this)" class="quick-mood-btn p-1 rounded-lg bg-white border border-black/15">🔥</button>
+                  <button onclick="selectQuickMood('😊', this)" class="quick-mood-btn p-1 rounded-lg opacity-50 hover:opacity-100">😊</button>
+                  <button onclick="selectQuickMood('📚', this)" class="quick-mood-btn p-1 rounded-lg opacity-50 hover:opacity-100">📚</button>
+                  <button onclick="selectQuickMood('😴', this)" class="quick-mood-btn p-1 rounded-lg opacity-50 hover:opacity-100">😴</button>
+                </div>
+              </div>
+              <div class="flex gap-1.5">
+                <input id="today-diary-input" type="text" placeholder="오늘 루틴을 실천하며 느낀 점을 한 줄로 남겨보세요..." class="flex-1 bg-white border border-black/[0.1] rounded-xl px-3 py-2 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
+                <button onclick="submitQuickDiary()" class="primary-dark-btn px-3.5 py-2 text-xs font-extrabold rounded-xl shrink-0">
+                  기록
+                </button>
+              </div>
+            </div>
+
+            <div id="live-feed-list" class="space-y-2"></div>
+          </div>
         </div>
       </section>
 
-      <!-- ================= 2. 탐색·설계 ================= -->
+      <!-- ================= 2. 탐색·설계 (루틴 참고 마켓 무료/유료 + AI 맞춤 추천) ================= -->
       <section id="tab-explore" class="hidden p-4 space-y-4">
         <div class="bg-[#EAE7E1] p-1 rounded-2xl grid grid-cols-2 gap-1">
           <button id="subtab-market-btn" onclick="switchExploreSubtab('market')" class="py-2 text-xs font-extrabold rounded-xl bg-white text-[#1F1E1C] shadow-2xs transition">
@@ -298,8 +335,22 @@
         </div>
 
         <div id="explore-market-view" class="space-y-3">
+          <!-- 상단 플러스 멤버십 안내 미니 배너 -->
+          <div id="market-plus-banner" class="bg-[#1F1E1C] text-white rounded-2xl p-3 flex items-center justify-between gap-2">
+            <div class="min-w-0">
+              <p class="text-[11px] font-extrabold text-[#DF5B2B]">✨ 영포티루틴 PLUS 혜택</p>
+              <p id="market-plus-banner-text" class="text-[11px] text-neutral-200 truncate mt-0.5">월 1,900원으로 모든 유료 프리미엄 루틴 무제한 잠금 해제!</p>
+            </div>
+            <button id="market-plus-banner-btn" onclick="switchTab('plus')" class="accent-btn px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold shrink-0">
+              자세히 보기
+            </button>
+          </div>
+
+          <!-- 카테고리 + 무료/유료 필터 -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
             <button onclick="filterMarket('all')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#1F1E1C] text-white shrink-0 transition" data-cat="all">전체</button>
+            <button onclick="filterMarket('free')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="free">🆓 무료 루틴</button>
+            <button onclick="filterMarket('paid')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#DF5B2B] border border-[#DF5B2B]/30 shrink-0 transition" data-cat="paid">👑 유료 · PLUS</button>
             <button onclick="filterMarket('univ')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="univ">대학생</button>
             <button onclick="filterMarket('exam')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="exam">수험생</button>
             <button onclick="filterMarket('worker')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="worker">직장인</button>
@@ -365,7 +416,6 @@
 
       <!-- ================= 3. 리포트·일기 ================= -->
       <section id="tab-report" class="hidden p-4 space-y-4">
-        <!-- 비대칭 벤토 스타일 통계 3칸 -->
         <div class="grid grid-cols-3 gap-2">
           <div class="surface-card rounded-2xl p-3 text-center">
             <span class="text-[10px] font-bold text-[#94908A] block">누적 평균 달성률</span>
@@ -390,7 +440,6 @@
             <span id="weekly-avg-badge" class="accent-soft-bg text-xs font-extrabold px-2.5 py-1 rounded-full tabular-nums">주간 평균 0%</span>
           </div>
 
-          <!-- 이번 주 실제 요일별 그래프 -->
           <div id="weekly-bars-grid" class="grid grid-cols-7 gap-2 items-end h-32 pt-3 px-1"></div>
 
           <div class="mt-4 pt-3 border-t border-black/[0.06]">
@@ -429,7 +478,6 @@
             주간 다이어리 누적 저장하기
           </button>
 
-          <!-- 누적된 다이어리 아카이브 목록 -->
           <div class="pt-3 border-t border-black/[0.06] space-y-2">
             <h4 class="text-xs font-extrabold text-[#1F1E1C]">누적 다이어리 보관함</h4>
             <div id="saved-diaries-list" class="space-y-2"></div>
@@ -437,35 +485,91 @@
         </div>
       </section>
 
-      <!-- ================= 4. 플러스 ================= -->
+      <!-- ================= 4. 플러스 (월 1,900원 멤버십 & 무료 vs 플러스 비교) ================= -->
       <section id="tab-plus" class="hidden p-4 space-y-4">
-        <div class="surface-card rounded-2xl p-4 space-y-2.5">
+        <!-- 상단 플러스 멤버십 히어로 카드 -->
+        <div class="bg-[#1F1E1C] rounded-3xl p-5 text-white shadow-md relative overflow-hidden space-y-3">
           <div class="flex items-center justify-between">
-            <h2 class="text-xs font-extrabold text-[#1F1E1C]">📱 바탕화면 배너 위젯 실시간 미리보기</h2>
-            <span class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-full">PLUS 전용</span>
+            <span class="text-[10px] font-extrabold bg-[#DF5B2B] text-white px-2.5 py-1 rounded-full">영포티루틴 PLUS</span>
+            <span id="plus-status-pill" class="text-[11px] font-bold text-neutral-300 bg-white/10 px-2.5 py-1 rounded-full">현재: 무료 플랜</span>
           </div>
-          <div class="bg-[#1F1E1C] rounded-2xl p-4 text-white">
-            <p class="text-[11px] text-[#DF5B2B] font-bold">● 오늘 마감까지 3시간 남았어요</p>
-            <p class="text-xs font-extrabold mt-0.5 text-neutral-100">나만의 핵심 루틴 · 그룹 실시간 연동</p>
+          <div>
+            <h2 class="text-lg font-extrabold tracking-tight leading-snug">커피 반 잔 가격으로<br/>루틴 제한을 모두 해제하세요</h2>
+            <p class="text-xs text-neutral-300 mt-1">계획 개수 제한 없이, 프리미엄 유료 루틴과 정예 소그룹 방까지 한 번에!</p>
+          </div>
+          <div class="bg-white/[0.08] border border-white/[0.1] rounded-2xl p-3.5 flex items-baseline justify-between">
+            <div>
+              <span class="text-[11px] text-neutral-300 block">개인 멤버십 구독료</span>
+              <span class="text-[10px] text-[#DF5B2B] font-bold">언제든 원클릭 해지 가능</span>
+            </div>
+            <div class="text-right">
+              <strong class="text-2xl font-extrabold text-white tabular-nums">월 1,900원</strong>
+            </div>
+          </div>
+          <button id="plus-subscribe-main-btn" onclick="activatePlusMembership()" class="accent-btn w-full py-3.5 font-extrabold text-xs rounded-2xl shadow-lg">
+            월 1,900원으로 영포티루틴 PLUS 시작하기 🚀
+          </button>
+        </div>
+
+        <!-- 무료 플랜 vs PLUS 혜택 비교표 -->
+        <div class="surface-card rounded-2xl p-4 space-y-3">
+          <h3 class="text-sm font-extrabold text-[#1F1E1C]">📊 무료 플랜 vs PLUS 한눈에 비교</h3>
+          <div class="divide-y divide-black/[0.06] text-xs">
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[#1F1E1C]">📌 하루 루틴 계획 구성</p>
+                <p class="text-[11px] text-[#94908A]">내가 등록할 수 있는 루틴 개수</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-[11px] text-[#94908A] line-through mr-1.5">최대 5개</span>
+                <span class="font-extrabold text-[#DF5B2B] bg-[#DF5B2B]/10 px-2 py-0.5 rounded-full">무제한</span>
+              </div>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[#1F1E1C]">👑 루틴 참고 · 마켓</p>
+                <p class="text-[11px] text-[#94908A]">전문가 · 합격생 유료 프리미엄 루틴</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-[11px] text-[#94908A] line-through mr-1.5">무료만</span>
+                <span class="font-extrabold text-[#DF5B2B] bg-[#DF5B2B]/10 px-2 py-0.5 rounded-full">전부 무제한</span>
+              </div>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[#1F1E1C]">👥 소그룹 방 최대 정원</p>
+                <p class="text-[11px] text-[#94908A]">밀도 있는 상호 피드백 & 인증</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-[11px] text-[#94908A] line-through mr-1.5">최대 3명</span>
+                <span class="font-extrabold text-[#DF5B2B] bg-[#DF5B2B]/10 px-2 py-0.5 rounded-full">최대 6명 확장</span>
+              </div>
+            </div>
+
+            <div class="py-2.5 flex items-center justify-between gap-2">
+              <div>
+                <p class="font-extrabold text-[#1F1E1C]">🎫 월간 쉬는 날 보호 쿠폰</p>
+                <p class="text-[11px] text-[#94908A]">연속 달성일(Streak) 방어권</p>
+              </div>
+              <div class="text-right shrink-0">
+                <span class="text-[11px] text-[#94908A] mr-1.5">기본 2장</span>
+                <span class="font-extrabold text-[#1F1E1C] bg-[#EFECE6] px-2 py-0.5 rounded-full">+3장 즉시 지급</span>
+              </div>
+            </div>
           </div>
         </div>
-        <div class="surface-card rounded-2xl p-4 border-2 border-[#1F1E1C] relative">
-          <span class="absolute -top-2.5 right-4 bg-[#DF5B2B] text-white text-[10px] font-extrabold px-2.5 py-0.5 rounded-full">BEST · 최대 6명</span>
-          <div class="flex items-center justify-between">
-            <div>
-              <h4 class="text-sm font-extrabold text-[#1F1E1C]">영포티루틴 그룹 플러스</h4>
-              <p class="text-[11px] text-[#5F5C58] mt-0.5">최대 6명 그룹원 전원 플러스 혜택 (1인당 약 1,300원)</p>
-            </div>
-            <p class="text-base font-extrabold text-[#1F1E1C] shrink-0 tabular-nums">월 7,900원</p>
-          </div>
-          <button onclick="showToast('🎉 영포티루틴 그룹 플러스 7일 무료 체험이 적용되었습니다!')" class="accent-btn mt-3 w-full py-2.5 font-extrabold text-xs rounded-xl">
-            그룹 플러스 시작하기
-          </button>
+
+        <!-- 소그룹 6명 정예 운영 팁 카드 -->
+        <div class="bg-[#EFECE6]/70 border border-black/[0.06] rounded-2xl p-3.5 text-[11px] text-[#5F5C58] leading-relaxed">
+          💡 <strong class="text-[#1F1E1C]">왜 3명 → 6명 확장인가요?</strong><br/>
+          루틴 인증 피드가 너무 많으면 피로도가 높아지고 서로 알림을 놓치기 쉽습니다. 무료 <b>3명(핵심 트리오)</b>에서 PLUS <b>6명(최적 스터디 그룹)</b>으로 확장하면 방장이 한 번만 구독해도 초대받은 팀원 6명까지 함께 모여 서로의 인증을 꼼꼼히 챙길 수 있습니다.
         </div>
       </section>
     </main>
 
-    <!-- 하단 엄지손가락 중심 리퀴드 글래스 플로팅 내비게이션 탭 (Thumb-Zone UI) -->
+    <!-- 하단 엄지손가락 중심 리퀴드 글래스 플로팅 내비게이션 탭 -->
     <nav class="liquid-glass-dock absolute bottom-4 inset-x-4 rounded-full p-1.5 grid grid-cols-4 gap-1 z-20">
       <button onclick="switchTab('today')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 bg-[#1F1E1C] text-white font-extrabold transition" data-tab="today">
         <i data-lucide="check-circle-2" class="w-4 h-4"></i><span class="text-[10px]">오늘루틴</span>
@@ -549,7 +653,7 @@
           <div id="friends-list-container" class="flex-1 overflow-y-auto no-scrollbar space-y-2 py-1"></div>
 
           <button onclick="copyInviteInfo()" class="w-full py-2.5 bg-[#EFECE6] hover:bg-neutral-200 text-[#1F1E1C] font-extrabold text-xs rounded-xl shrink-0 transition">
-            🔗 내 방 초대코드(<span id="friends-modal-code" class="tabular-nums">202601</span>) 복사해서 친구 부르기
+            🔗 현재 방 초대코드(<span id="friends-modal-code" class="tabular-nums">202601</span>) 복사해서 친구 부르기
           </button>
         </div>
 
@@ -605,7 +709,7 @@
       </div>
     </div>
 
-    <!-- ================= 모달 A: 디시인사이드식 닉네임+비밀번호 간편 로그인 모달 ================= -->
+    <!-- ================= 모달 A: 간편 닉네임+비밀번호 로그인 모달 ================= -->
     <div id="dc-login-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-center justify-center p-5">
       <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-3.5 max-h-[88vh] overflow-y-auto no-scrollbar">
         <div class="flex items-center justify-between">
@@ -625,7 +729,7 @@
         </div>
 
         <div class="bg-[#F7F6F3] border border-black/[0.06] rounded-2xl p-3 text-[11px] text-[#5F5C58] leading-relaxed">
-          💡 <strong class="text-[#1F1E1C]">고정닉 모드:</strong> 닉네임과 4자리 비밀번호로 로그인하면 기기에 자동 저장되며, 다른 기기에서도 내 루틴·잔디·일기·친구 목록을 그대로 불러옵니다.
+          💡 <strong class="text-[#1F1E1C]">고정닉 모드:</strong> 닉네임과 4자리 비밀번호로 로그인하면 기기에 자동 저장되며, 참여한 방 목록·루틴·잔디·일기를 그대로 불러옵니다.
         </div>
 
         <div class="space-y-2.5">
@@ -697,7 +801,7 @@
             <input id="profile-nick-input" type="text" maxlength="16" placeholder="닉네임 입력" class="w-full mt-1 bg-[#F7F6F3] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <div>
-            <label class="text-[11px] font-bold text-[#5F5C58]">비밀번호 (Supabase 관리 및 재로그인용)</label>
+            <label class="text-[11px] font-bold text-[#5F5C58]">비밀번호 (재로그인용)</label>
             <input id="profile-pw-input" type="password" maxlength="20" placeholder="비밀번호 설정 또는 변경" class="w-full mt-1 bg-[#F7F6F3] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <div>
@@ -771,11 +875,11 @@
     <div id="invite-join-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
       <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-[#EFECE6] text-[#1F1E1C] px-2.5 py-1 rounded-full">🔗 실시간 소그룹 초대·입장</span>
+          <span class="text-xs font-extrabold bg-[#EFECE6] text-[#1F1E1C] px-2.5 py-1 rounded-full">🔗 소그룹 방 입장 & 초대</span>
           <button onclick="closeInviteJoinModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <div class="bg-[#F7F6F3] border border-black/[0.06] rounded-2xl p-3.5 space-y-2">
+        <div id="invite-modal-active-room-box" class="bg-[#F7F6F3] border border-black/[0.06] rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-[#5F5C58]">현재 소그룹 초대코드 (숫자 6자리)</span>
             <button onclick="createNewGroupRoom()" class="text-[10px] font-extrabold text-[#DF5B2B] underline">+ 새 방 만들기</button>
@@ -787,10 +891,12 @@
         </div>
 
         <div class="space-y-2.5 pt-1 border-t border-black/[0.06]">
-          <h4 class="text-xs font-extrabold text-[#1F1E1C]">다른 초대코드 방으로 이동하기</h4>
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-extrabold text-[#1F1E1C]">숫자 6자리 초대코드로 방 입장하기</h4>
+            <button onclick="createNewGroupRoom()" class="text-[11px] font-extrabold text-[#DF5B2B] hover:underline">+ 새 방 생성</button>
+          </div>
           <div>
-            <label class="text-[10px] font-bold text-[#94908A]">숫자 6자리 초대코드 입력</label>
-            <input id="join-code-input" type="text" inputmode="numeric" maxlength="10" placeholder="예: 482910" class="w-full mt-1 bg-[#F7F6F3] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold font-mono tracking-widest focus:outline-none focus:border-[#1F1E1C]" />
+            <input id="join-code-input" type="text" inputmode="numeric" maxlength="10" placeholder="예: 482910" class="w-full bg-[#F7F6F3] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold font-mono tracking-widest focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <button onclick="joinGroupWithCode()" class="primary-dark-btn w-full py-3 font-extrabold text-xs rounded-xl">
             초대코드 방으로 입장하기 🚀
@@ -814,7 +920,7 @@
           <button onclick="executePendingImport('append')" class="primary-dark-btn w-full p-3.5 rounded-2xl text-left flex items-center justify-between">
             <div>
               <p class="text-xs font-extrabold text-white">➕ 기존 루틴 뒤에 추가하기</p>
-              <p class="text-[11px] text-neutral-300 mt-0.5">기존 루틴과 연속 기록을 유지한 채 빈 슬롯(최대 5개)에 추가</p>
+              <p id="import-append-subdesc" class="text-[11px] text-neutral-300 mt-0.5">기존 루틴과 연속 기록을 유지한 채 추가</p>
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-white/70 shrink-0"></i>
           </button>
@@ -829,12 +935,88 @@
       </div>
     </div>
 
+    <!-- ================= 모달 5: 루틴 인증 방식 선택 모달 (사진 인증 vs 체크 인증) ================= -->
+    <div id="routine-verify-modal" class="hidden absolute inset-0 bg-black/45 backdrop-blur-xs z-30 flex items-center justify-center p-5">
+      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold accent-soft-bg px-2.5 py-1 rounded-full">✅ 루틴 인증하기</span>
+          <button onclick="closeRoutineVerifyModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="space-y-1">
+          <h3 id="verify-modal-routine-title" class="text-base font-extrabold text-[#1F1E1C]">루틴 이름</h3>
+          <p class="text-xs text-[#5F5C58]">원하는 인증 방식을 선택하면 기록과 피드에 바로 반영됩니다.</p>
+        </div>
+
+        <input type="file" id="routine-verify-photo-input" accept="image/*" class="hidden" onchange="handleRoutineVerifyPhotoSelect(event)" />
+
+        <div id="verify-choice-buttons" class="grid grid-cols-2 gap-2.5 pt-1">
+          <button type="button" onclick="triggerRoutinePhotoPicker()" class="p-4 rounded-2xl border-2 border-[#1F1E1C] bg-[#1F1E1C] text-white flex flex-col items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="camera" class="w-6 h-6 text-[#DF5B2B]"></i>
+            <span class="text-xs font-extrabold">📷 사진 인증</span>
+            <span class="text-[10px] text-neutral-300">촬영 · 앨범 사진 첨부</span>
+          </button>
+          <button type="button" onclick="confirmCheckOnlyVerification()" class="p-4 rounded-2xl border border-black/[0.12] bg-[#F7F6F3] hover:bg-[#EFECE6] text-[#1F1E1C] flex flex-col items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-[#DF5B2B]"></i>
+            <span class="text-xs font-extrabold">☑️ 체크 인증</span>
+            <span class="text-[10px] text-[#5F5C58]">원클릭 간편 완료</span>
+          </button>
+        </div>
+
+        <div id="verify-photo-preview-box" class="hidden space-y-3 pt-1">
+          <div class="relative rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F7F6F3]">
+            <img id="verify-photo-preview-img" src="" alt="인증 사진 미리보기" class="w-full h-44 object-cover" />
+            <button type="button" onclick="triggerRoutinePhotoPicker()" class="absolute bottom-2 right-2 bg-[#1F1E1C]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+              다시 선택
+            </button>
+          </div>
+          <input id="verify-photo-memo-input" type="text" maxlength="50" placeholder="인증 한 줄 코멘트 (선택)" class="w-full bg-[#F7F6F3] border border-black/[0.08] rounded-xl px-3 py-2 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" onclick="resetRoutineVerifyPhotoStep()" class="py-2.5 bg-[#EFECE6] text-[#5F5C58] font-bold text-xs rounded-xl">
+              이전으로
+            </button>
+            <button id="submit-photo-verify-btn" type="button" onclick="submitPhotoVerification()" class="accent-btn py-2.5 font-extrabold text-xs rounded-xl">
+              사진 인증 완료 📸
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ================= 모달 6: 플러스 업그레이드 안내 모달 (제한 도달/유료 루틴 클릭 시) ================= -->
+    <div id="plus-upsell-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-center justify-center p-5">
+      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]">
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold bg-[#DF5B2B] text-white px-2.5 py-1 rounded-full">👑 영포티루틴 PLUS 전용</span>
+          <button onclick="closePlusUpsellModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="upsell-modal-title" class="text-base font-extrabold text-[#1F1E1C]">PLUS 멤버십으로 제한 해제하기</h3>
+          <p id="upsell-modal-desc" class="text-xs text-[#5F5C58] leading-relaxed">
+            월 1,900원 PLUS 구독 시 하루 계획 무제한 등록, 모든 유료 프리미엄 루틴 가져오기, 소그룹 방 최대 6명 확장이 즉시 적용됩니다.
+          </p>
+        </div>
+        <div class="bg-[#F7F6F3] border border-black/[0.06] rounded-2xl p-3 space-y-1.5 text-[11px] text-[#1F1E1C] font-bold">
+          <p>✅ 루틴 계획 구성: 최대 5개 → <span class="text-[#DF5B2B]">무제한</span></p>
+          <p>✅ 마켓 유료 루틴: <span class="text-[#DF5B2B]">전부 무제한 가져오기</span></p>
+          <p>✅ 소그룹 방 정원: 최대 3명 → <span class="text-[#DF5B2B]">최대 6명 확장</span></p>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <button onclick="closePlusUpsellModal()" class="py-2.5 bg-[#EFECE6] text-[#5F5C58] font-bold text-xs rounded-xl">
+            닫기
+          </button>
+          <button onclick="confirmUpsellUpgrade()" class="accent-btn py-2.5 font-extrabold text-xs rounded-xl">
+            월 1,900원 구독하기 🚀
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast-container" class="pointer-events-none absolute top-16 inset-x-4 z-40 flex flex-col items-center gap-2"></div>
   </div>
 
   <script>
     // =========================================================================
-    // PWA Manifest & 앱 아이콘 동적 생성 (무채색 고대비 + 시그니처 포인트 반영)
+    // PWA Manifest & 앱 아이콘 동적 생성
     // =========================================================================
     (function setupPWA() {
       const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#1F1E1C"/><circle cx="410" cy="105" r="26" fill="#DF5B2B"/><text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" fill="#ffffff" font-family="sans-serif" font-weight="900" font-size="136">영포티</text></svg>`;
@@ -855,7 +1037,7 @@
     })();
 
     // =========================================================================
-    // Supabase 연결 설정 (원본 DB 테이블 및 실시간 채널 100% 유지)
+    // Supabase 연결 설정
     // =========================================================================
     const SUPABASE_URL = 'https://envyzxfscaxfrckhleqn.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImVudnl6eGZzY2F4ZnJja2hsZXFuIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0OTI0ODgsImV4cCI6MjExMTA2ODQ4OH0.RDjM8UkVknTC75BR72vKAGVLpV15Fd9ek3fBiw6KppA';
@@ -895,6 +1077,93 @@
       return `${d.getMonth() + 1}월 ${weekNum}주차`;
     }
 
+    // ================= PLUS 멤버십 상태 및 정책 헬퍼 =================
+    let isPlusMember = localStorage.getItem('y40_is_plus') === 'true';
+
+    function getMaxRoutinesLimit() {
+      return isPlusMember ? Infinity : 5;
+    }
+
+    function getMaxRoomCapacity() {
+      return isPlusMember ? 6 : 3;
+    }
+
+    function updatePlusUI() {
+      const badge = document.getElementById('header-plus-badge');
+      const statusPill = document.getElementById('plus-status-pill');
+      const mainBtn = document.getElementById('plus-subscribe-main-btn');
+      const marketBannerText = document.getElementById('market-plus-banner-text');
+      const marketBannerBtn = document.getElementById('market-plus-banner-btn');
+
+      if (isPlusMember) {
+        if (badge) badge.classList.remove('hidden');
+        if (statusPill) {
+          statusPill.textContent = '✨ PLUS 구독중 (무제한)';
+          statusPill.className = 'text-[11px] font-extrabold text-[#DF5B2B] bg-[#DF5B2B]/15 px-2.5 py-1 rounded-full';
+        }
+        if (mainBtn) {
+          mainBtn.textContent = '✅ 영포티루틴 PLUS 이용중 (해지하기)';
+          mainBtn.className = 'w-full py-3 bg-white/15 hover:bg-white/25 text-white font-extrabold text-xs rounded-2xl transition';
+          mainBtn.onclick = cancelPlusMembership;
+        }
+        if (marketBannerText) marketBannerText.textContent = 'PLUS 회원 혜택 적용중 · 모든 무료/유료 루틴을 제한 없이 가져올 수 있습니다!';
+        if (marketBannerBtn) marketBannerBtn.classList.add('hidden');
+      } else {
+        if (badge) badge.classList.add('hidden');
+        if (statusPill) {
+          statusPill.textContent = '현재: 무료 플랜';
+          statusPill.className = 'text-[11px] font-bold text-neutral-300 bg-white/10 px-2.5 py-1 rounded-full';
+        }
+        if (mainBtn) {
+          mainBtn.textContent = '월 1,900원으로 영포티루틴 PLUS 시작하기 🚀';
+          mainBtn.className = 'accent-btn w-full py-3.5 font-extrabold text-xs rounded-2xl shadow-lg';
+          mainBtn.onclick = activatePlusMembership;
+        }
+        if (marketBannerText) marketBannerText.textContent = '월 1,900원으로 모든 유료 프리미엄 루틴 무제한 잠금 해제!';
+        if (marketBannerBtn) marketBannerBtn.classList.remove('hidden');
+      }
+      renderTodayRoutines();
+      renderMarketList(currentMarketCat);
+      renderGroupMembers();
+    }
+
+    function activatePlusMembership() {
+      isPlusMember = true;
+      localStorage.setItem('y40_is_plus', 'true');
+      restCoupons += 3;
+      localStorage.setItem('y40_coupons', String(restCoupons));
+      saveAccountToLocalRegistry();
+      updatePlusUI();
+      showToast('🎉 영포티루틴 PLUS(월 1,900원)가 활성화되었습니다! 계획 무제한 · 유료 루틴 · 방 정원 6명 확장!');
+    }
+
+    function cancelPlusMembership() {
+      isPlusMember = false;
+      localStorage.setItem('y40_is_plus', 'false');
+      saveAccountToLocalRegistry();
+      updatePlusUI();
+      showToast('무료 플랜으로 전환되었습니다.');
+    }
+
+    function openPlusUpsellModal(title, desc) {
+      document.getElementById('upsell-modal-title').textContent = title;
+      document.getElementById('upsell-modal-desc').textContent = desc;
+      document.getElementById('plus-upsell-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closePlusUpsellModal() {
+      document.getElementById('plus-upsell-modal').classList.add('hidden');
+    }
+
+    function confirmUpsellUpgrade() {
+      closePlusUpsellModal();
+      activatePlusMembership();
+    }
+
+    // ================= 홈(로비) vs 활성 방 전환 & 내가 참여한 방 목록 자동 저장 =================
+    let isInLobbyHome = localStorage.getItem('y40_in_lobby') === 'true';
+
     const storedRawCode = localStorage.getItem('y40_invite_code');
     const initialCode = normalize6DigitCode(storedRawCode) || '202601';
 
@@ -903,6 +1172,18 @@
       name: localStorage.getItem('y40_group_name') || '영포티 스터디 루틴방',
       code: initialCode
     };
+
+    let savedRooms = JSON.parse(localStorage.getItem('y40_saved_rooms') || '[]');
+    if (savedRooms.length === 0 && initialCode) {
+      savedRooms = [{
+        code: initialCode,
+        name: currentGroup.name,
+        id: currentGroup.id,
+        memberId: localStorage.getItem('y40_member_id') || null,
+        lastVisited: new Date().toISOString()
+      }];
+      localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+    }
 
     let currentMember = {
       id: localStorage.getItem('y40_member_id') || null,
@@ -914,6 +1195,139 @@
       bio: localStorage.getItem('y40_bio') || ''
     };
 
+    let activeRoomChannel = null;
+
+    function upsertSavedRoom(roomObj) {
+      if (!roomObj || !roomObj.code) return;
+      const idx = savedRooms.findIndex(r => r.code === roomObj.code);
+      const entry = {
+        code: roomObj.code,
+        name: roomObj.name || `소그룹 (${roomObj.code})`,
+        id: roomObj.id || (idx >= 0 ? savedRooms[idx].id : null),
+        memberId: roomObj.memberId !== undefined ? roomObj.memberId : (idx >= 0 ? savedRooms[idx].memberId : null),
+        lastVisited: new Date().toISOString()
+      };
+      if (idx >= 0) {
+        savedRooms[idx] = entry;
+      } else {
+        savedRooms.unshift(entry);
+      }
+      localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+      saveAccountToLocalRegistry();
+      renderSavedRoomsLobby();
+    }
+
+    function removeSavedRoom(code, event) {
+      if (event) event.stopPropagation();
+      savedRooms = savedRooms.filter(r => r.code !== code);
+      localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+      saveAccountToLocalRegistry();
+      renderSavedRoomsLobby();
+      updateHeaderUI();
+      showToast(`🗑️ 방(${code})이 내 목록에서 제거되었습니다.`);
+    }
+
+    function goToLobbyHome() {
+      isInLobbyHome = true;
+      localStorage.setItem('y40_in_lobby', 'true');
+      if (activeRoomChannel && sb) {
+        sb.removeChannel(activeRoomChannel);
+        activeRoomChannel = null;
+      }
+      applyLobbyOrRoomView();
+      renderSavedRoomsLobby();
+      showToast('🏠 홈 화면(내 방 목록)으로 이동했습니다.');
+    }
+
+    async function enterSavedRoom(code) {
+      const target = savedRooms.find(r => r.code === code);
+      isInLobbyHome = false;
+      localStorage.setItem('y40_in_lobby', 'false');
+
+      currentGroup.code = code;
+      currentGroup.name = target?.name || `소그룹 (${code})`;
+      currentGroup.id = target?.id || null;
+      currentMember.id = target?.memberId || null;
+
+      localStorage.setItem('y40_invite_code', currentGroup.code);
+      localStorage.setItem('y40_group_name', currentGroup.name);
+      if (currentGroup.id) localStorage.setItem('y40_group_id', currentGroup.id);
+      else localStorage.removeItem('y40_group_id');
+      if (currentMember.id) localStorage.setItem('y40_member_id', currentMember.id);
+      else localStorage.removeItem('y40_member_id');
+
+      applyLobbyOrRoomView();
+      await initRealtimeGroup();
+      showToast(`🚪 [${currentGroup.name}] 방에 입장했습니다!`);
+    }
+
+    function applyLobbyOrRoomView() {
+      const lobbySec = document.getElementById('home-lobby-section');
+      const roomSec = document.getElementById('active-room-section');
+      const headerHomeBtn = document.getElementById('header-home-btn');
+      const headerBrandIcon = document.getElementById('header-brand-icon');
+      const routineHomeBtn = document.getElementById('routine-section-home-btn');
+      const dashSub = document.getElementById('dashboard-subtitle-text');
+
+      if (isInLobbyHome) {
+        lobbySec.classList.remove('hidden');
+        roomSec.classList.add('hidden');
+        headerHomeBtn.classList.add('hidden');
+        headerBrandIcon.classList.remove('hidden');
+        routineHomeBtn.classList.add('hidden');
+        dashSub.textContent = '나만의 핵심 루틴을 관리하고, 아래 참여 중인 소그룹 방을 선택해 입장하세요.';
+      } else {
+        lobbySec.classList.add('hidden');
+        roomSec.classList.remove('hidden');
+        headerHomeBtn.classList.remove('hidden');
+        headerBrandIcon.classList.add('hidden');
+        routineHomeBtn.classList.remove('hidden');
+        dashSub.textContent = '나만의 핵심 루틴을 등록하고 사진 또는 체크 인증으로 소그룹 팀원들과 실시간 공유하세요.';
+      }
+      updateHeaderUI();
+      lucide.createIcons();
+    }
+
+    function renderSavedRoomsLobby() {
+      const container = document.getElementById('saved-rooms-list');
+      const countBadge = document.getElementById('saved-rooms-count-badge');
+      if (countBadge) countBadge.textContent = `${savedRooms.length}개`;
+      if (!container) return;
+
+      if (savedRooms.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-7 bg-[#F7F6F3] rounded-2xl border border-dashed border-black/15 space-y-1">
+            <p class="text-xs font-extrabold text-[#5F5C58]">아직 참여 중인 소그룹 방이 없습니다</p>
+            <p class="text-[11px] text-[#94908A]">아래 버튼으로 새 방을 만들거나 친구의 초대코드로 입장해 보세요!</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = savedRooms.map(room => `
+        <div onclick="enterSavedRoom('${escapeHtml(room.code)}')" class="p-3 rounded-2xl bg-[#F7F6F3] hover:bg-[#EFECE6] border border-black/[0.07] flex items-center justify-between gap-2 cursor-pointer transition group">
+          <div class="flex items-center gap-3 min-w-0 flex-1">
+            <div class="w-10 h-10 rounded-xl bg-[#1F1E1C] text-white flex flex-col items-center justify-center shrink-0">
+              <span class="text-[9px] text-[#DF5B2B] font-extrabold leading-none">CODE</span>
+              <span class="text-[11px] font-mono font-extrabold tracking-tight mt-0.5">${escapeHtml(room.code)}</span>
+            </div>
+            <div class="min-w-0">
+              <p class="text-xs font-extrabold text-[#1F1E1C] group-hover:text-[#DF5B2B] truncate transition">${escapeHtml(room.name)}</p>
+              <p class="text-[10px] text-[#5F5C58] mt-0.5">초대코드: <span class="font-mono font-bold">${escapeHtml(room.code)}</span> · 터치하여 입장</p>
+            </div>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="primary-dark-btn px-2.5 py-1.5 text-[10px] font-extrabold rounded-lg">입장 →</span>
+            <button type="button" onclick="removeSavedRoom('${escapeHtml(room.code)}', event)" class="p-1.5 text-[#94908A] hover:text-rose-500 rounded-lg" title="목록에서 방 나가기">
+              <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    // ================= 루틴 초기화 및 상태 =================
     let activeRoutineDateKey = getTodayStr();
 
     function normalizeRoutinesForToday(list) {
@@ -926,7 +1340,8 @@
           ...r,
           completed: isDoneToday || isRestToday,
           restProtected: isRestToday,
-          completedDate: (isDoneToday || isRestToday) ? today : null
+          completedDate: (isDoneToday || isRestToday) ? today : null,
+          verifyMethod: (isDoneToday || isRestToday) ? (r.verifyMethod || 'check') : null
         };
       });
     }
@@ -981,12 +1396,15 @@
     let tempProfilePhotoUrl = '';
     let tempProfilePhotoFile = null;
 
+    // ================= 루틴 참고 · 마켓 (무료 + 유료 프리미엄 루틴) =================
     const marketItems = [
       {
         id: 'mk-prof',
         category: 'univ',
-        badge: '전문가 추천',
-        title: '현직 교수 김민형 루틴',
+        isPaid: false,
+        priceLabel: '무료',
+        badge: '🆓 무료 · 전문가 추천',
+        title: '현직 교수 김민형 아침 연구 루틴',
         rate: '94%',
         preview: ['07:30 아침 논문 1편 정독', '12:30 캠퍼스 산책 20분'],
         importTasks: [
@@ -995,21 +1413,11 @@
         ]
       },
       {
-        id: 'mk-cpa',
-        category: 'exam',
-        badge: '합격생 추천',
-        title: '세무사 1차 합격생 초단기 집중 루틴',
-        rate: '91%',
-        preview: ['08:00 세법 조문 암기 40분', '14:00 재무회계 기출 20문제'],
-        importTasks: [
-          { title: '💻 세법 조문 암기 40분 집중', time: '08:00', type: 'check' },
-          { title: '✍️ 재무회계 기출 20문제 풀이', time: '14:00', type: 'check' }
-        ]
-      },
-      {
-        id: 'mk-worker',
+        id: 'mk-worker-free',
         category: 'worker',
-        badge: '직장인 추천',
+        isPaid: false,
+        priceLabel: '무료',
+        badge: '🆓 무료 · 직장인 기본',
         title: '직장인 퇴근 후 1시간 자기계발 루틴',
         rate: '86%',
         preview: ['19:30 퇴근 직후 15분 스트레칭', '20:00 직무 독서 30분'],
@@ -1017,9 +1425,54 @@
           { title: '🧘🏻‍♂️ 퇴근 직후 15분 스트레칭', time: '19:30', type: 'check' },
           { title: '📚 퇴근 후 직무 아티클·독서 30분', time: '20:00', type: 'check' }
         ]
+      },
+      {
+        id: 'mk-cpa-paid',
+        category: 'exam',
+        isPaid: true,
+        priceLabel: 'PLUS 전용',
+        badge: '👑 유료 · 수석 합격생 비법',
+        title: '세무사·CPA 동차 합격생 14시간 순공 루틴',
+        rate: '96%',
+        preview: ['07:00 세법 조문 백지복습 40분', '13:30 재무회계 기출 타임어택', '21:30 오답노트 3회독 마감'],
+        importTasks: [
+          { title: '💻 세법 조문 백지복습 40분 집중', time: '07:00', type: 'check' },
+          { title: '✍️ 재무회계 기출 20문제 타임어택', time: '13:30', type: 'check' },
+          { title: '📒 당일 틀린 문제 오답노트 3회독', time: '21:30', type: 'check' }
+        ]
+      },
+      {
+        id: 'mk-exec-paid',
+        category: 'worker',
+        isPaid: true,
+        priceLabel: 'PLUS 전용',
+        badge: '👑 유료 · 상위 1% 미라클모닝',
+        title: '실리콘밸리 시니어 PM의 새벽 5시 몰입 루틴',
+        rate: '93%',
+        preview: ['05:15 냉수 샤워 & 10분 명상', '05:40 딥워크 핵심 기획 90분', '22:30 디지털 디톡스 취침 준비'],
+        importTasks: [
+          { title: '🧘 새벽 기상 후 10분 호흡 명상', time: '05:15', type: 'check' },
+          { title: '🚀 딥워크 핵심 과제 90분 몰입', time: '05:40', type: 'check' },
+          { title: '🌙 스마트폰 끄고 수면 루틴 준비', time: '22:30', type: 'check' }
+        ]
+      },
+      {
+        id: 'mk-univ-paid',
+        category: 'univ',
+        isPaid: true,
+        priceLabel: 'PLUS 전용',
+        badge: '👑 유료 · 전액장학생 풀패키지',
+        title: '학점 4.5 + 영어 스피킹 동시 달성 루틴',
+        rate: '92%',
+        preview: ['08:30 원어민 쉐도잉 25분', '16:00 당일 전공 필기 당일 복습'],
+        importTasks: [
+          { title: '🇬🇧 아침 원어민 쉐도잉 25분', time: '08:30', type: 'check' },
+          { title: '📖 당일 전공 수업 내용 40분 복습', time: '16:00', type: 'check' }
+        ]
       }
     ];
 
+    let currentMarketCat = 'all';
     let pendingImportPayload = null;
 
     function parseAvatarDisplay(rawAvatar) {
@@ -1102,7 +1555,7 @@
       await joinGroupWithCode(code);
     }
 
-    // ================= A. 디시인사이드식 간편 로그인 & 기기 내 계정 저장/전환 =================
+    // ================= A. 간편 로그인 & 기기 내 계정 저장/전환 =================
     function renderSavedAccountsBox() {
       const savedAccounts = JSON.parse(localStorage.getItem('y40_accounts') || '{}');
       const nicks = Object.keys(savedAccounts);
@@ -1259,6 +1712,14 @@
           routines = normalizeRoutinesForToday(u.routines);
           localStorage.setItem('y40_routines', JSON.stringify(routines));
         }
+        if (Array.isArray(localExisting?.savedRooms) && localExisting.savedRooms.length > 0) {
+          savedRooms = localExisting.savedRooms;
+          localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+        }
+        if (typeof localExisting?.isPlusMember === 'boolean') {
+          isPlusMember = localExisting.isPlusMember;
+          localStorage.setItem('y40_is_plus', String(isPlusMember));
+        }
         if (localExisting?.dailyHistory) {
           dailyHistory = { ...localExisting.dailyHistory, ...dailyHistory };
           localStorage.setItem('y40_daily_history', JSON.stringify(dailyHistory));
@@ -1281,6 +1742,14 @@
         if (Array.isArray(localExisting.friends)) {
           friendsList = localExisting.friends;
           localStorage.setItem('y40_friends', JSON.stringify(friendsList));
+        }
+        if (Array.isArray(localExisting.savedRooms) && localExisting.savedRooms.length > 0) {
+          savedRooms = localExisting.savedRooms;
+          localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+        }
+        if (typeof localExisting.isPlusMember === 'boolean') {
+          isPlusMember = localExisting.isPlusMember;
+          localStorage.setItem('y40_is_plus', String(isPlusMember));
         }
         if (localExisting.routines) {
           routines = normalizeRoutinesForToday(localExisting.routines);
@@ -1317,11 +1786,14 @@
       submitBtn.disabled = false;
 
       closeDcLoginModal();
-      updateHeaderUI();
-      renderTodayRoutines();
+      updatePlusUI();
+      applyLobbyOrRoomView();
+      renderSavedRoomsLobby();
       renderReportAndDiary();
       initRealtimeDmChannel();
-      await initRealtimeGroup();
+      if (!isInLobbyHome) {
+        await initRealtimeGroup();
+      }
     }
 
     async function enterAsGuest() {
@@ -1337,10 +1809,13 @@
       };
       persistCurrentMember();
       closeDcLoginModal();
-      updateHeaderUI();
+      applyLobbyOrRoomView();
+      renderSavedRoomsLobby();
       renderTodayRoutines();
       initRealtimeDmChannel();
-      await initRealtimeGroup();
+      if (!isInLobbyHome) {
+        await initRealtimeGroup();
+      }
       showToast(`👋 '${currentMember.nickname}'(유동)으로 입장했습니다.`);
     }
 
@@ -1366,6 +1841,8 @@
         avatar: currentMember.avatar,
         photoUrl: currentMember.photoUrl,
         bio: currentMember.bio,
+        isPlusMember,
+        savedRooms,
         friends: friendsList,
         routines,
         dailyHistory,
@@ -1499,8 +1976,10 @@
       closeProfileModal();
       updateHeaderUI();
       initRealtimeDmChannel();
-      await syncMyMemberRecord();
-      await fetchGroupMembers();
+      if (!isInLobbyHome) {
+        await syncMyMemberRecord();
+        await fetchGroupMembers();
+      }
       showToast('✅ 프로필이 저장되었습니다!');
     }
 
@@ -1852,10 +2331,14 @@
       showToast(`🗑️ '${nick}'님을 친구 목록에서 삭제했습니다.`);
     }
 
-    // ================= 0. 나만의 루틴 직접 추가 / 수정 / 삭제 =================
+    // ================= 0. 나만의 루틴 직접 추가 / 수정 / 삭제 (무료 5개 vs PLUS 무제한) =================
     function openRoutineFormModal(editId = null) {
-      if (!editId && routines.length >= 5) {
-        showToast('핵심 루틴은 최대 5개까지 등록할 수 있습니다.');
+      const maxLimit = getMaxRoutinesLimit();
+      if (!editId && routines.length >= maxLimit) {
+        openPlusUpsellModal(
+          '무료 플랜은 하루 최대 5개까지 등록할 수 있어요',
+          '영포티루틴 PLUS(월 1,900원)로 업그레이드하면 개수 제한 없이 무제한으로 루틴을 구성할 수 있습니다!'
+        );
         return;
       }
       editingRoutineId = editId;
@@ -1959,6 +2442,7 @@
           progress: calcMyProgress().pct,
           status_text: `${bioPrefix}${calcMyProgress().done}/${calcMyProgress().total} 완료`
         }];
+        upsertSavedRoom({ code: currentGroup.code, name: currentGroup.name, id: null, memberId: 'local-me' });
         renderGroupMembers();
         return;
       }
@@ -1982,7 +2466,17 @@
       await fetchGroupMembers();
       await fetchGroupFeeds();
 
-      sb.channel(`room-${currentGroup.id}`)
+      upsertSavedRoom({
+        code: currentGroup.code,
+        name: currentGroup.name,
+        id: currentGroup.id,
+        memberId: currentMember.id
+      });
+
+      if (activeRoomChannel) {
+        sb.removeChannel(activeRoomChannel);
+      }
+      activeRoomChannel = sb.channel(`room-${currentGroup.id}`)
         .on('postgres_changes', { event: '*', schema: 'public', table: 'group_members', filter: `group_id=eq.${currentGroup.id}` }, payload => {
           fetchGroupMembers();
           if (payload.eventType === 'INSERT' && payload.new.id !== currentMember.id) {
@@ -2044,7 +2538,12 @@
       if (inserted) {
         currentMember.id = inserted.id;
         localStorage.setItem('y40_member_id', inserted.id);
-        saveAccountToLocalRegistry();
+        upsertSavedRoom({
+          code: currentGroup.code,
+          name: currentGroup.name,
+          id: currentGroup.id,
+          memberId: inserted.id
+        });
       }
     }
 
@@ -2075,7 +2574,13 @@
 
     // ================= 2. 숫자 6자리 초대코드 생성 & 방 이동 =================
     function openInviteJoinModal() {
-      document.getElementById('modal-current-code').textContent = currentGroup.code;
+      const activeBox = document.getElementById('invite-modal-active-room-box');
+      if (isInLobbyHome) {
+        activeBox.classList.add('hidden');
+      } else {
+        activeBox.classList.remove('hidden');
+        document.getElementById('modal-current-code').textContent = currentGroup.code;
+      }
       document.getElementById('join-code-input').value = '';
       document.getElementById('invite-join-modal').classList.remove('hidden');
     }
@@ -2088,19 +2593,27 @@
       const randomCode = generateNumeric6Code();
       currentGroup.code = randomCode;
       currentGroup.name = `소그룹 (${randomCode})`;
+      currentGroup.id = null;
       currentMember.id = null;
+      isInLobbyHome = false;
+
       localStorage.removeItem('y40_member_id');
+      localStorage.removeItem('y40_group_id');
       localStorage.setItem('y40_invite_code', randomCode);
       localStorage.setItem('y40_group_name', currentGroup.name);
+      localStorage.setItem('y40_in_lobby', 'false');
+
+      closeInviteJoinModal();
+      applyLobbyOrRoomView();
 
       if (sb) {
         const { data } = await sb.from('groups').insert([{ name: currentGroup.name, invite_code: randomCode }]).select().single();
         if (data) currentGroup.id = data.id;
         await initRealtimeGroup();
       } else {
+        upsertSavedRoom({ code: randomCode, name: currentGroup.name, id: null, memberId: 'local-me' });
         updateHeaderUI();
       }
-      document.getElementById('modal-current-code').textContent = randomCode;
       showToast(`✨ 새 소그룹 방과 숫자 6자리 코드(${randomCode})가 생성되었습니다!`);
     }
 
@@ -2112,17 +2625,24 @@
         return;
       }
 
-      currentMember.id = null;
-      localStorage.removeItem('y40_member_id');
+      const existingSaved = savedRooms.find(r => r.code === code);
+      currentMember.id = existingSaved?.memberId || null;
+      if (currentMember.id) localStorage.setItem('y40_member_id', currentMember.id);
+      else localStorage.removeItem('y40_member_id');
+
       currentGroup.code = code;
+      isInLobbyHome = false;
       localStorage.setItem('y40_invite_code', code);
+      localStorage.setItem('y40_in_lobby', 'false');
 
       closeInviteJoinModal();
+      applyLobbyOrRoomView();
 
       if (!sb) {
-        currentGroup.name = `소그룹 (${code})`;
+        currentGroup.name = existingSaved?.name || `소그룹 (${code})`;
+        upsertSavedRoom({ code, name: currentGroup.name, id: null, memberId: 'local-me' });
         updateHeaderUI();
-        showToast(`⚠️ 로컬 모드에서 방 코드(${code})로 전환되었습니다.`);
+        showToast(`🚪 방 코드(${code})로 입장했습니다.`);
         return;
       }
 
@@ -2140,25 +2660,35 @@
       }
 
       await initRealtimeGroup();
-      await pushFeedToBackend({
-        author: currentMember.nickname,
-        text: `초대코드(${code})로 소그룹에 합류했습니다! 👋`,
-        isPrivate: false
-      });
+      if (!existingSaved) {
+        await pushFeedToBackend({
+          author: currentMember.nickname,
+          text: `초대코드(${code})로 소그룹에 합류했습니다! 👋`,
+          isPrivate: false
+        });
+      }
       showToast(`🎉 '${currentMember.nickname}'님으로 [${currentGroup.name}]에 입장 완료!`);
     }
 
     function copyInviteInfo() {
       const baseUrl = window.location.origin + window.location.pathname;
       const inviteUrl = `${baseUrl}?code=${currentGroup.code}`;
-      const shareText = `[영포티루틴 초대]\n우리 소그룹 루틴방에 함께해요!\n링크: ${inviteUrl}\n초대코드: ${currentGroup.code}`;
+      const shareText = `[영포티루틴 초대]
+우리 소그룹 루틴방에 함께해요!
+링크: ${inviteUrl}
+초대코드: ${currentGroup.code}`;
       navigator.clipboard?.writeText(shareText);
       showToast(`🔗 초대 링크와 숫자 코드(${currentGroup.code})가 복사되었습니다!`);
     }
 
     function updateHeaderUI() {
-      document.getElementById('header-group-name').textContent = currentGroup.name;
-      document.getElementById('header-invite-code').textContent = `초대코드: ${currentGroup.code}`;
+      if (isInLobbyHome) {
+        document.getElementById('header-group-name').textContent = '홈 · 내 루틴 라운지';
+        document.getElementById('header-invite-code').textContent = `참여 중인 방 ${savedRooms.length}개`;
+      } else {
+        document.getElementById('header-group-name').textContent = currentGroup.name;
+        document.getElementById('header-invite-code').textContent = `초대코드: ${currentGroup.code}`;
+      }
       document.getElementById('header-nickname-text').textContent = currentMember.nickname || '게스트';
       document.getElementById('header-friend-count').textContent = String(friendsList.length);
 
@@ -2170,7 +2700,7 @@
       }
     }
 
-    // ================= 3. 루틴 & 멤버 렌더링 + 실제 달성률 히스토리 누적 =================
+    // ================= 3. 루틴 & 멤버 렌더링 =================
     function calcMyProgress() {
       const total = routines.length;
       const done = routines.filter(r => r.completed).length;
@@ -2194,7 +2724,9 @@
       const container = document.getElementById('my-routines-list');
       container.innerHTML = '';
       document.getElementById('coupon-count-text').textContent = restCoupons;
-      document.getElementById('routine-count-pill').textContent = `${routines.length}/5개`;
+      document.getElementById('routine-count-pill').textContent = isPlusMember
+        ? `${routines.length}개 · 무제한`
+        : `${routines.length}/5개`;
 
       routines.forEach(r => {
         const card = document.createElement('div');
@@ -2206,9 +2738,10 @@
         if (r.restProtected) {
           actionHtml = `<span class="text-[11px] font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1.5 rounded-xl">🎫 쉬는 날 보호</span>`;
         } else if (r.completed) {
-          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-[#1F1E1C] text-white text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition"><i data-lucide="check" class="w-3.5 h-3.5"></i> 완료</button>`;
+          const doneLabel = r.verifyMethod === 'photo' ? '📸 사진인증됨' : '☑️ 인증완료';
+          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-[#1F1E1C] text-white text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition">${doneLabel}</button>`;
         } else {
-          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-[#F7F6F3] hover:bg-[#1F1E1C] hover:text-white text-[#1F1E1C] border border-black/[0.1] text-xs font-extrabold px-3 py-1.5 rounded-xl active:scale-95 transition">체크</button>`;
+          actionHtml = `<button onclick="toggleCheckRoutine(${r.id})" class="flex items-center gap-1 bg-[#F7F6F3] hover:bg-[#1F1E1C] hover:text-white text-[#1F1E1C] border border-black/[0.12] text-xs font-extrabold px-3.5 py-1.5 rounded-xl active:scale-95 transition">인증</button>`;
         }
 
         card.innerHTML = `
@@ -2238,13 +2771,21 @@
 
       recordTodayProgressSnapshot();
       renderReportAndDiary();
-      syncMyMemberRecord();
+      if (!isInLobbyHome) {
+        syncMyMemberRecord();
+      }
       lucide.createIcons();
     }
 
     function renderGroupMembers() {
       const container = document.getElementById('group-members-list');
-      document.getElementById('group-member-count-badge').textContent = `${membersList.length}명 실시간 참여중`;
+      const maxCap = getMaxRoomCapacity();
+      const capBadge = document.getElementById('group-member-count-badge');
+      if (capBadge) {
+        capBadge.textContent = isPlusMember
+          ? `${membersList.length}/${maxCap}명 (PLUS)`
+          : `${membersList.length}/${maxCap}명`;
+      }
       container.innerHTML = '';
 
       const avgPct = membersList.length === 0
@@ -2288,6 +2829,20 @@
         `;
         container.appendChild(card);
       });
+
+      // 무료 플랜 3명 정원 안내 및 PLUS 6명 확장 유도 카드
+      if (!isPlusMember && membersList.length >= 3) {
+        const upsellBox = document.createElement('div');
+        upsellBox.className = 'p-3 rounded-xl bg-[#DF5B2B]/[0.08] border border-[#DF5B2B]/25 flex items-center justify-between gap-2';
+        upsellBox.innerHTML = `
+          <div class="min-w-0">
+            <p class="text-[11px] font-extrabold text-[#DF5B2B]">무료 방 정원(3명)이 모두 찼습니다</p>
+            <p class="text-[10px] text-[#5F5C58]">PLUS 업그레이드 시 최대 6명까지 함께할 수 있어요!</p>
+          </div>
+          <button onclick="openPlusUpsellModal('소그룹 방 정원 3명 → 6명 확장', '월 1,900원 PLUS 멤버십으로 업그레이드하면 소그룹 방 인원 제한이 6명으로 즉시 확장됩니다.')" class="accent-btn px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold shrink-0">6명 확장</button>
+        `;
+        container.appendChild(upsellBox);
+      }
     }
 
     function renderLiveFeeds() {
@@ -2311,6 +2866,7 @@
     }
 
     async function pushFeedToBackend(feedObj) {
+      if (isInLobbyHome) return;
       if (sb && currentGroup.id) {
         await sb.from('feeds').insert([{
           group_id: currentGroup.id,
@@ -2325,21 +2881,134 @@
       }
     }
 
-    // ================= 4. 루틴 체크 & 상호작용 =================
-    async function toggleCheckRoutine(id) {
+    // ================= 4. 루틴 인증(사진 / 체크) & 상호작용 =================
+    let verifyingRoutineId = null;
+    let verifyingPhotoFile = null;
+    let verifyingPhotoPreviewUrl = '';
+
+    function toggleCheckRoutine(id) {
       const target = routines.find(r => r.id === id);
       if (!target) return;
       if (target.restProtected) { showToast('🎫 쉬는 날 쿠폰이 적용된 루틴입니다.'); return; }
-      target.completed = !target.completed;
-      target.completedDate = target.completed ? getTodayStr() : null;
-      if (navigator.vibrate) navigator.vibrate(12);
+
       if (target.completed) {
-        target.streak += 1;
-        await pushFeedToBackend({ author: currentMember.nickname, text: `[${target.title}] 완료! ☑️`, isPrivate: false });
-        showToast(`✅ '${target.title}' 완료!`);
+        target.completed = false;
+        target.completedDate = null;
+        target.verifyMethod = null;
+        if (target.streak > 1) target.streak -= 1;
+        localStorage.setItem('y40_routines', JSON.stringify(routines));
+        renderTodayRoutines();
+        showToast(`↩️ '${target.title}' 인증이 취소되었습니다.`);
+        return;
       }
+
+      openRoutineVerifyModal(target);
+    }
+
+    function openRoutineVerifyModal(routineObj) {
+      verifyingRoutineId = routineObj.id;
+      verifyingPhotoFile = null;
+      verifyingPhotoPreviewUrl = '';
+      document.getElementById('verify-modal-routine-title').textContent = routineObj.title;
+      document.getElementById('verify-photo-memo-input').value = '';
+      document.getElementById('routine-verify-photo-input').value = '';
+      document.getElementById('verify-choice-buttons').classList.remove('hidden');
+      document.getElementById('verify-photo-preview-box').classList.add('hidden');
+      document.getElementById('routine-verify-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeRoutineVerifyModal() {
+      verifyingRoutineId = null;
+      verifyingPhotoFile = null;
+      verifyingPhotoPreviewUrl = '';
+      document.getElementById('routine-verify-modal').classList.add('hidden');
+    }
+
+    function triggerRoutinePhotoPicker() {
+      document.getElementById('routine-verify-photo-input').click();
+    }
+
+    function resetRoutineVerifyPhotoStep() {
+      verifyingPhotoFile = null;
+      verifyingPhotoPreviewUrl = '';
+      document.getElementById('routine-verify-photo-input').value = '';
+      document.getElementById('verify-photo-preview-box').classList.add('hidden');
+      document.getElementById('verify-choice-buttons').classList.remove('hidden');
+    }
+
+    function handleRoutineVerifyPhotoSelect(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      verifyingPhotoFile = file;
+      verifyingPhotoPreviewUrl = URL.createObjectURL(file);
+      document.getElementById('verify-photo-preview-img').src = verifyingPhotoPreviewUrl;
+      document.getElementById('verify-choice-buttons').classList.add('hidden');
+      document.getElementById('verify-photo-preview-box').classList.remove('hidden');
+    }
+
+    async function confirmCheckOnlyVerification() {
+      const target = routines.find(r => r.id === verifyingRoutineId);
+      if (!target) return;
+      target.completed = true;
+      target.completedDate = getTodayStr();
+      target.verifyMethod = 'check';
+      target.streak += 1;
+      if (navigator.vibrate) navigator.vibrate(12);
+
+      closeRoutineVerifyModal();
       localStorage.setItem('y40_routines', JSON.stringify(routines));
       renderTodayRoutines();
+      await pushFeedToBackend({ author: currentMember.nickname, text: `[${target.title}] 체크 인증 완료! ☑️`, isPrivate: false });
+      showToast(`☑️ '${target.title}' 체크 인증 완료!`);
+    }
+
+    async function submitPhotoVerification() {
+      const target = routines.find(r => r.id === verifyingRoutineId);
+      if (!target || !verifyingPhotoFile) return;
+
+      const btn = document.getElementById('submit-photo-verify-btn');
+      btn.textContent = '사진 업로드 중...';
+      btn.disabled = true;
+
+      let finalPhotoUrl = null;
+      if (sb) {
+        const fileExt = verifyingPhotoFile.name.split('.').pop();
+        const fileName = `verify_${Date.now()}_${Math.random().toString(36).substring(2)}.${fileExt}`;
+        const { error } = await sb.storage.from('routine-photos').upload(fileName, verifyingPhotoFile);
+        if (!error) {
+          const { data } = sb.storage.from('routine-photos').getPublicUrl(fileName);
+          finalPhotoUrl = data.publicUrl;
+        }
+      }
+      if (!finalPhotoUrl) {
+        finalPhotoUrl = await fileToCompressedDataUrl(verifyingPhotoFile, 480);
+      }
+
+      const memo = document.getElementById('verify-photo-memo-input').value.trim();
+      target.completed = true;
+      target.completedDate = getTodayStr();
+      target.verifyMethod = 'photo';
+      target.streak += 1;
+      if (navigator.vibrate) navigator.vibrate(15);
+
+      btn.textContent = '사진 인증 완료 📸';
+      btn.disabled = false;
+
+      closeRoutineVerifyModal();
+      localStorage.setItem('y40_routines', JSON.stringify(routines));
+      renderTodayRoutines();
+
+      const feedText = memo
+        ? `[${target.title}] 사진 인증! 📸 — "${memo}"`
+        : `[${target.title}] 사진 인증 완료! 📸`;
+      await pushFeedToBackend({
+        author: currentMember.nickname,
+        text: feedText,
+        photoUrl: finalPhotoUrl,
+        isPrivate: false
+      });
+      showToast(`📸 '${target.title}' 사진 인증 완료!`);
     }
 
     async function triggerPeerAction(peerId, name, type) {
@@ -2392,35 +3061,62 @@
     }
     function closeRestCouponModal() { document.getElementById('coupon-modal').classList.add('hidden'); }
 
-    // ================= 5. 탐색·설계 탭 =================
+    // ================= 5. 탐색·설계 탭 (무료 / 유료 루틴 마켓) =================
     function renderMarketList(cat = 'all') {
+      currentMarketCat = cat;
       const container = document.getElementById('market-list-container');
-      const items = cat === 'all' ? marketItems : marketItems.filter(m => m.category === cat);
-      container.innerHTML = items.map(item => `
-        <div class="surface-card rounded-2xl p-4 space-y-2.5">
-          <div class="flex items-center justify-between">
-            <span class="text-[11px] font-extrabold bg-[#EFECE6] text-[#1F1E1C] px-2.5 py-0.5 rounded-full">${item.badge}</span>
-            <span class="text-xs font-extrabold text-[#DF5B2B] tabular-nums">평균 달성률 ${item.rate}</span>
+      if (!container) return;
+
+      let items = marketItems;
+      if (cat === 'free') items = marketItems.filter(m => !m.isPaid);
+      else if (cat === 'paid') items = marketItems.filter(m => m.isPaid);
+      else if (cat !== 'all') items = marketItems.filter(m => m.category === cat);
+
+      container.innerHTML = items.map(item => {
+        const locked = item.isPaid && !isPlusMember;
+        const badgeStyle = item.isPaid
+          ? 'bg-[#1F1E1C] text-[#DF5B2B]'
+          : 'bg-[#EFECE6] text-[#1F1E1C]';
+        const btnHtml = locked
+          ? `<button onclick="importRoutineToToday('${item.id}')" class="accent-btn w-full py-2.5 text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5">🔒 PLUS 멤버십으로 잠금 해제 후 가져오기</button>`
+          : `<button onclick="importRoutineToToday('${item.id}')" class="primary-dark-btn w-full py-2.5 text-xs font-extrabold rounded-xl">${item.isPaid ? '👑 PLUS 혜택으로 내 루틴에 추가하기' : '내 루틴에 추가하기'}</button>`;
+
+        return `
+          <div class="surface-card rounded-2xl p-4 space-y-2.5 ${item.isPaid ? 'border-[#1F1E1C]/20' : ''}">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold ${badgeStyle} px-2.5 py-0.5 rounded-full">${item.badge}</span>
+              <span class="text-xs font-extrabold text-[#DF5B2B] tabular-nums">평균 달성률 ${item.rate}</span>
+            </div>
+            <h3 class="text-sm font-extrabold text-[#1F1E1C]">${item.title}</h3>
+            <div class="bg-[#F7F6F3] rounded-xl p-2.5 space-y-1 border border-black/[0.05]">${item.preview.map(p => `<p class="text-xs text-[#5F5C58]">• ${p}</p>`).join('')}</div>
+            ${btnHtml}
           </div>
-          <h3 class="text-sm font-extrabold text-[#1F1E1C]">${item.title}</h3>
-          <div class="bg-[#F7F6F3] rounded-xl p-2.5 space-y-1 border border-black/[0.05]">${item.preview.map(p => `<p class="text-xs text-[#5F5C58]">• ${p}</p>`).join('')}</div>
-          <button onclick="importRoutineToToday('${item.id}')" class="primary-dark-btn w-full py-2.5 text-xs font-extrabold rounded-xl">내 루틴에 추가하기</button>
-        </div>
-      `).join('');
+        `;
+      }).join('');
     }
+
     function filterMarket(cat) {
       document.querySelectorAll('.market-cat-btn').forEach(btn => {
-        btn.className = btn.dataset.cat === cat
-          ? 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#1F1E1C] text-white shrink-0 transition'
-          : 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition';
+        const isSelected = btn.dataset.cat === cat;
+        if (isSelected) {
+          btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#1F1E1C] text-white shrink-0 transition';
+        } else if (btn.dataset.cat === 'paid') {
+          btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#DF5B2B] border border-[#DF5B2B]/30 shrink-0 transition';
+        } else {
+          btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition';
+        }
       });
       renderMarketList(cat);
     }
+
     function openImportModeModal(sourceTitle, tasks) {
       if (!Array.isArray(tasks) || tasks.length === 0) return;
       pendingImportPayload = { sourceTitle, tasks };
       document.getElementById('import-modal-title').textContent = `'${sourceTitle}' (${tasks.length}개 루틴)`;
       document.getElementById('import-modal-desc').textContent = `현재 ${routines.length}개의 루틴을 사용 중입니다. 기존 목록 뒤에 추가할까요, 비우고 새로 교체할까요?`;
+      document.getElementById('import-append-subdesc').textContent = isPlusMember
+        ? 'PLUS 무제한 혜택으로 기존 루틴 뒤에 제한 없이 추가'
+        : '기존 루틴과 연속 기록을 유지한 채 빈 슬롯(최대 5개)에 추가';
       document.getElementById('import-mode-modal').classList.remove('hidden');
     }
 
@@ -2432,9 +3128,10 @@
     function executePendingImport(mode) {
       if (!pendingImportPayload) return;
       const { sourceTitle, tasks } = pendingImportPayload;
+      const maxLimit = getMaxRoutinesLimit();
 
       if (mode === 'replace') {
-        routines = tasks.slice(0, 5).map((t, idx) => ({
+        routines = tasks.slice(0, maxLimit).map((t, idx) => ({
           id: Date.now() + idx,
           title: t.title,
           time: t.time || '09:00',
@@ -2451,9 +3148,13 @@
         switchTab('today');
         showToast(`🔄 기존 루틴을 비우고 '${sourceTitle}' 세트로 교체했습니다!`);
       } else {
-        const remainingSlots = 5 - routines.length;
+        const remainingSlots = maxLimit - routines.length;
         if (remainingSlots <= 0) {
-          showToast('핵심 루틴이 이미 5개 꽉 찼습니다. 교체를 선택하거나 기존 루틴을 정리해 주세요.');
+          closeImportModeModal();
+          openPlusUpsellModal(
+            '무료 플랜 루틴 한도(5개)에 도달했습니다',
+            'PLUS 멤버십(월 1,900원)을 구독하면 기존 루틴을 지우지 않고 무제한으로 추가할 수 있습니다!'
+          );
           return;
         }
         const toAdd = tasks.slice(0, remainingSlots).map((t, idx) => ({
@@ -2474,7 +3175,7 @@
         switchTab('today');
         const skipped = tasks.length - toAdd.length;
         showToast(skipped > 0
-          ? `➕ 최대 5개 제한으로 ${toAdd.length}개 루틴만 추가되었습니다.`
+          ? `➕ 무료 한도(5개)로 ${toAdd.length}개만 추가되었습니다. (PLUS 시 무제한)`
           : `➕ '${sourceTitle}' 루틴 ${toAdd.length}개가 추가되었습니다!`);
       }
     }
@@ -2482,6 +3183,13 @@
     function importRoutineToToday(id) {
       const item = marketItems.find(m => m.id === id);
       if (!item) return;
+      if (item.isPaid && !isPlusMember) {
+        openPlusUpsellModal(
+          `'${item.title}' 유료 루틴 잠금 해제`,
+          '월 1,900원 영포티루틴 PLUS 멤버십에 가입하면 마켓의 모든 유료 프리미엄 루틴을 추가 결제 없이 가져올 수 있습니다.'
+        );
+        return;
+      }
       openImportModeModal(item.title, item.importTasks);
     }
 
@@ -2704,6 +3412,7 @@
           : 'nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#1F1E1C] font-semibold transition';
       });
       if (tabName === 'report') renderReportAndDiary();
+      if (tabName === 'explore') renderMarketList(currentMarketCat);
     }
 
     function switchExploreSubtab(sub) {
@@ -2737,25 +3446,27 @@
 
     window.addEventListener('DOMContentLoaded', () => {
       updateTodayDateBadge();
-      renderMarketList('all');
       handleInviteUrlAndClipboard();
 
       if (!currentMember.nickname) {
         currentMember.nickname = '게스트';
-        updateHeaderUI();
-        renderTodayRoutines();
+        updatePlusUI();
+        applyLobbyOrRoomView();
+        renderSavedRoomsLobby();
         renderReportAndDiary();
         openDcLoginModal(true);
       } else {
-        updateHeaderUI();
-        renderTodayRoutines();
+        updatePlusUI();
+        applyLobbyOrRoomView();
+        renderSavedRoomsLobby();
         renderReportAndDiary();
         initRealtimeDmChannel();
-        initRealtimeGroup();
+        if (!isInLobbyHome) {
+          initRealtimeGroup();
+        }
       }
       lucide.createIcons();
 
-      // 앱 복귀 및 자정 경과 시 자동 일일 초기화 감지
       document.addEventListener('visibilitychange', () => {
         if (!document.hidden) {
           checkAndResetDailyRoutines(true);
