@@ -6,9 +6,9 @@
   <title>영포티루틴 - 실시간 소그룹 초대 & 루틴</title>
 
   <!-- PWA 모바일 '진짜 앱' 설정 -->
-  <meta name="theme-color" content="#F7F6F3" />
+  <meta id="meta-theme-color" name="theme-color" content="#1F1E1C" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
-  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="영포티루틴" />
   <link id="pwa-manifest" rel="manifest" />
   <link id="apple-touch-icon" rel="apple-touch-icon" />
@@ -32,9 +32,17 @@
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
+    html, body {
+      background-color: #F7F6F3;
+    }
+    @media (min-width: 640px) {
+      html, body {
+        background-color: #EAE7E1;
+      }
+    }
+
     body {
       font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-      background-color: #EAE7E1;
       color: var(--text-primary);
       margin: 0;
       padding: 0;
@@ -44,6 +52,21 @@
       justify-content: center;
       letter-spacing: -0.02em;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    .safe-top-splash {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 1.25rem);
+    }
+    .safe-top-header {
+      padding-top: calc(env(safe-area-inset-top, 0px) + 0.75rem);
+    }
+    @media (min-width: 640px) {
+      .safe-top-splash {
+        padding-top: 3.5rem;
+      }
+      .safe-top-header {
+        padding-top: 0.75rem;
+      }
     }
 
     .no-scrollbar::-webkit-scrollbar { display: none; }
@@ -130,7 +153,7 @@
     <div class="grain-overlay pointer-events-none absolute inset-0 z-50"></div>
 
     <!-- ================= 앱 시작 로딩(스플래시) 화면 ================= -->
-    <div id="app-splash-screen" class="absolute inset-0 z-50 bg-[#1F1E1C] text-white flex flex-col items-center justify-between px-7 py-14 transition-opacity duration-500">
+    <div id="app-splash-screen" class="safe-top-splash absolute inset-0 z-50 bg-[#1F1E1C] text-white flex flex-col items-center justify-between px-7 pb-14 transition-opacity duration-500">
       <div class="w-full flex items-center justify-between text-[11px] font-bold text-neutral-400">
         <span>YOUNG40 ROUTINE</span>
         <span class="text-[#DF5B2B] font-extrabold">● LIVE SYNC</span>
@@ -191,7 +214,7 @@
     </div>
 
     <!-- 앱 상단 에디토리얼 헤더 -->
-    <header class="bg-[#F7F6F3]/90 backdrop-blur-md px-4 py-3 flex items-center justify-between border-b border-black/[0.06] shrink-0 z-10 gap-1.5">
+    <header class="safe-top-header bg-[#F7F6F3]/95 backdrop-blur-md px-4 pb-3 flex items-center justify-between border-b border-black/[0.06] shrink-0 z-10 gap-1.5">
       <div class="flex items-center gap-2 min-w-0">
         <button id="header-home-btn" onclick="goToLobbyHome()" class="hidden px-2 py-1 bg-[#EFECE6] hover:bg-neutral-200 text-[#1F1E1C] text-[10px] font-extrabold rounded-lg shrink-0 transition active:scale-95" title="홈(방 목록)으로 나가기">
           🏠 홈으로
@@ -4011,6 +4034,8 @@
 
     function hideAppSplashScreen() {
       const splash = document.getElementById('app-splash-screen');
+      const themeMeta = document.getElementById('meta-theme-color');
+      if (themeMeta) themeMeta.setAttribute('content', '#F7F6F3');
       if (!splash) return;
       splash.style.opacity = '0';
       splash.style.pointerEvents = 'none';
