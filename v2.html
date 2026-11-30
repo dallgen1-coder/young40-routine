@@ -32,16 +32,21 @@
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    html, body {
+    html {
+      background-color: #1F1E1C;
+    }
+    html.app-ready {
       background-color: #F7F6F3;
+    }
+    html, body {
       width: 100%;
       height: 100%;
       min-height: 100vh;
-      min-height: -webkit-fill-available;
+      min-height: 100lvh;
       overflow: hidden;
     }
     @media (min-width: 640px) {
-      html, body {
+      html, html.app-ready, body {
         background-color: #EAE7E1;
         overflow: auto;
       }
@@ -153,7 +158,7 @@
 </head>
 <body class="p-0 sm:p-6">
 
-  <div class="app-shell fixed inset-0 sm:relative sm:inset-auto w-full h-full sm:max-w-[420px] sm:h-[840px] sm:max-h-[95vh] sm:rounded-[44px] sm:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.14)] sm:border-[10px] sm:border-[#242220] overflow-hidden flex flex-col">
+  <div class="app-shell fixed top-0 left-0 right-0 bottom-0 sm:relative sm:inset-auto w-full min-h-[100vh] min-h-[100lvh] sm:min-h-0 sm:max-w-[420px] sm:h-[840px] sm:max-h-[95vh] sm:rounded-[44px] sm:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.14)] sm:border-[10px] sm:border-[#242220] overflow-hidden flex flex-col">
     
     <div class="grain-overlay pointer-events-none absolute inset-0 z-50"></div>
 
@@ -649,7 +654,7 @@
     </main>
 
     <!-- 하단 엄지손가락 중심 리퀴드 글래스 플로팅 내비게이션 탭 -->
-    <nav class="liquid-glass-dock absolute bottom-4 inset-x-4 rounded-full p-1.5 grid grid-cols-4 gap-1 z-20">
+    <nav style="bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);" class="liquid-glass-dock absolute inset-x-4 rounded-full p-1.5 grid grid-cols-4 gap-1 z-20">
       <button onclick="switchTab('today')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 bg-[#1F1E1C] text-white font-extrabold transition" data-tab="today">
         <i data-lucide="check-circle-2" class="w-4 h-4"></i><span class="text-[10px]">오늘루틴</span>
       </button>
@@ -4038,6 +4043,7 @@
     }
 
     function hideAppSplashScreen() {
+      document.documentElement.classList.add('app-ready');
       const splash = document.getElementById('app-splash-screen');
       const themeMeta = document.getElementById('meta-theme-color');
       if (themeMeta) themeMeta.setAttribute('content', '#F7F6F3');
