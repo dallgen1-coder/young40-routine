@@ -104,6 +104,23 @@
       100% { transform: scale(1); opacity: 1; }
     }
     .animate-pop { animation: popIn 0.25s var(--ease-spring) forwards; }
+
+    @keyframes splashBarFill {
+      0% { width: 0%; }
+      65% { width: 82%; }
+      100% { width: 100%; }
+    }
+    .splash-progress-fill {
+      animation: splashBarFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes splashPulseFloat {
+      0%, 100% { transform: translateY(0px) scale(1); }
+      50% { transform: translateY(-4px) scale(1.03); }
+    }
+    .splash-logo-float {
+      animation: splashPulseFloat 1.8s ease-in-out infinite;
+    }
   </style>
 </head>
 <body class="p-0 sm:p-6">
@@ -111,6 +128,39 @@
   <div class="app-shell relative w-full sm:max-w-[420px] h-[100dvh] sm:h-[840px] sm:max-h-[95vh] sm:rounded-[44px] sm:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.14)] sm:border-[10px] sm:border-[#242220] overflow-hidden flex flex-col">
     
     <div class="grain-overlay pointer-events-none absolute inset-0 z-50"></div>
+
+    <!-- ================= 앱 시작 로딩(스플래시) 화면 ================= -->
+    <div id="app-splash-screen" class="absolute inset-0 z-50 bg-[#1F1E1C] text-white flex flex-col items-center justify-between px-7 py-14 transition-opacity duration-500">
+      <div class="w-full flex items-center justify-between text-[11px] font-bold text-neutral-400">
+        <span>YOUNG40 ROUTINE</span>
+        <span class="text-[#DF5B2B] font-extrabold">● LIVE SYNC</span>
+      </div>
+
+      <div class="flex flex-col items-center text-center space-y-5">
+        <div class="splash-logo-float relative w-20 h-20 rounded-[26px] bg-[#2B2926] border border-white/10 shadow-2xl flex items-center justify-center">
+          <span class="text-2xl font-black tracking-tighter text-white">Y40</span>
+          <span class="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-[#DF5B2B] border-2 border-[#1F1E1C]"></span>
+        </div>
+
+        <div class="space-y-1.5">
+          <h1 class="text-2xl font-extrabold tracking-tight text-white">영포티루틴</h1>
+          <p class="text-xs text-neutral-300 font-medium leading-relaxed">
+            작은 습관이 만드는 단단한 하루,<br/>소그룹과 함께하는 실시간 루틴 라운지
+          </p>
+        </div>
+
+        <div class="w-48 space-y-2 pt-2">
+          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
+            <div class="splash-progress-fill h-full bg-[#DF5B2B] rounded-full"></div>
+          </div>
+          <p id="splash-status-text" class="text-[11px] font-bold text-neutral-400 tracking-tight">오늘의 루틴과 방 목록 불러오는 중...</p>
+        </div>
+      </div>
+
+      <div class="text-center space-y-1">
+        <p class="text-[10px] font-bold text-neutral-500 tracking-widest uppercase">Daily Habit & Co-Growth</p>
+      </div>
+    </div>
 
     <!-- Safari 초대 링크 접속 시 자동 복사 안내 배너 -->
     <div id="invite-safari-banner" class="hidden bg-[#1F1E1C] text-white px-4 py-2.5 text-[11px] z-30 shrink-0 border-b border-black/10">
@@ -860,15 +910,31 @@
       </div>
     </div>
 
-    <!-- ================= 모달 2: 쉬는 날 쿠폰 선택 모달 ================= -->
+    <!-- ================= 모달 2: 쉬는 날 쿠폰 (하루 통째로 휴식) 모달 ================= -->
     <div id="coupon-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-3">
+      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]">
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1 rounded-full">🎫 쉬는 날 쿠폰 사용</span>
+          <span class="text-xs font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1 rounded-full">🎫 쉬는 날 쿠폰 (하루 전체 휴식)</span>
           <button onclick="closeRestCouponModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
-        <h3 class="text-base font-extrabold text-[#1F1E1C]">오늘 쉬어갈 루틴을 선택하세요</h3>
-        <div id="coupon-routine-choices" class="space-y-2 py-1"></div>
+        <div class="space-y-1.5">
+          <h3 class="text-base font-extrabold text-[#1F1E1C]">오늘 하루 통째로 공식 휴식할까요?</h3>
+          <p id="coupon-modal-desc" class="text-xs text-[#5F5C58] leading-relaxed">
+            쿠폰 <b>1장</b>을 사용하면 오늘의 모든 루틴이 <b>🌴 하루 전체 휴식 완료(100%)</b>로 처리되며, 연속 달성 기록과 팀원 달성률도 안전하게 보호됩니다.
+          </p>
+        </div>
+        <div class="bg-[#F7F6F3] border border-black/[0.06] rounded-2xl p-3 flex items-center justify-between text-xs">
+          <span class="font-bold text-[#5F5C58]">현재 보유 쿠폰</span>
+          <span class="font-extrabold text-[#1F1E1C] tabular-nums"><span id="modal-coupon-remain" class="text-[#DF5B2B]">2</span>장 → 사용 후 <span id="modal-coupon-after">1</span>장</span>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeRestCouponModal()" class="py-2.5 bg-[#EFECE6] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
+            취소
+          </button>
+          <button type="button" id="confirm-full-day-rest-btn" onclick="applyFullDayRestCoupon()" class="accent-btn py-2.5 font-extrabold text-xs rounded-xl">
+            🌴 오늘 통째로 쉬기
+          </button>
+        </div>
       </div>
     </div>
 
@@ -1203,18 +1269,21 @@
     }
 
     // ================= 홈(로비) vs 활성 방 전환 & 내가 참여한 방 목록 자동 저장 =================
-    let isInLobbyHome = localStorage.getItem('y40_in_lobby') === 'true';
+    // 앱 최초 실행·새로고침 시 항상 홈 화면(로비)부터 시작하도록 설정
+    let isInLobbyHome = true;
+    localStorage.setItem('y40_in_lobby', 'true');
 
     const storedRawCode = localStorage.getItem('y40_invite_code');
-    const initialCode = normalize6DigitCode(storedRawCode) || '202601';
+    const initialCode = normalize6DigitCode(storedRawCode) || '';
 
     let currentGroup = {
       id: localStorage.getItem('y40_group_id') || null,
-      name: localStorage.getItem('y40_group_name') || '영포티 스터디 루틴방',
+      name: localStorage.getItem('y40_group_name') || '홈 · 내 루틴 라운지',
       code: initialCode,
       routineMode: localStorage.getItem('y40_group_mode') || 'PERSONAL_SHARE',
       hostNickname: localStorage.getItem('y40_group_host') || '',
-      fixedRoutines: JSON.parse(localStorage.getItem('y40_group_fixed_routines') || '[]')
+      fixedRoutines: JSON.parse(localStorage.getItem('y40_group_fixed_routines') || '[]'),
+      kickedUsers: JSON.parse(localStorage.getItem('y40_group_kicked_users') || '[]')
     };
 
     // 그룹 고정 방에서 내 개인별 오늘 인증/체크 상태만 별도 보관 (방장 원본/내 개인루틴과 완전히 분리)
@@ -1225,10 +1294,10 @@
     }
 
     function isCurrentRoomHost() {
-      if (!isViewingFixedGroupRoom()) return true;
+      if (isInLobbyHome) return true;
       const myNick = (currentMember.nickname || '').trim();
       const hostNick = (currentGroup.hostNickname || '').trim();
-      if (!hostNick) return true;
+      if (!hostNick) return false;
       return myNick === hostNick;
     }
 
@@ -1258,17 +1327,9 @@
     }
 
     let savedRooms = JSON.parse(localStorage.getItem('y40_saved_rooms') || '[]');
-    if (savedRooms.length === 0 && initialCode) {
-      savedRooms = [{
-        code: initialCode,
-        name: currentGroup.name,
-        id: currentGroup.id,
-        memberId: localStorage.getItem('y40_member_id') || null,
-        routineMode: currentGroup.routineMode || 'PERSONAL_SHARE',
-        hostNickname: currentGroup.hostNickname || '',
-        fixedRoutines: currentGroup.fixedRoutines || [],
-        lastVisited: new Date().toISOString()
-      }];
+    // 예전 자동 생성된 기본 더미 방(202601) 정리
+    if (savedRooms.length === 1 && savedRooms[0].code === '202601' && !savedRooms[0].id) {
+      savedRooms = [];
       localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
     }
 
@@ -2249,7 +2310,8 @@
 
     function openFriendsListModal() {
       document.getElementById('unread-dm-badge').classList.add('hidden');
-      document.getElementById('friends-modal-code').textContent = currentGroup.code;
+      const displayCode = (!isInLobbyHome && currentGroup.code) ? currentGroup.code : (savedRooms[0]?.code || '앱 링크');
+      document.getElementById('friends-modal-code').textContent = displayCode;
       backToFriendsDirectory();
       document.getElementById('friends-list-modal').classList.remove('hidden');
       lucide.createIcons();
@@ -2649,20 +2711,31 @@
           invite_code: currentGroup.code,
           routine_mode: currentGroup.routineMode || 'PERSONAL_SHARE',
           host_nickname: currentGroup.hostNickname || currentMember.nickname || '',
-          fixed_routines: currentGroup.fixedRoutines || []
+          fixed_routines: currentGroup.fixedRoutines || [],
+          kicked_users: []
         }]).select().single();
         groupData = created;
       }
       if (groupData) {
+        const kickedList = Array.isArray(groupData.kicked_users) ? groupData.kicked_users : [];
+        if (kickedList.includes((currentMember.nickname || '').trim())) {
+          savedRooms = savedRooms.filter(r => r.code !== currentGroup.code);
+          localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+          goToLobbyHome();
+          showToast('🚫 방장에 의해 내보내기 처리된 방입니다.');
+          return;
+        }
         currentGroup.id = groupData.id;
         currentGroup.name = groupData.name;
         currentGroup.code = groupData.invite_code;
         currentGroup.routineMode = groupData.routine_mode || currentGroup.routineMode || 'PERSONAL_SHARE';
         currentGroup.hostNickname = groupData.host_nickname || currentGroup.hostNickname || '';
         currentGroup.fixedRoutines = Array.isArray(groupData.fixed_routines) ? groupData.fixed_routines : (currentGroup.fixedRoutines || []);
+        currentGroup.kickedUsers = kickedList;
         localStorage.setItem('y40_group_id', currentGroup.id);
         localStorage.setItem('y40_group_name', currentGroup.name);
         localStorage.setItem('y40_invite_code', currentGroup.code);
+        localStorage.setItem('y40_group_kicked_users', JSON.stringify(kickedList));
         persistFixedGroupState();
         applyLobbyOrRoomView();
         renderTodayRoutines();
@@ -2688,6 +2761,17 @@
       activeRoomChannel = sb.channel(`room-${currentGroup.id}`)
         .on('postgres_changes', { event: 'UPDATE', schema: 'public', table: 'groups', filter: `id=eq.${currentGroup.id}` }, payload => {
           if (payload.new) {
+            const updatedKicked = Array.isArray(payload.new.kicked_users) ? payload.new.kicked_users : [];
+            currentGroup.kickedUsers = updatedKicked;
+            localStorage.setItem('y40_group_kicked_users', JSON.stringify(updatedKicked));
+            if (updatedKicked.includes((currentMember.nickname || '').trim())) {
+              savedRooms = savedRooms.filter(r => r.code !== currentGroup.code);
+              localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+              goToLobbyHome();
+              showToast('🚫 방장에 의해 해당 소그룹 방에서 내보내기 되었습니다.');
+              return;
+            }
+            const prevFixedStr = JSON.stringify(currentGroup.fixedRoutines || []);
             currentGroup.routineMode = payload.new.routine_mode || currentGroup.routineMode;
             currentGroup.hostNickname = payload.new.host_nickname || currentGroup.hostNickname;
             currentGroup.fixedRoutines = Array.isArray(payload.new.fixed_routines) ? payload.new.fixed_routines : [];
@@ -2702,12 +2786,19 @@
             });
             applyLobbyOrRoomView();
             renderTodayRoutines();
-            if (!isCurrentRoomHost()) {
+            if (!isCurrentRoomHost() && prevFixedStr !== JSON.stringify(currentGroup.fixedRoutines)) {
               showToast('🔒 방장이 우리 방 고정 루틴을 업데이트했습니다!');
             }
           }
         })
         .on('postgres_changes', { event: '*', schema: 'public', table: 'group_members', filter: `group_id=eq.${currentGroup.id}` }, payload => {
+          if (payload.eventType === 'DELETE' && payload.old && payload.old.id === currentMember.id) {
+            savedRooms = savedRooms.filter(r => r.code !== currentGroup.code);
+            localStorage.setItem('y40_saved_rooms', JSON.stringify(savedRooms));
+            goToLobbyHome();
+            showToast('🚫 방장에 의해 해당 소그룹 방에서 내보내기 되었습니다.');
+            return;
+          }
           fetchGroupMembers();
           if (payload.eventType === 'INSERT' && payload.new.id !== currentMember.id) {
             showToast(`🎉 새로운 멤버 '${payload.new.nickname}'님이 초대코드로 입장했습니다!`);
@@ -2980,14 +3071,22 @@
     }
 
     function copyInviteInfo() {
+      const targetCode = (!isInLobbyHome && currentGroup.code)
+        ? currentGroup.code
+        : (savedRooms[0]?.code || '');
       const baseUrl = window.location.origin + window.location.pathname;
-      const inviteUrl = `${baseUrl}?code=${currentGroup.code}`;
+      if (!targetCode) {
+        navigator.clipboard?.writeText(baseUrl);
+        showToast('🔗 앱 접속 링크가 복사되었습니다! 방을 만든 뒤 초대코드를 공유해 보세요.');
+        return;
+      }
+      const inviteUrl = `${baseUrl}?code=${targetCode}`;
       const shareText = `[영포티루틴 초대]
 우리 소그룹 루틴방에 함께해요!
 링크: ${inviteUrl}
-초대코드: ${currentGroup.code}`;
+초대코드: ${targetCode}`;
       navigator.clipboard?.writeText(shareText);
-      showToast(`🔗 초대 링크와 숫자 코드(${currentGroup.code})가 복사되었습니다!`);
+      showToast(`🔗 초대 링크와 숫자 코드(${targetCode})가 복사되었습니다!`);
     }
 
     function updateHeaderUI() {
@@ -3063,7 +3162,7 @@
 
         let actionHtml = '';
         if (r.restProtected) {
-          actionHtml = `<span class="text-[11px] font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1.5 rounded-xl">🎫 쉬는 날 보호</span>`;
+          actionHtml = `<span class="text-[11px] font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1.5 rounded-xl">🌴 오늘 휴식 완료</span>`;
         } else if (r.completed) {
           const doneLabel = r.verifyMethod === 'photo' ? '📸 사진인증됨' : '☑️ 인증완료';
           actionHtml = `<button onclick="toggleCheckRoutine(${safeIdArg})" class="flex items-center gap-1 bg-[#1F1E1C] text-white text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition">${doneLabel}</button>`;
@@ -3125,10 +3224,18 @@
       document.getElementById('group-avg-label').textContent = `${avgPct}%`;
       document.getElementById('group-avg-bar').style.width = `${avgPct}%`;
 
+      const amIHost = isCurrentRoomHost();
+      const hostNick = (currentGroup.hostNickname || '').trim();
+
       membersList.forEach(m => {
         const isMe = m.id === currentMember.id || m.nickname === currentMember.nickname;
+        const isMemberHost = hostNick && (m.nickname || '').trim() === hostNick;
         const isHigh = m.progress >= 67;
+        const hostBadge = isMemberHost ? '<span class="text-[9px] font-extrabold bg-[#1F1E1C] text-[#DF5B2B] px-1.5 py-0.2 rounded shrink-0">👑 방장</span>' : '';
         const friendMark = !isMe && isFriend(m.nickname) ? '<span class="text-[10px] font-extrabold text-[#DF5B2B]">★친구</span>' : '';
+        const kickBtnHtml = (amIHost && !isMe)
+          ? `<button onclick="kickMemberFromRoom('${escapeHtml(m.id)}', '${escapeHtml(m.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[10px] font-extrabold rounded-xl transition" title="방장 권한으로 내보내기">강퇴</button>`
+          : '';
         const card = document.createElement('div');
         card.id = `peer-card-${m.id}`;
         card.className = `p-3 rounded-xl border space-y-2 transition ${isMe ? 'bg-white border-[#1F1E1C]/20 shadow-2xs' : 'bg-[#F7F6F3] border-black/[0.05]'}`;
@@ -3137,20 +3244,21 @@
             <div onclick="openPeerProfileModal('${escapeHtml(m.id)}')" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer group">
               ${renderAvatarBadgeHtml(m.avatar, 'w-8 h-8 text-base')}
               <div class="min-w-0">
-                <div class="flex items-center gap-1.5">
+                <div class="flex items-center gap-1 flex-wrap">
                   <span class="text-xs font-extrabold text-[#1F1E1C] group-hover:text-[#DF5B2B] truncate transition">${escapeHtml(m.nickname)} ${isMe ? '(나)' : ''}</span>
+                  ${hostBadge}
                   ${friendMark}
                   <span class="text-[10px] font-bold px-1.5 py-0.2 rounded shrink-0 tabular-nums ${isMe ? 'bg-[#1F1E1C] text-white' : 'bg-black/[0.06] text-[#5F5C58]'}">${m.progress}%</span>
                 </div>
                 <p class="text-[11px] text-[#5F5C58] truncate">${escapeHtml(m.status_text || '')}</p>
               </div>
             </div>
-            <div class="shrink-0">
+            <div class="flex items-center gap-1 shrink-0">
               ${isMe
                 ? `<button onclick="openProfileModal()" class="text-[11px] font-bold text-[#1F1E1C] hover:bg-neutral-100 bg-white px-2.5 py-1 rounded-lg border border-black/[0.1] transition">프로필 수정</button>`
-                : isHigh
+                : (isHigh
                   ? `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'cheer')" class="px-2.5 py-1.5 accent-soft-bg text-[11px] font-extrabold rounded-xl transition">👏 응원</button>`
-                  : `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'poke')" class="px-2.5 py-1.5 bg-white border border-black/[0.1] text-[#1F1E1C] text-[11px] font-extrabold rounded-xl transition">👉 찌르기</button>`
+                  : `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'poke')" class="px-2.5 py-1.5 bg-white border border-black/[0.1] text-[#1F1E1C] text-[11px] font-extrabold rounded-xl transition">👉 찌르기</button>`) + kickBtnHtml
               }
             </div>
           </div>
@@ -3399,6 +3507,34 @@
       await pushFeedToBackend({ author: currentMember.nickname, text, isPrivate: false });
     }
 
+    async function kickMemberFromRoom(memberId, memberNickname) {
+      if (!isCurrentRoomHost()) {
+        showToast('👑 방장만 멤버를 내보낼 수 있습니다.');
+        return;
+      }
+      if (!confirm(`정말 '${memberNickname}'님을 이 소그룹 방에서 강퇴(내보내기) 하시겠습니까?\n내보낸 멤버는 초대코드로 다시 입장할 수 없습니다.`)) {
+        return;
+      }
+
+      const nextKicked = Array.from(new Set([...(currentGroup.kickedUsers || []), memberNickname.trim()]));
+      currentGroup.kickedUsers = nextKicked;
+      localStorage.setItem('y40_group_kicked_users', JSON.stringify(nextKicked));
+
+      membersList = membersList.filter(m => String(m.id) !== String(memberId) && m.nickname !== memberNickname);
+      renderGroupMembers();
+
+      if (sb && currentGroup.id) {
+        await sb.from('group_members').delete().eq('id', memberId).eq('group_id', currentGroup.id);
+        await sb.from('groups').update({ kicked_users: nextKicked }).eq('id', currentGroup.id);
+        await pushFeedToBackend({
+          author: currentMember.nickname,
+          text: `👑 방장이 '${memberNickname}'님을 방에서 내보냈습니다.`,
+          isPrivate: false
+        });
+      }
+      showToast(`🚫 '${memberNickname}'님을 방에서 강퇴했습니다.`);
+    }
+
     function toggleDiaryPrivacy() {
       isDiaryPrivate = !isDiaryPrivate;
       const btn = document.getElementById('diary-privacy-toggle');
@@ -3419,41 +3555,75 @@
     }
 
     function openRestCouponModal() {
-      if (restCoupons <= 0) { showToast('잔여 쉬는 날 쿠폰이 없습니다.'); return; }
-      const list = document.getElementById('coupon-routine-choices');
-      list.innerHTML = '';
+      if (restCoupons <= 0) {
+        showToast('잔여 쉬는 날 쿠폰이 없습니다.');
+        return;
+      }
       const activeList = getActiveRoutinesList();
-      activeList.forEach(r => {
-        const btn = document.createElement('button');
-        btn.disabled = r.completed;
-        btn.className = `w-full p-3 rounded-xl border text-left flex items-center justify-between ${r.completed ? 'bg-[#F7F6F3] text-[#94908A] border-black/[0.05]' : 'bg-white border-[#1F1E1C] text-[#1F1E1C]'}`;
-        btn.innerHTML = `<span class="text-xs font-bold truncate">${escapeHtml(r.title)}</span><span class="text-[11px] font-extrabold text-[#DF5B2B]">${r.completed ? '완료됨' : '쿠폰 적용 →'}</span>`;
-        if (!r.completed) btn.onclick = async () => {
-          restCoupons--;
-          localStorage.setItem('y40_coupons', String(restCoupons));
-          if (isViewingFixedGroupRoom()) {
+      if (activeList.length === 0) {
+        showToast('등록된 루틴이 있을 때 쉬는 날 쿠폰을 사용할 수 있습니다.');
+        return;
+      }
+      if (activeList.every(r => r.completed)) {
+        showToast('🎉 오늘 모든 루틴이 이미 완료·휴식 처리되었습니다!');
+        return;
+      }
+      document.getElementById('modal-coupon-remain').textContent = String(restCoupons);
+      document.getElementById('modal-coupon-after').textContent = String(Math.max(0, restCoupons - 1));
+      document.getElementById('coupon-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    async function applyFullDayRestCoupon() {
+      if (restCoupons <= 0) {
+        showToast('잔여 쉬는 날 쿠폰이 없습니다.');
+        closeRestCouponModal();
+        return;
+      }
+      const activeList = getActiveRoutinesList();
+      if (activeList.every(r => r.completed)) {
+        closeRestCouponModal();
+        return;
+      }
+
+      restCoupons -= 1;
+      localStorage.setItem('y40_coupons', String(restCoupons));
+      const today = getTodayStr();
+
+      if (isViewingFixedGroupRoom()) {
+        activeList.forEach(r => {
+          if (!r.completed) {
             setFixedGroupRoutineStatus(r.id, {
               completed: true,
               restProtected: true,
               verifyMethod: 'coupon',
               streak: r.streak || 1
             });
-          } else {
-            const realTarget = routines.find(item => String(item.id) === String(r.id));
-            if (realTarget) {
-              realTarget.completed = true;
-              realTarget.restProtected = true;
-              realTarget.completedDate = getTodayStr();
-              localStorage.setItem('y40_routines', JSON.stringify(routines));
-            }
           }
-          await pushFeedToBackend({ author: currentMember.nickname, text: `🎫 [${r.title}]에 쉬는 날 쿠폰을 사용했습니다.`, isPrivate: false });
-          renderTodayRoutines(); closeRestCouponModal();
-        };
-        list.appendChild(btn);
+        });
+      } else {
+        routines.forEach(r => {
+          if (!r.completed) {
+            r.completed = true;
+            r.restProtected = true;
+            r.completedDate = today;
+            r.verifyMethod = 'coupon';
+          }
+        });
+        localStorage.setItem('y40_routines', JSON.stringify(routines));
+        saveAccountToLocalRegistry();
+      }
+
+      closeRestCouponModal();
+      renderTodayRoutines();
+      await pushFeedToBackend({
+        author: currentMember.nickname,
+        text: '🎫 쉬는 날 쿠폰 1장을 사용해 오늘 하루 통째로 공식 휴식합니다! 🌴',
+        isPrivate: false
       });
-      document.getElementById('coupon-modal').classList.remove('hidden');
+      showToast('🌴 쉬는 날 쿠폰 1장 사용 완료! 오늘 모든 루틴이 휴식 처리되었습니다.');
     }
+
     function closeRestCouponModal() { document.getElementById('coupon-modal').classList.add('hidden'); }
 
     // ================= 5. 탐색·설계 탭 (무료 / 유료 루틴 마켓) =================
@@ -3839,9 +4009,26 @@
       document.getElementById('today-date-badge').textContent = `${yyyy}.${mm}.${dd} (${days[now.getDay()]})`;
     }
 
+    function hideAppSplashScreen() {
+      const splash = document.getElementById('app-splash-screen');
+      if (!splash) return;
+      splash.style.opacity = '0';
+      splash.style.pointerEvents = 'none';
+      setTimeout(() => {
+        splash.remove();
+      }, 500);
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       updateTodayDateBadge();
-      handleInviteUrlAndClipboard();
+      setTimeout(() => {
+        const statusEl = document.getElementById('splash-status-text');
+        if (statusEl) statusEl.textContent = '준비 완료! 시작합니다 ✨';
+      }, 750);
+      setTimeout(() => {
+        hideAppSplashScreen();
+        handleInviteUrlAndClipboard();
+      }, 1300);
 
       if (!currentMember.nickname) {
         currentMember.nickname = '게스트';
