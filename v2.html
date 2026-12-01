@@ -6,7 +6,7 @@
   <title>영포티루틴 - 실시간 소그룹 초대 & 루틴</title>
 
   <!-- PWA 모바일 '진짜 앱' 설정 -->
-  <meta id="meta-theme-color" name="theme-color" content="#0F3D38" />
+  <meta id="meta-theme-color" name="theme-color" content="#26C4B0" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="영포티루틴" />
@@ -19,24 +19,24 @@
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <style>
     :root {
-      --bg-canvas: #F2FBF9;
+      --bg-canvas: #F7F7F5;
       --bg-surface: #FFFFFF;
-      --bg-subtle: #E2F4F0;
-      --text-primary: #0F2E2A;
-      --text-secondary: #436661;
-      --text-tertiary: #7FA39E;
-      --border-hairline: rgba(15, 46, 42, 0.08);
-      --accent: #10B981;
-      --accent-hover: #059669;
-      --accent-soft: rgba(16, 185, 129, 0.13);
+      --bg-subtle: #EFEFED;
+      --text-primary: #1F1E1C;
+      --text-secondary: #5F5C58;
+      --text-tertiary: #94908A;
+      --border-hairline: rgba(31, 30, 28, 0.08);
+      --accent: #26C4B0;
+      --accent-hover: #1BA896;
+      --accent-soft: rgba(38, 196, 176, 0.14);
       --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     html {
-      background-color: #0D3B36;
+      background-color: #26C4B0;
     }
     html.app-ready {
-      background-color: #F2FBF9;
+      background-color: #F7F7F5;
     }
     html, body {
       width: 100%;
@@ -47,7 +47,7 @@
     }
     @media (min-width: 640px) {
       html, html.app-ready, body {
-        background-color: #D7EFEA;
+        background-color: #E7E7E4;
         overflow: auto;
       }
     }
@@ -107,11 +107,11 @@
     .accent-btn:active { transform: scale(0.96); }
 
     .primary-dark-btn {
-      background-color: #0F3D38;
+      background-color: #26C4B0;
       color: #FFFFFF;
       transition: transform 0.2s var(--ease-spring), background-color 0.2s;
     }
-    .primary-dark-btn:hover { background-color: #16524B; }
+    .primary-dark-btn:hover { background-color: #33312E; }
     .primary-dark-btn:active { transform: scale(0.96); }
 
     .accent-text { color: var(--accent); }
@@ -170,7 +170,7 @@
       100% { background-position: -200% 0; }
     }
     .mint-shimmer-bar {
-      background: linear-gradient(90deg, #10B981 0%, #5EEAD4 50%, #10B981 100%);
+      background: linear-gradient(90deg, #5EEAD4 0%, #99F6E4 50%, #5EEAD4 100%);
       background-size: 200% 100%;
       animation: progressShimmer 2.2s linear infinite;
     }
@@ -191,19 +191,19 @@
 </head>
 <body class="p-0 sm:p-6">
 
-  <div class="app-shell fixed top-0 left-0 right-0 bottom-0 sm:relative sm:inset-auto w-full min-h-[100vh] min-h-[100lvh] sm:min-h-0 sm:max-w-[420px] sm:h-[840px] sm:max-h-[95vh] sm:rounded-[44px] sm:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.14)] sm:border-[10px] sm:border-[#0A2925] overflow-hidden flex flex-col">
+  <div class="app-shell fixed top-0 left-0 right-0 bottom-0 sm:relative sm:inset-auto w-full min-h-[100vh] min-h-[100lvh] sm:min-h-0 sm:max-w-[420px] sm:h-[840px] sm:max-h-[95vh] sm:rounded-[44px] sm:shadow-[0_28px_70px_-15px_rgba(0,0,0,0.14)] sm:border-[10px] sm:border-[#161615] overflow-hidden flex flex-col">
     
     <div class="grain-overlay pointer-events-none absolute inset-0 z-50"></div>
 
     <!-- ================= 앱 시작 로딩(스플래시) 화면 ================= -->
-    <div id="app-splash-screen" class="safe-top-splash absolute inset-0 z-50 bg-[#0F3D38] text-white flex flex-col items-center justify-between px-7 pb-14 transition-opacity duration-500">
-      <div class="w-full flex items-center justify-between text-[11px] font-bold text-neutral-400">
+    <div id="app-splash-screen" class="safe-top-splash absolute inset-0 z-50 bg-[#26C4B0] text-[#1F1E1C] flex flex-col items-center justify-between px-7 pb-14 transition-opacity duration-500">
+      <div class="w-full flex items-center justify-between text-[11px] font-bold text-[#1F1E1C]/60">
         <span>YOUNG40 ROUTINE</span>
-        <span class="text-[#10B981] font-extrabold">● LIVE SYNC</span>
+        <span class="text-[#1F1E1C] font-extrabold">● LIVE SYNC</span>
       </div>
 
       <div class="flex flex-col items-center text-center space-y-5">
-        <div class="splash-logo-float relative w-28 h-28 rounded-[32px] bg-[#86EFE0] border-2 border-white/50 shadow-[0_18px_40px_rgba(0,0,0,0.28)] flex items-center justify-center p-3">
+        <div class="splash-logo-float relative w-28 h-28 rounded-[32px] bg-[#DCFDF7] border-2 border-white/50 shadow-[0_18px_40px_rgba(0,0,0,0.28)] flex items-center justify-center p-3">
           <svg viewBox="0 0 64 64" width="84" height="84" class="w-20 h-20 block" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="tgtShadow_1" cx="50%" cy="55%" r="50%">
@@ -228,9 +228,9 @@
   <circle cx="31" cy="32" r="2.2" fill="#DC2626"/>
   <!-- Blue Dart hitting bullseye -->
   <g transform="translate(31, 32) rotate(-42)">
-    <line x1="-2" y1="0" x2="-24" y2="0" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round" transform="translate(1, 3)"/>
+    <line x1="-2" y1="0" x2="-24" y2="0" stroke="#1F1E1C" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round" transform="translate(1, 3)"/>
     <polygon points="0,0 -6,-1.4 -6,1.4" fill="#CBD5E1"/>
-    <rect x="-15" y="-1.8" width="9" height="3.6" rx="1.2" fill="#E2E8F0"/>
+    <rect x="-15" y="-1.8" width="9" height="3.6" rx="1.2" fill="#E7E7E4"/>
     <rect x="-25" y="-1.4" width="10" height="2.8" rx="1" fill="url(#dartBlue_1)"/>
     <polygon points="-21,-1.4 -29,-6.5 -26,-1.4" fill="#2563EB"/>
     <polygon points="-21,1.4 -29,6.5 -26,1.4" fill="#1D4ED8"/>
@@ -239,32 +239,32 @@
         </div>
 
         <div class="space-y-1.5">
-          <h1 class="text-2xl font-extrabold tracking-tight text-white">영포티루틴</h1>
-          <p class="text-xs text-neutral-300 font-medium leading-relaxed">
+          <h1 class="text-2xl font-extrabold tracking-tight text-[#1F1E1C]">영포티루틴</h1>
+          <p class="text-xs text-[#1F1E1C]/80 font-semibold leading-relaxed">
             작은 습관이 만드는 단단한 하루,<br/>소그룹과 함께하는 실시간 루틴 라운지
           </p>
         </div>
 
         <div class="w-48 space-y-2 pt-2">
-          <div class="w-full h-1.5 bg-white/10 rounded-full overflow-hidden">
-            <div class="splash-progress-fill h-full bg-[#10B981] rounded-full"></div>
+          <div class="w-full h-1.5 bg-[#1F1E1C]/15 rounded-full overflow-hidden">
+            <div class="splash-progress-fill h-full bg-[#1F1E1C] rounded-full"></div>
           </div>
-          <p id="splash-status-text" class="text-[11px] font-bold text-neutral-400 tracking-tight">오늘의 루틴과 방 목록 불러오는 중...</p>
+          <p id="splash-status-text" class="text-[11px] font-bold text-[#1F1E1C]/75 tracking-tight">오늘의 루틴과 방 목록 불러오는 중...</p>
         </div>
       </div>
 
       <div class="text-center space-y-1">
-        <p class="text-[10px] font-bold text-neutral-500 tracking-widest uppercase">Daily Habit & Co-Growth</p>
+        <p class="text-[10px] font-bold text-[#1F1E1C]/50 tracking-widest uppercase">Daily Habit & Co-Growth</p>
       </div>
     </div>
 
     <!-- Safari 초대 링크 접속 시 자동 복사 안내 배너 -->
-    <div id="invite-safari-banner" class="hidden bg-[#0F3D38] text-white px-4 py-2.5 text-[11px] z-30 shrink-0 border-b border-black/10">
+    <div id="invite-safari-banner" class="hidden bg-[#1F1E1C] text-white px-4 py-2.5 text-[11px] z-30 shrink-0 border-b border-black/10">
       <div class="flex items-start justify-between gap-2">
         <div class="space-y-0.5">
           <p class="font-extrabold flex items-center gap-1.5">
             <span>📩 초대코드 자동 복사 완료</span>
-            <span id="banner-copied-code" class="bg-white/15 px-1.5 py-0.5 rounded font-mono tracking-wider text-[#10B981]"></span>
+            <span id="banner-copied-code" class="bg-white/15 px-1.5 py-0.5 rounded font-mono tracking-wider text-[#26C4B0]"></span>
           </p>
           <p class="text-neutral-300 leading-snug">
             홈 화면에 추가한 <b>영포티루틴 앱</b>을 열면 원클릭으로 방에 입장해요! (처음이라면 <b>공유 → 홈 화면에 추가</b>)
@@ -277,9 +277,9 @@
     </div>
 
     <!-- 상단 상태바 (PC 미리보기 전용) -->
-    <div class="hidden sm:flex bg-[#F2FBF9] pt-2 pb-1 px-6 items-center justify-between text-xs font-semibold text-neutral-800 select-none z-20 shrink-0">
+    <div class="hidden sm:flex bg-[#F7F7F5] pt-2 pb-1 px-6 items-center justify-between text-xs font-semibold text-neutral-800 select-none z-20 shrink-0">
       <span id="status-clock" class="tabular-nums">9:41</span>
-      <div class="w-24 h-5 bg-[#0A2925] rounded-full mx-auto"></div>
+      <div class="w-24 h-5 bg-[#161615] rounded-full mx-auto"></div>
       <div class="flex items-center gap-1.5">
         <span id="db-status-badge" class="text-[10px] font-extrabold text-emerald-600">● LIVE</span>
         <i data-lucide="wifi" class="w-3.5 h-3.5"></i>
@@ -287,12 +287,12 @@
     </div>
 
     <!-- 앱 상단 에디토리얼 헤더 -->
-    <header class="safe-top-header bg-[#F2FBF9]/95 backdrop-blur-md px-4 pb-3 flex items-center justify-between border-b border-black/[0.06] shrink-0 z-10 gap-1.5">
+    <header class="safe-top-header bg-[#F7F7F5]/95 backdrop-blur-md px-4 pb-3 flex items-center justify-between border-b border-black/[0.06] shrink-0 z-10 gap-1.5">
       <div class="flex items-center gap-2 min-w-0">
-        <button id="header-home-btn" onclick="goToLobbyHome()" class="hidden px-2 py-1 bg-[#E2F4F0] hover:bg-neutral-200 text-[#0F3D38] text-[10px] font-extrabold rounded-lg shrink-0 transition active:scale-95" title="홈(방 목록)으로 나가기">
-          🏠 홈으로
+        <button id="header-home-btn" onclick="goToLobbyHome()" class="hidden px-2 py-1 bg-[#EFEFED] hover:bg-neutral-200 text-[#1F1E1C] text-[10px] font-extrabold rounded-lg shrink-0 transition active:scale-95" title="홈(방 목록)으로 나가기">
+          <span class="inline-flex items-center gap-1"><i data-lucide="home" class="w-3 h-3"></i> 홈으로</span>
         </button>
-        <div id="header-brand-icon" class="w-9 h-9 rounded-xl bg-[#CCFBF1] border border-[#10B981]/30 flex items-center justify-center p-1 shrink-0 shadow-2xs">
+        <div id="header-brand-icon" class="w-9 h-9 rounded-xl bg-[#DCFDF7] border border-[#26C4B0]/30 flex items-center justify-center p-1 shrink-0 shadow-2xs">
           <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="tgtShadow_2" cx="50%" cy="55%" r="50%">
@@ -317,9 +317,9 @@
   <circle cx="31" cy="32" r="2.2" fill="#DC2626"/>
   <!-- Blue Dart hitting bullseye -->
   <g transform="translate(31, 32) rotate(-42)">
-    <line x1="-2" y1="0" x2="-24" y2="0" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round" transform="translate(1, 3)"/>
+    <line x1="-2" y1="0" x2="-24" y2="0" stroke="#1F1E1C" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round" transform="translate(1, 3)"/>
     <polygon points="0,0 -6,-1.4 -6,1.4" fill="#CBD5E1"/>
-    <rect x="-15" y="-1.8" width="9" height="3.6" rx="1.2" fill="#E2E8F0"/>
+    <rect x="-15" y="-1.8" width="9" height="3.6" rx="1.2" fill="#E7E7E4"/>
     <rect x="-25" y="-1.4" width="10" height="2.8" rx="1" fill="url(#dartBlue_2)"/>
     <polygon points="-21,-1.4 -29,-6.5 -26,-1.4" fill="#2563EB"/>
     <polygon points="-21,1.4 -29,6.5 -26,1.4" fill="#1D4ED8"/>
@@ -328,9 +328,9 @@
         </div>
         <div class="min-w-0">
           <div class="flex items-center gap-1">
-            <h1 id="header-group-name" class="text-[13px] font-extrabold text-[#0F3D38] tracking-tight truncate">홈 · 내 루틴 라운지</h1>
-            <span id="header-room-mode-badge" class="hidden text-[9px] font-extrabold bg-[#0F3D38] text-[#10B981] px-1.5 py-0.2 rounded-full shrink-0">🔒 고정</span>
-            <span id="header-plus-badge" class="hidden text-[9px] font-extrabold bg-[#10B981] text-white px-1.5 py-0.2 rounded-full shrink-0">PLUS</span>
+            <h1 id="header-group-name" class="text-[13px] font-extrabold text-[#1F1E1C] tracking-tight truncate">홈 · 내 루틴 라운지</h1>
+            <span id="header-room-mode-badge" class="hidden text-[9px] font-extrabold bg-[#1F1E1C] text-[#26C4B0] px-1.5 py-0.2 rounded-full shrink-0">🔒 고정</span>
+            <span id="header-plus-badge" class="hidden text-[9px] font-extrabold bg-[#26C4B0] text-white px-1.5 py-0.2 rounded-full shrink-0">PLUS</span>
           </div>
           <span id="header-invite-code" class="text-[10px] text-[#5F5C58] font-bold block truncate tabular-nums">참여 중인 방 0개</span>
         </div>
@@ -338,14 +338,14 @@
 
       <!-- 우측: 친구목록(1:1메시지), 내 프로필 버튼 & 초대 -->
       <div class="flex items-center gap-1.5 shrink-0">
-        <button onclick="openFriendsListModal()" class="relative px-2.5 py-1.5 bg-white hover:bg-neutral-100 border border-black/[0.08] text-[#0F3D38] text-[11px] font-extrabold rounded-full transition active:scale-95 flex items-center gap-1" title="내 친구 목록 & 1:1 메시지">
-          <span class="text-[#10B981]">★</span>
+        <button onclick="openFriendsListModal()" class="relative px-2.5 py-1.5 bg-white hover:bg-neutral-100 border border-black/[0.08] text-[#1F1E1C] text-[11px] font-extrabold rounded-full transition active:scale-95 flex items-center gap-1" title="내 친구 목록 & 1:1 메시지">
+          <span class="text-[#26C4B0]">★</span>
           <span id="header-friend-count" class="text-[10px] tabular-nums">0</span>
-          <span id="unread-dm-badge" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[#10B981] rounded-full border-2 border-white"></span>
+          <span id="unread-dm-badge" class="hidden absolute -top-0.5 -right-0.5 w-2.5 h-2.5 bg-[#26C4B0] rounded-full border-2 border-white"></span>
         </button>
         <button onclick="openProfileModal()" class="flex items-center gap-1.5 pl-1.5 pr-2.5 py-1 bg-white hover:bg-neutral-100 border border-black/[0.08] rounded-full transition active:scale-95" title="내 프로필 & 로그인 관리">
-          <span id="header-avatar-box" class="w-5 h-5 rounded-full bg-[#E2F4F0] flex items-center justify-center text-xs overflow-hidden shrink-0 border border-black/[0.06]">🙋🏻‍♂️</span>
-          <span id="header-nickname-text" class="text-[11px] font-extrabold text-[#0F3D38] max-w-[44px] truncate">게스트</span>
+          <span id="header-avatar-box" class="w-5 h-5 rounded-full bg-[#EFEFED] flex items-center justify-center text-xs overflow-hidden shrink-0 border border-black/[0.06]">🙋🏻‍♂️</span>
+          <span id="header-nickname-text" class="text-[11px] font-extrabold text-[#1F1E1C] max-w-[44px] truncate">게스트</span>
         </button>
         <button onclick="openInviteJoinModal()" class="primary-dark-btn px-2.5 py-1.5 text-[11px] font-extrabold rounded-full">
           + 방입장
@@ -354,12 +354,12 @@
     </header>
 
     <!-- 메인 콘텐츠 -->
-    <main id="app-content" class="flex-1 overflow-y-auto no-scrollbar bg-[#F2FBF9] pb-28">
+    <main id="app-content" class="flex-1 overflow-y-auto no-scrollbar bg-[#F7F7F5] pb-28">
       
       <!-- ================= 1. 오늘루틴 (홈 로비 + 소그룹 방 겸용) ================= -->
       <section id="tab-today" class="p-4 space-y-4">
         <!-- 상단 민트 타겟 대시보드 카드 (달성률 상승 시 과녁 명중 & 폭죽 피드백) -->
-        <div id="today-dashboard-card" class="bg-gradient-to-br from-[#0F3D38] via-[#134E4A] to-[#0D9488] rounded-2xl p-4 text-white shadow-md relative overflow-hidden">
+        <div id="today-dashboard-card" class="bg-gradient-to-br from-[#115E59] via-[#0F766E] to-[#14B8A6] rounded-2xl p-4 text-white shadow-md relative overflow-hidden">
           <div id="confetti-layer" class="pointer-events-none absolute inset-0 overflow-hidden z-20"></div>
           <div class="relative z-10">
             <div class="flex items-center justify-between gap-1.5 mb-2.5 flex-wrap">
@@ -367,14 +367,14 @@
                 <span id="today-date-badge" class="inline-flex items-center gap-1 bg-white/12 text-teal-50 text-[10px] font-bold px-2 py-1 rounded-full tabular-nums">
                   2026.12.01 (화)
                 </span>
-                <span id="bullseye-streak-badge" class="inline-flex items-center gap-1 bg-white/10 text-teal-200/80 text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums">
+                <span id="bullseye-streak-badge" class="inline-flex items-center gap-1 bg-white/10 text-teal-100/80 text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums">
                   🎯 0일 연속 명중
                 </span>
               </div>
               <div class="flex items-center gap-1.5">
                 <button id="sound-toggle-btn" onclick="toggleSoundSetting()" class="w-6 h-6 rounded-full bg-white/15 hover:bg-white/25 text-white text-xs flex items-center justify-center transition active:scale-90" title="효과음 켜짐">🔔</button>
-                <button onclick="openRestCouponModal()" class="flex items-center gap-1 bg-white hover:bg-teal-50 text-[#0F3D38] font-extrabold text-[11px] px-2.5 py-1 rounded-full transition active:scale-95 shadow-2xs">
-                  <span>🎫 쿠폰 <span class="text-[#059669] tabular-nums" id="coupon-count-text">2</span>장</span>
+                <button onclick="openRestCouponModal()" class="flex items-center gap-1 bg-white hover:bg-teal-50 text-[#1F1E1C] font-extrabold text-[11px] px-2.5 py-1 rounded-full transition active:scale-95 shadow-2xs">
+                  <span class="inline-flex items-center gap-1"><i data-lucide="ticket" class="w-3.5 h-3.5 text-[#1BA896]"></i> 쿠폰 <span class="text-[#1BA896] tabular-nums" id="coupon-count-text">2</span>장</span>
                 </button>
               </div>
             </div>
@@ -382,7 +382,7 @@
               나만의 핵심 루틴을 등록하고 사진 또는 체크 인증으로 매일의 성취를 기록하세요.
             </p>
             <div class="mt-3.5 bg-white/[0.10] backdrop-blur-xs border border-white/[0.14] rounded-xl p-3 flex items-center gap-3">
-              <div id="dashboard-target-badge" class="w-11 h-11 rounded-2xl bg-[#CCFBF1] p-1 shrink-0 shadow-sm flex items-center justify-center">
+              <div id="dashboard-target-badge" class="w-11 h-11 rounded-2xl bg-[#DCFDF7] p-1 shrink-0 shadow-sm flex items-center justify-center">
                 <svg viewBox="0 0 64 64" class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
   <defs>
     <radialGradient id="tgtShadow_3" cx="50%" cy="55%" r="50%">
@@ -407,9 +407,9 @@
   <circle cx="31" cy="32" r="2.2" fill="#DC2626"/>
   <!-- Blue Dart hitting bullseye -->
   <g transform="translate(31, 32) rotate(-42)">
-    <line x1="-2" y1="0" x2="-24" y2="0" stroke="#0F172A" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round" transform="translate(1, 3)"/>
+    <line x1="-2" y1="0" x2="-24" y2="0" stroke="#1F1E1C" stroke-opacity="0.18" stroke-width="2.5" stroke-linecap="round" transform="translate(1, 3)"/>
     <polygon points="0,0 -6,-1.4 -6,1.4" fill="#CBD5E1"/>
-    <rect x="-15" y="-1.8" width="9" height="3.6" rx="1.2" fill="#E2E8F0"/>
+    <rect x="-15" y="-1.8" width="9" height="3.6" rx="1.2" fill="#E7E7E4"/>
     <rect x="-25" y="-1.4" width="10" height="2.8" rx="1" fill="url(#dartBlue_3)"/>
     <polygon points="-21,-1.4 -29,-6.5 -26,-1.4" fill="#2563EB"/>
     <polygon points="-21,1.4 -29,6.5 -26,1.4" fill="#1D4ED8"/>
@@ -418,7 +418,7 @@
               </div>
               <div class="flex-1 min-w-0">
                 <div class="flex items-center justify-between text-xs mb-1">
-                  <span id="my-progress-cheer-msg" class="text-teal-100 font-bold truncate">🎯 오늘의 과녁을 조준해 보세요!</span>
+                  <span id="my-progress-cheer-msg" class="text-teal-50 font-bold truncate">🎯 오늘의 과녁을 조준해 보세요!</span>
                   <strong id="my-progress-label" class="font-extrabold text-white tabular-nums shrink-0 ml-1">0% (0/0)</strong>
                 </div>
                 <div class="w-full h-2.5 bg-black/25 rounded-full overflow-hidden p-0.5">
@@ -433,12 +433,12 @@
         <div>
           <div class="flex items-center justify-between mb-2.5 px-0.5 gap-1.5">
             <div class="flex items-center gap-1.5 min-w-0">
-              <h2 id="routine-section-heading" class="text-[14px] font-extrabold text-[#0F3D38] tracking-tight truncate">나의 오늘 루틴</h2>
+              <h2 id="routine-section-heading" class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight truncate">나의 오늘 루틴</h2>
               <span id="routine-count-pill" class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-full tabular-nums shrink-0">0/5개</span>
             </div>
             <div class="flex items-center gap-1.5 shrink-0">
-              <button id="routine-section-home-btn" onclick="goToLobbyHome()" class="hidden px-2.5 py-1 bg-[#E2F4F0] hover:bg-neutral-200 text-[#0F3D38] text-[11px] font-extrabold rounded-lg transition active:scale-95">
-                🏠 홈으로
+              <button id="routine-section-home-btn" onclick="goToLobbyHome()" class="hidden px-2.5 py-1 bg-[#EFEFED] hover:bg-neutral-200 text-[#1F1E1C] text-[11px] font-extrabold rounded-lg transition active:scale-95">
+                <span class="inline-flex items-center gap-1"><i data-lucide="home" class="w-3 h-3"></i> 홈으로</span>
               </button>
               <button id="add-routine-action-btn" onclick="openRoutineFormModal()" class="accent-btn px-2.5 py-1 text-[11px] font-extrabold rounded-lg flex items-center gap-1">
                 <i data-lucide="plus" class="w-3.5 h-3.5"></i> 루틴 추가
@@ -454,8 +454,8 @@
             <div class="flex items-center justify-between">
               <div>
                 <div class="flex items-center gap-1.5">
-                  <h2 class="text-[14px] font-extrabold text-[#0F3D38] tracking-tight">📌 내가 참여 중인 소그룹 방</h2>
-                  <span id="saved-rooms-count-badge" class="text-[10px] font-extrabold bg-[#E2F4F0] text-[#0F3D38] px-2 py-0.5 rounded-full tabular-nums">0개</span>
+                  <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight">📌 내가 참여 중인 소그룹 방</h2>
+                  <span id="saved-rooms-count-badge" class="text-[10px] font-extrabold bg-[#EFEFED] text-[#1F1E1C] px-2 py-0.5 rounded-full tabular-nums">0개</span>
                 </div>
                 <p class="text-[11px] text-[#94908A] mt-0.5">한 번 입장한 방은 자동 저장되며, 터치하면 즉시 재입장합니다</p>
               </div>
@@ -467,10 +467,10 @@
             <div id="saved-rooms-list" class="space-y-2"></div>
 
             <div class="grid grid-cols-2 gap-2 pt-1">
-              <button onclick="openCreateRoomModeModal()" class="py-2.5 px-3 bg-[#F2FBF9] hover:bg-[#E2F4F0] border border-black/[0.08] text-[#0F3D38] font-extrabold text-xs rounded-xl transition">
+              <button onclick="openCreateRoomModeModal()" class="py-2.5 px-3 bg-[#F7F7F5] hover:bg-[#EFEFED] border border-black/[0.08] text-[#1F1E1C] font-extrabold text-xs rounded-xl transition">
                 ✨ 새 소그룹 방 만들기
               </button>
-              <button onclick="openInviteJoinModal()" class="py-2.5 px-3 bg-[#F2FBF9] hover:bg-[#E2F4F0] border border-black/[0.08] text-[#0F3D38] font-extrabold text-xs rounded-xl transition">
+              <button onclick="openInviteJoinModal()" class="py-2.5 px-3 bg-[#F7F7F5] hover:bg-[#EFEFED] border border-black/[0.08] text-[#1F1E1C] font-extrabold text-xs rounded-xl transition">
                 🔑 초대코드로 입장
               </button>
             </div>
@@ -484,26 +484,26 @@
             <div class="flex items-center justify-between gap-2">
               <div class="min-w-0">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <h2 class="text-[14px] font-extrabold text-[#0F3D38] tracking-tight">소그룹 실시간 현황</h2>
-                  <span id="group-member-count-badge" class="text-[10px] font-bold bg-[#E2F4F0] text-[#5F5C58] px-2 py-0.5 rounded-full tabular-nums">1/3명</span>
+                  <h2 class="text-[14px] font-extrabold text-[#1F1E1C] tracking-tight">소그룹 실시간 현황</h2>
+                  <span id="group-member-count-badge" class="text-[10px] font-bold bg-[#EFEFED] text-[#5F5C58] px-2 py-0.5 rounded-full tabular-nums">1/3명</span>
                 </div>
                 <p class="text-[11px] text-[#94908A] mt-0.5">팀원 프로필 터치 시 상세 보기 · 친구 추가 · 1:1 메시지</p>
               </div>
               <div class="flex items-center gap-1.5 shrink-0">
-                <button onclick="openInviteJoinModal()" class="px-2.5 py-1.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#0F3D38] rounded-xl text-xs font-bold flex items-center gap-1 transition">
+                <button onclick="openInviteJoinModal()" class="px-2.5 py-1.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#1F1E1C] rounded-xl text-xs font-bold flex items-center gap-1 transition">
                   <i data-lucide="user-plus" class="w-3.5 h-3.5"></i> 초대
                 </button>
               </div>
             </div>
 
             <!-- 소그룹 공동 목표 평균 게이지 -->
-            <div class="bg-[#F2FBF9] rounded-xl p-3 border border-black/[0.05]">
+            <div class="bg-[#F7F7F5] rounded-xl p-3 border border-black/[0.05]">
               <div class="flex items-center justify-between text-[11px] mb-1.5">
                 <span class="font-bold text-[#5F5C58]">우리 팀 오늘 평균 달성률</span>
-                <span id="group-avg-label" class="font-extrabold text-[#0F3D38] tabular-nums">0%</span>
+                <span id="group-avg-label" class="font-extrabold text-[#1F1E1C] tabular-nums">0%</span>
               </div>
               <div class="w-full h-1.5 bg-black/[0.07] rounded-full overflow-hidden">
-                <div id="group-avg-bar" class="h-full bg-[#0F3D38] rounded-full transition-all duration-500" style="width: 0%;"></div>
+                <div id="group-avg-bar" class="h-full bg-[#1F1E1C] rounded-full transition-all duration-500" style="width: 0%;"></div>
               </div>
             </div>
 
@@ -513,19 +513,19 @@
           <!-- 실시간 인증 피드 & 한 줄 회고 -->
           <div class="surface-card rounded-2xl p-4 space-y-3">
             <div class="flex items-center justify-between">
-              <h2 class="text-[14px] font-extrabold text-[#0F3D38] flex items-center gap-1.5">
-                <span class="w-2 h-2 rounded-full bg-[#10B981]"></span>
+              <h2 class="text-[14px] font-extrabold text-[#1F1E1C] flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-[#26C4B0]"></span>
                 실시간 인증 피드 & 한 줄 회고
               </h2>
-              <button id="diary-privacy-toggle" onclick="toggleDiaryPrivacy()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E2F4F0] text-[#5F5C58] hover:text-[#0F3D38] transition flex items-center gap-1">
+              <button id="diary-privacy-toggle" onclick="toggleDiaryPrivacy()" class="text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EFEFED] text-[#5F5C58] hover:text-[#1F1E1C] transition flex items-center gap-1">
                 <i data-lucide="globe" class="w-3 h-3"></i>
                 <span id="diary-privacy-text">그룹 공유</span>
               </button>
             </div>
 
-            <div class="bg-[#F2FBF9] border border-black/[0.06] rounded-xl p-3 space-y-2">
+            <div class="bg-[#F7F7F5] border border-black/[0.06] rounded-xl p-3 space-y-2">
               <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-[#0F3D38]">오늘의 디지털 다이어리 한 줄 기록</span>
+                <span class="text-[11px] font-bold text-[#1F1E1C]">오늘의 디지털 다이어리 한 줄 기록</span>
                 <div class="flex items-center gap-1 text-sm" id="quick-mood-selector">
                   <button onclick="selectQuickMood('🔥', this)" class="quick-mood-btn p-1 rounded-lg bg-white border border-black/15">🔥</button>
                   <button onclick="selectQuickMood('😊', this)" class="quick-mood-btn p-1 rounded-lg opacity-50 hover:opacity-100">😊</button>
@@ -534,7 +534,7 @@
                 </div>
               </div>
               <div class="flex gap-1.5">
-                <input id="today-diary-input" type="text" placeholder="오늘 루틴을 실천하며 느낀 점을 한 줄로 남겨보세요..." class="flex-1 bg-white border border-black/[0.1] rounded-xl px-3 py-2 text-xs text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+                <input id="today-diary-input" type="text" placeholder="오늘 루틴을 실천하며 느낀 점을 한 줄로 남겨보세요..." class="flex-1 bg-white border border-black/[0.1] rounded-xl px-3 py-2 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
                 <button onclick="submitQuickDiary()" class="primary-dark-btn px-3.5 py-2 text-xs font-extrabold rounded-xl shrink-0">
                   기록
                 </button>
@@ -548,20 +548,20 @@
 
       <!-- ================= 2. 탐색·설계 (루틴 참고 마켓 무료/유료 + AI 맞춤 추천) ================= -->
       <section id="tab-explore" class="hidden p-4 space-y-4">
-        <div class="bg-[#D7EFEA] p-1 rounded-2xl grid grid-cols-2 gap-1">
-          <button id="subtab-market-btn" onclick="switchExploreSubtab('market')" class="py-2 text-xs font-extrabold rounded-xl bg-white text-[#0F3D38] shadow-2xs transition">
+        <div class="bg-[#E7E7E4] p-1 rounded-2xl grid grid-cols-2 gap-1">
+          <button id="subtab-market-btn" onclick="switchExploreSubtab('market')" class="py-2 text-xs font-extrabold rounded-xl bg-white text-[#1F1E1C] shadow-2xs transition">
             🏆 루틴 참고 · 마켓
           </button>
-          <button id="subtab-custom-btn" onclick="switchExploreSubtab('custom')" class="py-2 text-xs font-bold rounded-xl text-[#5F5C58] hover:text-[#0F3D38] transition">
+          <button id="subtab-custom-btn" onclick="switchExploreSubtab('custom')" class="py-2 text-xs font-bold rounded-xl text-[#5F5C58] hover:text-[#1F1E1C] transition">
             ✨ AI 맞춤 루틴 추천
           </button>
         </div>
 
         <div id="explore-market-view" class="space-y-3">
           <!-- 상단 플러스 멤버십 안내 미니 배너 -->
-          <div id="market-plus-banner" class="bg-[#0F3D38] text-white rounded-2xl p-3 flex items-center justify-between gap-2">
+          <div id="market-plus-banner" class="bg-[#1F1E1C] text-white rounded-2xl p-3 flex items-center justify-between gap-2">
             <div class="min-w-0">
-              <p class="text-[11px] font-extrabold text-[#10B981]">✨ 영포티루틴 PLUS 혜택</p>
+              <p class="text-[11px] font-extrabold text-[#26C4B0]">✨ 영포티루틴 PLUS 혜택</p>
               <p id="market-plus-banner-text" class="text-[11px] text-neutral-200 truncate mt-0.5">월 1,900원으로 모든 유료 프리미엄 루틴 무제한 잠금 해제!</p>
             </div>
             <button id="market-plus-banner-btn" onclick="switchTab('plus')" class="accent-btn px-2.5 py-1.5 rounded-xl text-[10px] font-extrabold shrink-0">
@@ -571,9 +571,9 @@
 
           <!-- 카테고리 + 무료/유료 필터 -->
           <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
-            <button onclick="filterMarket('all')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#0F3D38] text-white shrink-0 transition" data-cat="all">전체</button>
+            <button onclick="filterMarket('all')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#1F1E1C] text-white shrink-0 transition" data-cat="all">전체</button>
             <button onclick="filterMarket('free')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="free">🆓 무료 루틴</button>
-            <button onclick="filterMarket('paid')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#10B981] border border-[#10B981]/30 shrink-0 transition" data-cat="paid">👑 유료 · PLUS</button>
+            <button onclick="filterMarket('paid')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#26C4B0] border border-[#26C4B0]/30 shrink-0 transition" data-cat="paid">👑 유료 · PLUS</button>
             <button onclick="filterMarket('univ')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="univ">대학생</button>
             <button onclick="filterMarket('exam')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="exam">수험생</button>
             <button onclick="filterMarket('worker')" class="market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition" data-cat="worker">직장인</button>
@@ -585,9 +585,9 @@
           <div class="surface-card rounded-2xl p-4 space-y-4">
             <div>
               <span class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-md">STEP 1</span>
-              <h3 class="text-sm font-extrabold text-[#0F3D38] mt-1">목적 선택</h3>
+              <h3 class="text-sm font-extrabold text-[#1F1E1C] mt-1">목적 선택</h3>
               <div class="grid grid-cols-3 gap-2 mt-2">
-                <button onclick="selectDesignOption('goal', '학업/자격증', this)" class="design-goal-btn py-2.5 px-2 rounded-xl border-2 border-[#0F3D38] bg-[#0F3D38] text-white text-xs font-bold flex flex-col items-center gap-1">
+                <button onclick="selectDesignOption('goal', '학업/자격증', this)" class="design-goal-btn py-2.5 px-2 rounded-xl border-2 border-[#1F1E1C] bg-[#1F1E1C] text-white text-xs font-bold flex flex-col items-center gap-1">
                   <span>📚</span><span>학업/자격증</span>
                 </button>
                 <button onclick="selectDesignOption('goal', '건강/운동', this)" class="design-goal-btn py-2.5 px-2 rounded-xl border border-black/[0.08] bg-white text-[#5F5C58] text-xs font-bold flex flex-col items-center gap-1">
@@ -601,9 +601,9 @@
 
             <div>
               <span class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-md">STEP 2</span>
-              <h3 class="text-sm font-extrabold text-[#0F3D38] mt-1">난이도 선택</h3>
+              <h3 class="text-sm font-extrabold text-[#1F1E1C] mt-1">난이도 선택</h3>
               <div class="grid grid-cols-3 gap-2 mt-2">
-                <button onclick="selectDesignOption('level', '입문', this)" class="design-level-btn py-2 rounded-xl border-2 border-[#0F3D38] bg-[#0F3D38] text-white text-xs font-bold">🌱 입문</button>
+                <button onclick="selectDesignOption('level', '입문', this)" class="design-level-btn py-2 rounded-xl border-2 border-[#1F1E1C] bg-[#1F1E1C] text-white text-xs font-bold">🌱 입문</button>
                 <button onclick="selectDesignOption('level', '보통', this)" class="design-level-btn py-2 rounded-xl border border-black/[0.08] bg-white text-[#5F5C58] text-xs font-bold">🔥 보통</button>
                 <button onclick="selectDesignOption('level', '챌린지', this)" class="design-level-btn py-2 rounded-xl border border-black/[0.08] bg-white text-[#5F5C58] text-xs font-bold">🚀 챌린지</button>
               </div>
@@ -611,9 +611,9 @@
 
             <div>
               <span class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-md">STEP 3</span>
-              <h3 class="text-sm font-extrabold text-[#0F3D38] mt-1">생활패턴 선택</h3>
+              <h3 class="text-sm font-extrabold text-[#1F1E1C] mt-1">생활패턴 선택</h3>
               <div class="grid grid-cols-3 gap-2 mt-2">
-                <button onclick="selectDesignOption('pattern', '아침형', this)" class="design-pattern-btn py-2 rounded-xl border-2 border-[#0F3D38] bg-[#0F3D38] text-white text-xs font-bold">☀️ 아침형</button>
+                <button onclick="selectDesignOption('pattern', '아침형', this)" class="design-pattern-btn py-2 rounded-xl border-2 border-[#1F1E1C] bg-[#1F1E1C] text-white text-xs font-bold">☀️ 아침형</button>
                 <button onclick="selectDesignOption('pattern', '올빼미형', this)" class="design-pattern-btn py-2 rounded-xl border border-black/[0.08] bg-white text-[#5F5C58] text-xs font-bold">🌙 올빼미형</button>
                 <button onclick="selectDesignOption('pattern', '유동적', this)" class="design-pattern-btn py-2 rounded-xl border border-black/[0.08] bg-white text-[#5F5C58] text-xs font-bold">🔄 유동적</button>
               </div>
@@ -623,9 +623,9 @@
               ✨ 루틴 초안 자동 생성하기
             </button>
 
-            <div id="custom-draft-result" class="hidden bg-[#F2FBF9] border border-black/[0.08] rounded-2xl p-3.5 space-y-2.5 animate-pop">
+            <div id="custom-draft-result" class="hidden bg-[#F7F7F5] border border-black/[0.08] rounded-2xl p-3.5 space-y-2.5 animate-pop">
               <div class="flex items-center justify-between">
-                <span class="text-xs font-extrabold text-[#0F3D38]">🤖 추천 루틴 초안</span>
+                <span class="text-xs font-extrabold text-[#1F1E1C]">🤖 추천 루틴 초안</span>
                 <span id="draft-summary-tag" class="text-[10px] font-bold bg-white text-[#5F5C58] px-2 py-0.5 rounded-md border border-black/[0.08]">학업/자격증 · 입문 · 아침형</span>
               </div>
               <div id="generated-draft-items" class="space-y-1.5 text-xs"></div>
@@ -642,38 +642,38 @@
         <div class="grid grid-cols-3 gap-2">
           <div class="surface-card rounded-2xl p-3 text-center">
             <span class="text-[10px] font-bold text-[#94908A] block">누적 평균 달성률</span>
-            <strong id="report-avg-rate" class="text-base font-extrabold text-[#0F3D38] mt-0.5 block tabular-nums">0%</strong>
+            <strong id="report-avg-rate" class="text-base font-extrabold text-[#1F1E1C] mt-0.5 block tabular-nums">0%</strong>
           </div>
           <div class="surface-card rounded-2xl p-3 text-center">
             <span class="text-[10px] font-bold text-[#94908A] block">연속 달성일</span>
-            <strong id="report-streak-days" class="text-base font-extrabold text-[#10B981] mt-0.5 block tabular-nums">0일</strong>
+            <strong id="report-streak-days" class="text-base font-extrabold text-[#26C4B0] mt-0.5 block tabular-nums">0일</strong>
           </div>
           <div class="surface-card rounded-2xl p-3 text-center">
             <span class="text-[10px] font-bold text-[#94908A] block">기록된 일기</span>
-            <strong id="report-diary-count" class="text-base font-extrabold text-[#0F3D38] mt-0.5 block tabular-nums">0편</strong>
+            <strong id="report-diary-count" class="text-base font-extrabold text-[#1F1E1C] mt-0.5 block tabular-nums">0편</strong>
           </div>
         </div>
 
         <!-- 연속 100% 명중 스페셜 뱃지 보관함 -->
         <div class="surface-card rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
-            <span class="text-xs font-extrabold text-[#0F3D38]">🏅 연속 100% 명중 스페셜 뱃지</span>
+            <span class="text-xs font-extrabold text-[#1F1E1C]">🏅 연속 100% 명중 스페셜 뱃지</span>
             <span id="report-bullseye-streak-label" class="text-[10px] font-extrabold accent-soft-bg px-2 py-0.5 rounded-full tabular-nums">현재 0일 연속</span>
           </div>
           <div class="grid grid-cols-3 gap-2 text-center">
-            <div id="badge-card-1d" class="p-2 rounded-xl border border-black/[0.06] bg-[#F2FBF9] opacity-45 transition">
+            <div id="badge-card-1d" class="p-2 rounded-xl border border-black/[0.06] bg-[#F7F7F5] opacity-45 transition">
               <div class="text-lg">🎯</div>
-              <p class="text-[10px] font-extrabold text-[#0F3D38] mt-0.5">첫 명중</p>
+              <p class="text-[10px] font-extrabold text-[#1F1E1C] mt-0.5">첫 명중</p>
               <p class="text-[9px] text-[#5F5C58]">1일 100%</p>
             </div>
-            <div id="badge-card-3d" class="p-2 rounded-xl border border-black/[0.06] bg-[#F2FBF9] opacity-45 transition">
+            <div id="badge-card-3d" class="p-2 rounded-xl border border-black/[0.06] bg-[#F7F7F5] opacity-45 transition">
               <div class="text-lg">🔥</div>
-              <p class="text-[10px] font-extrabold text-[#0F3D38] mt-0.5">작심삼일 돌파</p>
+              <p class="text-[10px] font-extrabold text-[#1F1E1C] mt-0.5">작심삼일 돌파</p>
               <p class="text-[9px] text-[#5F5C58]">3일 연속 100%</p>
             </div>
-            <div id="badge-card-7d" class="p-2 rounded-xl border border-black/[0.06] bg-[#F2FBF9] opacity-45 transition">
+            <div id="badge-card-7d" class="p-2 rounded-xl border border-black/[0.06] bg-[#F7F7F5] opacity-45 transition">
               <div class="text-lg">🏆</div>
-              <p class="text-[10px] font-extrabold text-[#0F3D38] mt-0.5">완벽한 한 주</p>
+              <p class="text-[10px] font-extrabold text-[#1F1E1C] mt-0.5">완벽한 한 주</p>
               <p class="text-[9px] text-[#5F5C58]">7일 연속 100%</p>
             </div>
           </div>
@@ -682,7 +682,7 @@
         <div class="surface-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h2 class="text-sm font-extrabold text-[#0F3D38]">실제 주간 루틴 달성률 리포트</h2>
+              <h2 class="text-sm font-extrabold text-[#1F1E1C]">실제 주간 루틴 달성률 리포트</h2>
               <p class="text-[11px] text-[#94908A]">이번 주 월~일 실제 실천 기록 자동 반영</p>
             </div>
             <span id="weekly-avg-badge" class="accent-soft-bg text-xs font-extrabold px-2.5 py-1 rounded-full tabular-nums">주간 평균 0%</span>
@@ -692,13 +692,13 @@
 
           <div class="mt-4 pt-3 border-t border-black/[0.06]">
             <div class="flex items-center justify-between text-xs mb-2">
-              <span class="font-bold text-[#0F3D38]">습관 잔디 (개인 기본 + 그룹 보너스 가산 · 28일)</span>
+              <span class="font-bold text-[#1F1E1C]">습관 잔디 (개인 기본 + 그룹 보너스 가산 · 28일)</span>
               <div class="flex items-center gap-1 text-[10px] text-[#94908A]">
                 <span>0%</span>
-                <span class="w-2.5 h-2.5 rounded-xs bg-[#E2F4F0] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-xs bg-[#EFEFED] inline-block"></span>
                 <span class="w-2.5 h-2.5 rounded-xs bg-neutral-300 inline-block"></span>
                 <span class="w-2.5 h-2.5 rounded-xs bg-neutral-600 inline-block"></span>
-                <span class="w-2.5 h-2.5 rounded-xs bg-[#0F3D38] inline-block"></span>
+                <span class="w-2.5 h-2.5 rounded-xs bg-[#1F1E1C] inline-block"></span>
                 <span>100%</span>
               </div>
             </div>
@@ -709,25 +709,25 @@
         <div class="surface-card rounded-2xl p-4 space-y-3">
           <div class="flex items-center justify-between">
             <div>
-              <h3 class="text-sm font-extrabold text-[#0F3D38]">📔 데이터 기반 주간 디지털 다이어리</h3>
+              <h3 class="text-sm font-extrabold text-[#1F1E1C]">📔 데이터 기반 주간 디지털 다이어리</h3>
               <p class="text-[10px] text-[#94908A] mt-0.5">저장 시 날짜·주차·달성률과 함께 계속 누적 기록됩니다</p>
             </div>
-            <span id="diary-week-badge" class="text-[10px] font-bold bg-[#E2F4F0] text-[#5F5C58] px-2 py-0.5 rounded-full">오늘 기록</span>
+            <span id="diary-week-badge" class="text-[10px] font-bold bg-[#EFEFED] text-[#5F5C58] px-2 py-0.5 rounded-full">오늘 기록</span>
           </div>
           <div class="flex items-center gap-1.5 flex-wrap">
             <span class="text-xs font-bold text-[#5F5C58] mr-1">기분:</span>
-            <button type="button" onclick="selectReportMood('🥳 뿌듯함', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-[#0F3D38] text-white text-xs font-bold">🥳 뿌듯함</button>
-            <button type="button" onclick="selectReportMood('😌 평온함', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-[#E2F4F0] text-[#5F5C58] text-xs font-bold">😌 평온함</button>
-            <button type="button" onclick="selectReportMood('💪 의욕충만', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-[#E2F4F0] text-[#5F5C58] text-xs font-bold">💪 의욕충만</button>
+            <button type="button" onclick="selectReportMood('🥳 뿌듯함', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-[#1F1E1C] text-white text-xs font-bold">🥳 뿌듯함</button>
+            <button type="button" onclick="selectReportMood('😌 평온함', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-[#EFEFED] text-[#5F5C58] text-xs font-bold">😌 평온함</button>
+            <button type="button" onclick="selectReportMood('💪 의욕충만', this)" class="report-mood-btn px-2.5 py-1 rounded-lg bg-[#EFEFED] text-[#5F5C58] text-xs font-bold">💪 의욕충만</button>
           </div>
-          <input id="weekly-diary-title" type="text" maxlength="40" placeholder="한 줄 제목 (예: 이번 주 루틴 80% 돌파!)" class="w-full bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
-          <textarea id="weekly-diary-textarea" rows="3" placeholder="이번 주 루틴을 실천하며 느낀 나만의 회고를 자유롭게 기록해 보세요..." class="w-full bg-[#F2FBF9] border border-black/[0.08] rounded-xl p-3 text-xs text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]"></textarea>
+          <input id="weekly-diary-title" type="text" maxlength="40" placeholder="한 줄 제목 (예: 이번 주 루틴 80% 돌파!)" class="w-full bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
+          <textarea id="weekly-diary-textarea" rows="3" placeholder="이번 주 루틴을 실천하며 느낀 나만의 회고를 자유롭게 기록해 보세요..." class="w-full bg-[#F7F7F5] border border-black/[0.08] rounded-xl p-3 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]"></textarea>
           <button onclick="saveWeeklyDiary()" class="primary-dark-btn w-full py-2.5 font-extrabold text-xs rounded-xl">
             주간 다이어리 누적 저장하기
           </button>
 
           <div class="pt-3 border-t border-black/[0.06] space-y-2">
-            <h4 class="text-xs font-extrabold text-[#0F3D38]">누적 다이어리 보관함</h4>
+            <h4 class="text-xs font-extrabold text-[#1F1E1C]">누적 다이어리 보관함</h4>
             <div id="saved-diaries-list" class="space-y-2"></div>
           </div>
         </div>
@@ -736,9 +736,9 @@
       <!-- ================= 4. 플러스 (월 1,900원 멤버십 & 무료 vs 플러스 비교) ================= -->
       <section id="tab-plus" class="hidden p-4 space-y-4">
         <!-- 상단 플러스 멤버십 히어로 카드 -->
-        <div class="bg-[#0F3D38] rounded-3xl p-5 text-white shadow-md relative overflow-hidden space-y-3">
+        <div class="bg-[#1F1E1C] rounded-3xl p-5 text-white shadow-md relative overflow-hidden space-y-3">
           <div class="flex items-center justify-between">
-            <span class="text-[10px] font-extrabold bg-[#10B981] text-white px-2.5 py-1 rounded-full">영포티루틴 PLUS</span>
+            <span class="text-[10px] font-extrabold bg-[#26C4B0] text-white px-2.5 py-1 rounded-full">영포티루틴 PLUS</span>
             <span id="plus-status-pill" class="text-[11px] font-bold text-neutral-300 bg-white/10 px-2.5 py-1 rounded-full">현재: 무료 플랜</span>
           </div>
           <div>
@@ -748,7 +748,7 @@
           <div class="bg-white/[0.08] border border-white/[0.1] rounded-2xl p-3.5 flex items-baseline justify-between">
             <div>
               <span class="text-[11px] text-neutral-300 block">개인 멤버십 구독료</span>
-              <span class="text-[10px] text-[#10B981] font-bold">언제든 원클릭 해지 가능</span>
+              <span class="text-[10px] text-[#26C4B0] font-bold">언제든 원클릭 해지 가능</span>
             </div>
             <div class="text-right">
               <strong class="text-2xl font-extrabold text-white tabular-nums">월 1,900원</strong>
@@ -761,57 +761,57 @@
 
         <!-- 무료 플랜 vs PLUS 혜택 비교표 -->
         <div class="surface-card rounded-2xl p-4 space-y-3">
-          <h3 class="text-sm font-extrabold text-[#0F3D38]">📊 무료 플랜 vs PLUS 한눈에 비교</h3>
+          <h3 class="text-sm font-extrabold text-[#1F1E1C]">📊 무료 플랜 vs PLUS 한눈에 비교</h3>
           <div class="divide-y divide-black/[0.06] text-xs">
             <div class="py-2.5 flex items-center justify-between gap-2">
               <div>
-                <p class="font-extrabold text-[#0F3D38]">📌 하루 루틴 계획 구성</p>
+                <p class="font-extrabold text-[#1F1E1C]">📌 하루 루틴 계획 구성</p>
                 <p class="text-[11px] text-[#94908A]">내가 등록할 수 있는 루틴 개수</p>
               </div>
               <div class="text-right shrink-0">
                 <span class="text-[11px] text-[#94908A] line-through mr-1.5">최대 5개</span>
-                <span class="font-extrabold text-[#10B981] bg-[#10B981]/10 px-2 py-0.5 rounded-full">무제한</span>
+                <span class="font-extrabold text-[#26C4B0] bg-[#26C4B0]/10 px-2 py-0.5 rounded-full">무제한</span>
               </div>
             </div>
 
             <div class="py-2.5 flex items-center justify-between gap-2">
               <div>
-                <p class="font-extrabold text-[#0F3D38]">👑 루틴 참고 · 마켓</p>
+                <p class="font-extrabold text-[#1F1E1C]">👑 루틴 참고 · 마켓</p>
                 <p class="text-[11px] text-[#94908A]">전문가 · 합격생 유료 프리미엄 루틴</p>
               </div>
               <div class="text-right shrink-0">
                 <span class="text-[11px] text-[#94908A] line-through mr-1.5">무료만</span>
-                <span class="font-extrabold text-[#10B981] bg-[#10B981]/10 px-2 py-0.5 rounded-full">전부 무제한</span>
+                <span class="font-extrabold text-[#26C4B0] bg-[#26C4B0]/10 px-2 py-0.5 rounded-full">전부 무제한</span>
               </div>
             </div>
 
             <div class="py-2.5 flex items-center justify-between gap-2">
               <div>
-                <p class="font-extrabold text-[#0F3D38]">👥 소그룹 방 최대 정원</p>
+                <p class="font-extrabold text-[#1F1E1C]">👥 소그룹 방 최대 정원</p>
                 <p class="text-[11px] text-[#94908A]">밀도 있는 상호 피드백 & 인증</p>
               </div>
               <div class="text-right shrink-0">
                 <span class="text-[11px] text-[#94908A] line-through mr-1.5">최대 3명</span>
-                <span class="font-extrabold text-[#10B981] bg-[#10B981]/10 px-2 py-0.5 rounded-full">최대 6명 확장</span>
+                <span class="font-extrabold text-[#26C4B0] bg-[#26C4B0]/10 px-2 py-0.5 rounded-full">최대 6명 확장</span>
               </div>
             </div>
 
             <div class="py-2.5 flex items-center justify-between gap-2">
               <div>
-                <p class="font-extrabold text-[#0F3D38]">🎫 월간 쉬는 날 보호 쿠폰</p>
+                <p class="font-extrabold text-[#1F1E1C]">🎫 월간 쉬는 날 보호 쿠폰</p>
                 <p class="text-[11px] text-[#94908A]">연속 달성일(Streak) 방어권</p>
               </div>
               <div class="text-right shrink-0">
                 <span class="text-[11px] text-[#94908A] mr-1.5">기본 2장</span>
-                <span class="font-extrabold text-[#0F3D38] bg-[#E2F4F0] px-2 py-0.5 rounded-full">+3장 즉시 지급</span>
+                <span class="font-extrabold text-[#1F1E1C] bg-[#EFEFED] px-2 py-0.5 rounded-full">+3장 즉시 지급</span>
               </div>
             </div>
           </div>
         </div>
 
         <!-- 소그룹 6명 정예 운영 팁 카드 -->
-        <div class="bg-[#E2F4F0]/70 border border-black/[0.06] rounded-2xl p-3.5 text-[11px] text-[#5F5C58] leading-relaxed">
-          💡 <strong class="text-[#0F3D38]">왜 3명 → 6명 확장인가요?</strong><br/>
+        <div class="bg-[#EFEFED]/70 border border-black/[0.06] rounded-2xl p-3.5 text-[11px] text-[#5F5C58] leading-relaxed">
+          💡 <strong class="text-[#1F1E1C]">왜 3명 → 6명 확장인가요?</strong><br/>
           루틴 인증 피드가 너무 많으면 피로도가 높아지고 서로 알림을 놓치기 쉽습니다. 무료 <b>3명(핵심 트리오)</b>에서 PLUS <b>6명(최적 스터디 그룹)</b>으로 확장하면 방장이 한 번만 구독해도 초대받은 팀원 6명까지 함께 모여 서로의 인증을 꼼꼼히 챙길 수 있습니다.
         </div>
       </section>
@@ -819,46 +819,46 @@
 
     <!-- 하단 엄지손가락 중심 리퀴드 글래스 플로팅 내비게이션 탭 -->
     <nav style="bottom: calc(env(safe-area-inset-bottom, 0px) + 0.75rem);" class="liquid-glass-dock absolute inset-x-4 rounded-full p-1.5 grid grid-cols-4 gap-1 z-20">
-      <button onclick="switchTab('today')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 bg-[#0F3D38] text-white font-extrabold transition" data-tab="today">
+      <button onclick="switchTab('today')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 bg-[#1F1E1C] text-white font-extrabold transition" data-tab="today">
         <i data-lucide="check-circle-2" class="w-4 h-4"></i><span class="text-[10px]">오늘루틴</span>
       </button>
-      <button onclick="switchTab('explore')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#0F3D38] font-semibold transition" data-tab="explore">
+      <button onclick="switchTab('explore')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#1F1E1C] font-semibold transition" data-tab="explore">
         <i data-lucide="compass" class="w-4 h-4"></i><span class="text-[10px]">탐색·설계</span>
       </button>
-      <button onclick="switchTab('report')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#0F3D38] font-semibold transition" data-tab="report">
+      <button onclick="switchTab('report')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#1F1E1C] font-semibold transition" data-tab="report">
         <i data-lucide="book-open-check" class="w-4 h-4"></i><span class="text-[10px]">리포트·일기</span>
       </button>
-      <button onclick="switchTab('plus')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#0F3D38] font-semibold transition" data-tab="plus">
+      <button onclick="switchTab('plus')" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#1F1E1C] font-semibold transition" data-tab="plus">
         <i data-lucide="sparkles" class="w-4 h-4"></i><span class="text-[10px]">플러스</span>
       </button>
     </nav>
 
     <!-- ================= 모달 C: 상대방 프로필 상세 보기 & 사진 크게 보기 & 친구 추가 & 1:1 메시지 ================= -->
-    <div id="peer-profile-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]">
+    <div id="peer-profile-modal" onclick="if(event.target===this) closePeerProfileModal()" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
-          <span id="peer-modal-badge" class="text-xs font-extrabold bg-[#E2F4F0] text-[#0F3D38] px-2.5 py-1 rounded-full">👤 팀원 프로필</span>
-          <button onclick="closePeerProfileModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <span id="peer-modal-badge" class="text-xs font-extrabold bg-[#EFEFED] text-[#1F1E1C] px-2.5 py-1 rounded-full">👤 팀원 프로필</span>
+          <button onclick="closePeerProfileModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
         <div class="flex flex-col items-center text-center space-y-2">
-          <div id="peer-modal-avatar-box" onclick="openFullImageViewer()" class="w-24 h-24 rounded-full bg-[#E2F4F0] border-4 border-white flex items-center justify-center text-4xl overflow-hidden shadow-md cursor-pointer relative group">
+          <div id="peer-modal-avatar-box" onclick="openFullImageViewer()" class="w-24 h-24 rounded-full bg-[#EFEFED] border-4 border-white flex items-center justify-center text-4xl overflow-hidden shadow-md cursor-pointer relative group">
             🙋🏻‍♂️
           </div>
-          <p id="peer-modal-zoom-hint" class="hidden text-[10px] font-bold text-[#10B981]">🔍 사진을 누르면 크게 볼 수 있어요</p>
+          <p id="peer-modal-zoom-hint" class="hidden text-[10px] font-bold text-[#26C4B0]">🔍 사진을 누르면 크게 볼 수 있어요</p>
           <div>
-            <h3 id="peer-modal-nickname" class="text-base font-extrabold text-[#0F3D38]">닉네임</h3>
+            <h3 id="peer-modal-nickname" class="text-base font-extrabold text-[#1F1E1C]">닉네임</h3>
             <p id="peer-modal-bio" class="text-xs text-[#5F5C58] mt-0.5">상태메시지</p>
           </div>
         </div>
 
-        <div class="bg-[#F2FBF9] rounded-2xl p-3.5 border border-black/[0.06] space-y-2">
+        <div class="bg-[#F7F7F5] rounded-2xl p-3.5 border border-black/[0.06] space-y-2">
           <div class="flex items-center justify-between text-xs">
             <span class="font-bold text-[#5F5C58]">오늘 루틴 달성률</span>
-            <span id="peer-modal-progress-text" class="font-extrabold text-[#0F3D38] tabular-nums">0%</span>
+            <span id="peer-modal-progress-text" class="font-extrabold text-[#1F1E1C] tabular-nums">0%</span>
           </div>
           <div class="w-full h-1.5 bg-black/[0.08] rounded-full overflow-hidden">
-            <div id="peer-modal-progress-bar" class="h-full bg-[#10B981] rounded-full transition-all duration-300" style="width: 0%;"></div>
+            <div id="peer-modal-progress-bar" class="h-full bg-[#26C4B0] rounded-full transition-all duration-300" style="width: 0%;"></div>
           </div>
           <div id="peer-modal-recent-feed" class="pt-1 text-[11px] text-[#5F5C58] border-t border-black/[0.06]">
             최근 완료 기록이 없습니다.
@@ -866,7 +866,7 @@
         </div>
 
         <div id="peer-modal-actions" class="grid grid-cols-3 gap-1.5">
-          <button id="peer-friend-toggle-btn" onclick="toggleFriendFromModal()" class="py-2.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#0F3D38] font-extrabold text-[11px] rounded-xl transition">
+          <button id="peer-friend-toggle-btn" onclick="toggleFriendFromModal()" class="py-2.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#1F1E1C] font-extrabold text-[11px] rounded-xl transition">
             ★ 친구 추가
           </button>
           <button onclick="openDmFromPeerModal()" class="primary-dark-btn py-2.5 font-extrabold text-[11px] rounded-xl">
@@ -880,19 +880,19 @@
     </div>
 
     <!-- ================= 모달 D: 내 친구 목록 & 실시간 1:1 메시지 모달 ================= -->
-    <div id="friends-list-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-3.5 max-h-[82vh] flex flex-col border border-black/[0.06]">
+    <div id="friends-list-modal" onclick="if(event.target===this) closeFriendsListModal()" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-xl animate-pop space-y-3.5 max-h-[82vh] flex flex-col border border-black/[0.06]"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between shrink-0">
           <div class="flex items-center gap-1.5">
-            <span class="text-xs font-extrabold bg-[#0F3D38] text-white px-2.5 py-1 rounded-full">★ 친구 목록 & 1:1 메시지</span>
+            <span class="text-xs font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1 rounded-full">★ 친구 목록 & 1:1 메시지</span>
             <span id="friends-modal-count" class="text-xs font-extrabold text-[#5F5C58] tabular-nums">0명</span>
           </div>
-          <button onclick="closeFriendsListModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button onclick="closeFriendsListModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
         <div id="friends-directory-view" class="flex-1 flex flex-col space-y-3 overflow-hidden">
           <div class="flex gap-1.5 shrink-0">
-            <input id="direct-add-friend-input" type="text" maxlength="16" placeholder="닉네임 입력해 친구 추가 & 대화..." class="flex-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="direct-add-friend-input" type="text" maxlength="16" placeholder="닉네임 입력해 친구 추가 & 대화..." class="flex-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
             <button onclick="addFriendByNicknameInput()" class="primary-dark-btn px-3 py-2 text-xs font-extrabold rounded-xl shrink-0">
               + 추가
             </button>
@@ -900,24 +900,24 @@
 
           <div id="friends-list-container" class="flex-1 overflow-y-auto no-scrollbar space-y-2 py-1"></div>
 
-          <button onclick="copyInviteInfo()" class="w-full py-2.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#0F3D38] font-extrabold text-xs rounded-xl shrink-0 transition">
+          <button onclick="copyInviteInfo()" class="w-full py-2.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#1F1E1C] font-extrabold text-xs rounded-xl shrink-0 transition">
             🔗 현재 방 초대코드(<span id="friends-modal-code" class="tabular-nums">202601</span>) 복사해서 친구 부르기
           </button>
         </div>
 
         <div id="friends-dm-view" class="hidden flex-1 flex flex-col space-y-2.5 overflow-hidden min-h-[320px]">
-          <div class="flex items-center justify-between bg-[#F2FBF9] border border-black/[0.06] px-3 py-2 rounded-xl shrink-0">
-            <button onclick="backToFriendsDirectory()" class="text-xs font-bold text-[#5F5C58] hover:text-[#0F3D38] flex items-center gap-1">
+          <div class="flex items-center justify-between bg-[#F7F7F5] border border-black/[0.06] px-3 py-2 rounded-xl shrink-0">
+            <button onclick="backToFriendsDirectory()" class="text-xs font-bold text-[#5F5C58] hover:text-[#1F1E1C] flex items-center gap-1">
               <i data-lucide="arrow-left" class="w-3.5 h-3.5"></i> 친구 목록
             </button>
-            <span id="dm-chat-partner-name" class="text-xs font-extrabold text-[#0F3D38]">친구 닉네임</span>
+            <span id="dm-chat-partner-name" class="text-xs font-extrabold text-[#1F1E1C]">친구 닉네임</span>
             <span class="text-[10px] font-extrabold text-emerald-600">● LIVE</span>
           </div>
 
-          <div id="dm-chat-messages" class="flex-1 overflow-y-auto no-scrollbar bg-[#F2FBF9] border border-black/[0.05] rounded-2xl p-3 space-y-2"></div>
+          <div id="dm-chat-messages" class="flex-1 overflow-y-auto no-scrollbar bg-[#F7F7F5] border border-black/[0.05] rounded-2xl p-3 space-y-2"></div>
 
           <form onsubmit="sendDirectMessage(event)" class="flex gap-1.5 shrink-0">
-            <input id="dm-message-input" type="text" maxlength="200" placeholder="실시간 1:1 메시지 입력..." class="flex-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="dm-message-input" type="text" maxlength="200" placeholder="실시간 1:1 메시지 입력..." class="flex-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
             <button type="submit" class="accent-btn px-3.5 py-2 text-xs font-extrabold rounded-xl shrink-0">
               전송
             </button>
@@ -933,21 +933,21 @@
     </div>
 
     <!-- ================= 모달 F: PWA 원클릭 초대코드 입장 팝업 ================= -->
-    <div id="clipboard-invite-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop text-center space-y-4">
-        <div class="w-12 h-12 rounded-2xl bg-[#0F3D38] text-white flex items-center justify-center mx-auto">
-          <i data-lucide="sparkles" class="w-6 h-6 text-[#10B981]"></i>
+    <div id="clipboard-invite-modal" onclick="if(event.target===this) dismissClipboardInvite()" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-2xl animate-pop text-center space-y-4"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
+        <div class="w-12 h-12 rounded-2xl bg-[#1F1E1C] text-white flex items-center justify-center mx-auto">
+          <i data-lucide="sparkles" class="w-6 h-6 text-[#26C4B0]"></i>
         </div>
         <div class="space-y-1">
           <span class="text-[10px] font-extrabold accent-soft-bg px-2.5 py-0.5 rounded-full">📩 초대코드 감지됨</span>
-          <h3 class="text-base font-extrabold text-[#0F3D38] pt-1">소그룹 스터디룸에 바로 입장할까요?</h3>
+          <h3 class="text-base font-extrabold text-[#1F1E1C] pt-1">소그룹 스터디룸에 바로 입장할까요?</h3>
           <p class="text-xs text-[#5F5C58]">초대 링크의 숫자 6자리 코드가 확인되었습니다</p>
         </div>
-        <div id="detected-invite-code" class="text-2xl font-extrabold font-mono tracking-widest text-[#0F3D38] bg-[#F2FBF9] border border-black/[0.08] py-2.5 rounded-2xl">
+        <div id="detected-invite-code" class="text-2xl font-extrabold font-mono tracking-widest text-[#1F1E1C] bg-[#F7F7F5] border border-black/[0.08] py-2.5 rounded-2xl">
           000000
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="dismissClipboardInvite()" class="py-2.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
+          <button onclick="dismissClipboardInvite()" class="py-2.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
             나중에
           </button>
           <button onclick="acceptClipboardInvite()" class="accent-btn py-2.5 font-extrabold text-xs rounded-xl">
@@ -958,39 +958,39 @@
     </div>
 
     <!-- ================= 모달 A: 간편 닉네임+비밀번호 로그인 모달 ================= -->
-    <div id="dc-login-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-3.5 max-h-[88vh] overflow-y-auto no-scrollbar">
+    <div id="dc-login-modal" onclick="if(event.target===this) closeDcLoginModal()" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-2xl animate-pop space-y-3.5 max-h-[88vh] overflow-y-auto no-scrollbar"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
           <div class="flex items-center gap-2">
-            <div class="w-8 h-8 rounded-xl bg-[#0F3D38] text-white font-extrabold text-[11px] flex items-center justify-center">Y40</div>
+            <div class="w-8 h-8 rounded-xl bg-[#1F1E1C] text-white font-extrabold text-[11px] flex items-center justify-center">Y40</div>
             <div>
-              <h3 class="text-sm font-extrabold text-[#0F3D38]">간편 닉네임 입장 · 로그인</h3>
+              <h3 class="text-sm font-extrabold text-[#1F1E1C]">간편 닉네임 입장 · 로그인</h3>
               <p class="text-[10px] text-[#94908A]">로그인 상태 유지 및 기기 내 계정 저장/전환</p>
             </div>
           </div>
-          <button id="dc-login-close-btn" onclick="closeDcLoginModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button id="dc-login-close-btn" onclick="closeDcLoginModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <div id="saved-accounts-box" class="hidden bg-[#F2FBF9] border border-black/[0.06] rounded-2xl p-3 space-y-2">
-          <p class="text-[11px] font-extrabold text-[#0F3D38]">📱 이 기기에 저장된 계정 (터치 시 즉시 로그인)</p>
+        <div id="saved-accounts-box" class="hidden bg-[#F7F7F5] border border-black/[0.06] rounded-2xl p-3 space-y-2">
+          <p class="text-[11px] font-extrabold text-[#1F1E1C]">📱 이 기기에 저장된 계정 (터치 시 즉시 로그인)</p>
           <div id="saved-accounts-list" class="space-y-1.5 max-h-28 overflow-y-auto no-scrollbar"></div>
         </div>
 
-        <div class="bg-[#F2FBF9] border border-black/[0.06] rounded-2xl p-3 text-[11px] text-[#5F5C58] leading-relaxed">
-          💡 <strong class="text-[#0F3D38]">고정닉 모드:</strong> 닉네임과 4자리 비밀번호로 로그인하면 기기에 자동 저장되며, 참여한 방 목록·루틴·잔디·일기를 그대로 불러옵니다.
+        <div class="bg-[#F7F7F5] border border-black/[0.06] rounded-2xl p-3 text-[11px] text-[#5F5C58] leading-relaxed">
+          💡 <strong class="text-[#1F1E1C]">고정닉 모드:</strong> 닉네임과 4자리 비밀번호로 로그인하면 기기에 자동 저장되며, 참여한 방 목록·루틴·잔디·일기를 그대로 불러옵니다.
         </div>
 
         <div class="space-y-2.5">
           <div>
             <label class="text-[11px] font-bold text-[#5F5C58]">닉네임</label>
-            <input id="login-nick-input" type="text" maxlength="16" placeholder="예: 영포티갓생러" class="w-full mt-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="login-nick-input" type="text" maxlength="16" placeholder="예: 영포티갓생러" class="w-full mt-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <div>
             <label class="text-[11px] font-bold text-[#5F5C58]">비밀번호 (숫자/문자 4자리 이상)</label>
-            <input id="login-pw-input" type="password" maxlength="20" placeholder="••••" class="w-full mt-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="login-pw-input" type="password" maxlength="20" placeholder="••••" class="w-full mt-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <label class="flex items-center gap-2 text-[11px] font-bold text-[#5F5C58] cursor-pointer pt-0.5">
-            <input id="login-remember-check" type="checkbox" checked class="w-4 h-4 rounded accent-[#0F3D38]" />
+            <input id="login-remember-check" type="checkbox" checked class="w-4 h-4 rounded accent-[#1F1E1C]" />
             <span>로그인 상태 유지 및 이 기기에 계정 저장</span>
           </label>
         </div>
@@ -999,7 +999,7 @@
           <button id="dc-login-submit-btn" onclick="submitDcLogin()" class="primary-dark-btn w-full py-3 font-extrabold text-xs rounded-xl">
             닉네임 · 비밀번호로 입장하기 🚀
           </button>
-          <button onclick="enterAsGuest()" class="w-full py-2.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
+          <button onclick="enterAsGuest()" class="w-full py-2.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
             유동(게스트)으로 바로 둘러보기
           </button>
         </div>
@@ -1007,25 +1007,25 @@
     </div>
 
     <!-- ================= 모달 B: 내 프로필 수정 창 ================= -->
-    <div id="profile-edit-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4">
+    <div id="profile-edit-modal" onclick="if(event.target===this) closeProfileModal()" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-xl animate-pop space-y-4"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-[#E2F4F0] text-[#0F3D38] px-2.5 py-1 rounded-full">👤 내 프로필 설정</span>
-          <button onclick="closeProfileModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <span class="text-xs font-extrabold bg-[#EFEFED] text-[#1F1E1C] px-2.5 py-1 rounded-full">👤 내 프로필 설정</span>
+          <button onclick="closeProfileModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
         <div class="flex flex-col items-center gap-2">
           <input type="file" id="profile-photo-input" accept="image/*" class="hidden" onchange="handleProfilePhotoSelect(event)" />
           <div onclick="document.getElementById('profile-photo-input').click()" class="relative cursor-pointer group">
-            <div id="profile-preview-circle" class="w-20 h-20 rounded-full bg-[#E2F4F0] border-2 border-black/[0.08] flex items-center justify-center text-3xl overflow-hidden">
+            <div id="profile-preview-circle" class="w-20 h-20 rounded-full bg-[#EFEFED] border-2 border-black/[0.08] flex items-center justify-center text-3xl overflow-hidden">
               🙋🏻‍♂️
             </div>
-            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#0F3D38] text-white flex items-center justify-center shadow-sm border-2 border-white">
+            <span class="absolute bottom-0 right-0 w-7 h-7 rounded-full bg-[#1F1E1C] text-white flex items-center justify-center shadow-sm border-2 border-white">
               <i data-lucide="camera" class="w-3.5 h-3.5"></i>
             </span>
           </div>
           <div class="flex items-center gap-2">
-            <button type="button" onclick="document.getElementById('profile-photo-input').click()" class="text-[11px] font-bold text-[#10B981] hover:underline">
+            <button type="button" onclick="document.getElementById('profile-photo-input').click()" class="text-[11px] font-bold text-[#26C4B0] hover:underline">
               📷 앨범에서 프로필 사진 선택
             </button>
             <button type="button" id="reset-profile-photo-btn" onclick="resetProfileToEmoji()" class="hidden text-[11px] font-bold text-[#94908A] hover:text-rose-500">
@@ -1034,27 +1034,27 @@
           </div>
 
           <div class="flex items-center gap-1.5 pt-1">
-            <button type="button" onclick="selectProfileEmoji('🙋🏻‍♂️')" class="w-8 h-8 rounded-full bg-[#E2F4F0] hover:bg-neutral-200 text-base flex items-center justify-center">🙋🏻‍♂️</button>
-            <button type="button" onclick="selectProfileEmoji('👩🏻‍🎓')" class="w-8 h-8 rounded-full bg-[#E2F4F0] hover:bg-neutral-200 text-base flex items-center justify-center">👩🏻‍🎓</button>
-            <button type="button" onclick="selectProfileEmoji('🧑🏻‍💻')" class="w-8 h-8 rounded-full bg-[#E2F4F0] hover:bg-neutral-200 text-base flex items-center justify-center">🧑🏻‍💻</button>
-            <button type="button" onclick="selectProfileEmoji('🦊')" class="w-8 h-8 rounded-full bg-[#E2F4F0] hover:bg-neutral-200 text-base flex items-center justify-center">🦊</button>
-            <button type="button" onclick="selectProfileEmoji('🐻')" class="w-8 h-8 rounded-full bg-[#E2F4F0] hover:bg-neutral-200 text-base flex items-center justify-center">🐻</button>
-            <button type="button" onclick="selectProfileEmoji('🔥')" class="w-8 h-8 rounded-full bg-[#E2F4F0] hover:bg-neutral-200 text-base flex items-center justify-center">🔥</button>
+            <button type="button" onclick="selectProfileEmoji('🙋🏻‍♂️')" class="w-8 h-8 rounded-full bg-[#EFEFED] hover:bg-neutral-200 text-base flex items-center justify-center">🙋🏻‍♂️</button>
+            <button type="button" onclick="selectProfileEmoji('👩🏻‍🎓')" class="w-8 h-8 rounded-full bg-[#EFEFED] hover:bg-neutral-200 text-base flex items-center justify-center">👩🏻‍🎓</button>
+            <button type="button" onclick="selectProfileEmoji('🧑🏻‍💻')" class="w-8 h-8 rounded-full bg-[#EFEFED] hover:bg-neutral-200 text-base flex items-center justify-center">🧑🏻‍💻</button>
+            <button type="button" onclick="selectProfileEmoji('🦊')" class="w-8 h-8 rounded-full bg-[#EFEFED] hover:bg-neutral-200 text-base flex items-center justify-center">🦊</button>
+            <button type="button" onclick="selectProfileEmoji('🐻')" class="w-8 h-8 rounded-full bg-[#EFEFED] hover:bg-neutral-200 text-base flex items-center justify-center">🐻</button>
+            <button type="button" onclick="selectProfileEmoji('🔥')" class="w-8 h-8 rounded-full bg-[#EFEFED] hover:bg-neutral-200 text-base flex items-center justify-center">🔥</button>
           </div>
         </div>
 
         <div class="space-y-2.5">
           <div>
             <label class="text-[11px] font-bold text-[#5F5C58]">닉네임</label>
-            <input id="profile-nick-input" type="text" maxlength="16" placeholder="닉네임 입력" class="w-full mt-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="profile-nick-input" type="text" maxlength="16" placeholder="닉네임 입력" class="w-full mt-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <div>
             <label class="text-[11px] font-bold text-[#5F5C58]">비밀번호 (재로그인용)</label>
-            <input id="profile-pw-input" type="password" maxlength="20" placeholder="비밀번호 설정 또는 변경" class="w-full mt-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="profile-pw-input" type="password" maxlength="20" placeholder="비밀번호 설정 또는 변경" class="w-full mt-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <div>
             <label class="text-[11px] font-bold text-[#5F5C58]">오늘의 한 줄 각오 (소그룹 멤버들에게 표시)</label>
-            <input id="profile-bio-input" type="text" maxlength="35" placeholder="예: 꾸준함이 실력이다 🔥" class="w-full mt-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="profile-bio-input" type="text" maxlength="35" placeholder="예: 꾸준함이 실력이다 🔥" class="w-full mt-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
         </div>
 
@@ -1062,7 +1062,7 @@
           <button id="save-profile-btn" onclick="saveProfileChanges()" class="primary-dark-btn w-full py-3 font-extrabold text-xs rounded-xl">
             프로필 저장하기 ✅
           </button>
-          <button onclick="switchAccountFromProfile()" class="w-full py-2 bg-[#E2F4F0] hover:bg-neutral-200 text-[#5F5C58] font-bold text-[11px] rounded-xl transition">
+          <button onclick="switchAccountFromProfile()" class="w-full py-2 bg-[#EFEFED] hover:bg-neutral-200 text-[#5F5C58] font-bold text-[11px] rounded-xl transition">
             🔄 다른 닉네임·비밀번호로 로그인 / 계정 전환
           </button>
         </div>
@@ -1070,18 +1070,18 @@
     </div>
 
     <!-- ================= 모달 0: 나만의 루틴 직접 추가/수정 모달 ================= -->
-    <div id="routine-form-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-3.5">
+    <div id="routine-form-modal" onclick="if(event.target===this) closeRoutineFormModal()" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-xl animate-pop space-y-3.5"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
           <span id="routine-form-badge" class="text-xs font-extrabold accent-soft-bg px-2.5 py-1 rounded-full">✨ 나만의 루틴 만들기</span>
-          <button onclick="closeRoutineFormModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button onclick="closeRoutineFormModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
         <div class="space-y-2.5">
           <div>
             <label class="text-[11px] font-bold text-[#5F5C58]">아이콘 & 루틴 이름</label>
             <div class="flex gap-1.5 mt-1">
-              <select id="routine-emoji-input" class="bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-2 py-2.5 text-base">
+              <select id="routine-emoji-input" class="bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-2 py-2.5 text-base">
                 <option value="📚">📚</option>
                 <option value="💻">💻</option>
                 <option value="🏃🏻‍♂️">🏃🏻‍♂️</option>
@@ -1091,13 +1091,13 @@
                 <option value="🇬🇧">🇬🇧</option>
                 <option value="⏰">⏰</option>
               </select>
-              <input id="routine-title-input" type="text" maxlength="40" placeholder="예: 아침 코어 스트레칭 15분" class="flex-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+              <input id="routine-title-input" type="text" maxlength="40" placeholder="예: 아침 코어 스트레칭 15분" class="flex-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
             </div>
           </div>
 
           <div>
             <label class="text-[11px] font-bold text-[#5F5C58]">목표 시간</label>
-            <input id="routine-time-input" type="time" value="09:00" class="w-full mt-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+            <input id="routine-time-input" type="time" value="09:00" class="w-full mt-1 bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           </div>
         </div>
 
@@ -1108,24 +1108,24 @@
     </div>
 
     <!-- ================= 모달 2: 쉬는 날 쿠폰 (하루 통째로 휴식) 모달 ================= -->
-    <div id="coupon-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]">
+    <div id="coupon-modal" onclick="if(event.target===this) closeRestCouponModal()" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-[#0F3D38] text-white px-2.5 py-1 rounded-full">🎫 쉬는 날 쿠폰 (하루 전체 휴식)</span>
-          <button onclick="closeRestCouponModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <span class="text-xs font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1 rounded-full">🎫 쉬는 날 쿠폰 (하루 전체 휴식)</span>
+          <button onclick="closeRestCouponModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="space-y-1.5">
-          <h3 class="text-base font-extrabold text-[#0F3D38]">오늘 하루 통째로 공식 휴식할까요?</h3>
+          <h3 class="text-base font-extrabold text-[#1F1E1C]">오늘 하루 통째로 공식 휴식할까요?</h3>
           <p id="coupon-modal-desc" class="text-xs text-[#5F5C58] leading-relaxed">
             쿠폰 <b>1장</b>을 사용하면 오늘의 모든 루틴이 <b>🌴 하루 전체 휴식 완료(100%)</b>로 처리되며, 연속 달성 기록과 팀원 달성률도 안전하게 보호됩니다.
           </p>
         </div>
-        <div class="bg-[#F2FBF9] border border-black/[0.06] rounded-2xl p-3 flex items-center justify-between text-xs">
+        <div class="bg-[#F7F7F5] border border-black/[0.06] rounded-2xl p-3 flex items-center justify-between text-xs">
           <span class="font-bold text-[#5F5C58]">현재 보유 쿠폰</span>
-          <span class="font-extrabold text-[#0F3D38] tabular-nums"><span id="modal-coupon-remain" class="text-[#10B981]">2</span>장 → 사용 후 <span id="modal-coupon-after">1</span>장</span>
+          <span class="font-extrabold text-[#1F1E1C] tabular-nums"><span id="modal-coupon-remain" class="text-[#26C4B0]">2</span>장 → 사용 후 <span id="modal-coupon-after">1</span>장</span>
         </div>
         <div class="grid grid-cols-2 gap-2 pt-1">
-          <button type="button" onclick="closeRestCouponModal()" class="py-2.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
+          <button type="button" onclick="closeRestCouponModal()" class="py-2.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
             취소
           </button>
           <button type="button" id="confirm-full-day-rest-btn" onclick="applyFullDayRestCoupon()" class="accent-btn py-2.5 font-extrabold text-xs rounded-xl">
@@ -1136,31 +1136,31 @@
     </div>
 
     <!-- ================= 모달 3: 실시간 초대코드 발급 & 입장 모달 ================= -->
-    <div id="invite-join-modal" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4">
+    <div id="invite-join-modal" onclick="if(event.target===this) closeInviteJoinModal()" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-xl animate-pop space-y-4"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-[#E2F4F0] text-[#0F3D38] px-2.5 py-1 rounded-full">🔗 소그룹 방 입장 & 초대</span>
-          <button onclick="closeInviteJoinModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <span class="text-xs font-extrabold bg-[#EFEFED] text-[#1F1E1C] px-2.5 py-1 rounded-full">🔗 소그룹 방 입장 & 초대</span>
+          <button onclick="closeInviteJoinModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
-        <div id="invite-modal-active-room-box" class="bg-[#F2FBF9] border border-black/[0.06] rounded-2xl p-3.5 space-y-2">
+        <div id="invite-modal-active-room-box" class="bg-[#F7F7F5] border border-black/[0.06] rounded-2xl p-3.5 space-y-2">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-[#5F5C58]">현재 소그룹 초대코드 (숫자 6자리)</span>
-            <button onclick="closeInviteJoinModal(); openCreateRoomModeModal();" class="text-[10px] font-extrabold text-[#10B981] underline">+ 새 방 만들기</button>
+            <button onclick="closeInviteJoinModal(); openCreateRoomModeModal();" class="text-[10px] font-extrabold text-[#26C4B0] underline">+ 새 방 만들기</button>
           </div>
           <div class="flex items-center justify-between bg-white px-3 py-2 rounded-xl border border-black/[0.08]">
-            <span id="modal-current-code" class="text-base font-extrabold font-mono tracking-widest text-[#0F3D38]">202601</span>
+            <span id="modal-current-code" class="text-base font-extrabold font-mono tracking-widest text-[#1F1E1C]">202601</span>
             <button onclick="copyInviteInfo()" class="accent-btn px-2.5 py-1 text-[11px] font-bold rounded-lg">링크·코드 복사</button>
           </div>
         </div>
 
         <div class="space-y-2.5 pt-1 border-t border-black/[0.06]">
           <div class="flex items-center justify-between">
-            <h4 class="text-xs font-extrabold text-[#0F3D38]">숫자 6자리 초대코드로 방 입장하기</h4>
-            <button onclick="closeInviteJoinModal(); openCreateRoomModeModal();" class="text-[11px] font-extrabold text-[#10B981] hover:underline">+ 새 방 생성</button>
+            <h4 class="text-xs font-extrabold text-[#1F1E1C]">숫자 6자리 초대코드로 방 입장하기</h4>
+            <button onclick="closeInviteJoinModal(); openCreateRoomModeModal();" class="text-[11px] font-extrabold text-[#26C4B0] hover:underline">+ 새 방 생성</button>
           </div>
           <div>
-            <input id="join-code-input" type="text" inputmode="numeric" maxlength="10" placeholder="예: 482910" class="w-full bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold font-mono tracking-widest focus:outline-none focus:border-[#0F3D38]" />
+            <input id="join-code-input" type="text" inputmode="numeric" maxlength="10" placeholder="예: 482910" class="w-full bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold font-mono tracking-widest focus:outline-none focus:border-[#1F1E1C]" />
           </div>
           <button onclick="joinGroupWithCode()" class="primary-dark-btn w-full py-3 font-extrabold text-xs rounded-xl">
             초대코드 방으로 입장하기 🚀
@@ -1170,14 +1170,14 @@
     </div>
 
     <!-- ================= 모달 4: 루틴 가져오기 방식 선택 모달 (추가 vs 교체) ================= -->
-    <div id="import-mode-modal" class="hidden absolute inset-0 bg-black/45 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]">
+    <div id="import-mode-modal" onclick="if(event.target===this) closeImportModeModal()" class="hidden absolute inset-0 bg-black/45 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold accent-soft-bg px-2.5 py-1 rounded-full">📥 루틴 가져오기 방식 선택</span>
-          <button onclick="closeImportModeModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button onclick="closeImportModeModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="space-y-1">
-          <h3 id="import-modal-title" class="text-base font-extrabold text-[#0F3D38]">선택한 루틴 적용하기</h3>
+          <h3 id="import-modal-title" class="text-base font-extrabold text-[#1F1E1C]">선택한 루틴 적용하기</h3>
           <p id="import-modal-desc" class="text-xs text-[#5F5C58] leading-relaxed">현재 보유 중인 루틴을 유지하면서 뒤에 추가할까요, 아니면 기존 목록을 비우고 새로 교체할까요?</p>
         </div>
         <div class="space-y-2 pt-1">
@@ -1188,54 +1188,54 @@
             </div>
             <i data-lucide="chevron-right" class="w-4 h-4 text-white/70 shrink-0"></i>
           </button>
-          <button onclick="executePendingImport('replace')" class="w-full p-3.5 rounded-2xl border border-[#10B981]/35 bg-[#10B981]/[0.06] hover:bg-[#10B981]/[0.12] text-left flex items-center justify-between transition">
+          <button onclick="executePendingImport('replace')" class="w-full p-3.5 rounded-2xl border border-[#26C4B0]/35 bg-[#26C4B0]/[0.06] hover:bg-[#26C4B0]/[0.12] text-left flex items-center justify-between transition">
             <div>
-              <p class="text-xs font-extrabold text-[#10B981]">🔄 기존 루틴 비우고 새로 교체하기</p>
+              <p class="text-xs font-extrabold text-[#26C4B0]">🔄 기존 루틴 비우고 새로 교체하기</p>
               <p class="text-[11px] text-[#5F5C58] mt-0.5">기존 루틴 및 연속 달성일이 초기화되고 새 루틴으로 세팅</p>
             </div>
-            <i data-lucide="chevron-right" class="w-4 h-4 text-[#10B981] shrink-0"></i>
+            <i data-lucide="chevron-right" class="w-4 h-4 text-[#26C4B0] shrink-0"></i>
           </button>
         </div>
       </div>
     </div>
 
     <!-- ================= 모달 5: 루틴 인증 방식 선택 모달 (사진 인증 vs 체크 인증) ================= -->
-    <div id="routine-verify-modal" class="hidden absolute inset-0 bg-black/45 backdrop-blur-xs z-30 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]">
+    <div id="routine-verify-modal" onclick="if(event.target===this) closeRoutineVerifyModal()" class="hidden absolute inset-0 bg-black/45 backdrop-blur-xs z-30 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-xl animate-pop space-y-4 border border-black/[0.06]"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
           <span class="text-xs font-extrabold accent-soft-bg px-2.5 py-1 rounded-full">✅ 루틴 인증하기</span>
-          <button onclick="closeRoutineVerifyModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <button onclick="closeRoutineVerifyModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="space-y-1">
-          <h3 id="verify-modal-routine-title" class="text-base font-extrabold text-[#0F3D38]">루틴 이름</h3>
+          <h3 id="verify-modal-routine-title" class="text-base font-extrabold text-[#1F1E1C]">루틴 이름</h3>
           <p class="text-xs text-[#5F5C58]">원하는 인증 방식을 선택하면 기록과 피드에 바로 반영됩니다.</p>
         </div>
 
         <input type="file" id="routine-verify-photo-input" accept="image/*" class="hidden" onchange="handleRoutineVerifyPhotoSelect(event)" />
 
         <div id="verify-choice-buttons" class="grid grid-cols-2 gap-2.5 pt-1">
-          <button type="button" onclick="triggerRoutinePhotoPicker()" class="p-4 rounded-2xl border-2 border-[#0F3D38] bg-[#0F3D38] text-white flex flex-col items-center justify-center gap-1.5 active:scale-95 transition">
-            <i data-lucide="camera" class="w-6 h-6 text-[#10B981]"></i>
+          <button type="button" onclick="triggerRoutinePhotoPicker()" class="p-4 rounded-2xl border-2 border-[#1F1E1C] bg-[#1F1E1C] text-white flex flex-col items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="camera" class="w-6 h-6 text-[#26C4B0]"></i>
             <span class="text-xs font-extrabold">📷 사진 인증</span>
             <span class="text-[10px] text-neutral-300">촬영 · 앨범 사진 첨부</span>
           </button>
-          <button type="button" onclick="confirmCheckOnlyVerification()" class="p-4 rounded-2xl border border-black/[0.12] bg-[#F2FBF9] hover:bg-[#E2F4F0] text-[#0F3D38] flex flex-col items-center justify-center gap-1.5 active:scale-95 transition">
-            <i data-lucide="check-circle-2" class="w-6 h-6 text-[#10B981]"></i>
+          <button type="button" onclick="confirmCheckOnlyVerification()" class="p-4 rounded-2xl border border-black/[0.12] bg-[#F7F7F5] hover:bg-[#EFEFED] text-[#1F1E1C] flex flex-col items-center justify-center gap-1.5 active:scale-95 transition">
+            <i data-lucide="check-circle-2" class="w-6 h-6 text-[#26C4B0]"></i>
             <span class="text-xs font-extrabold">☑️ 체크 인증</span>
             <span class="text-[10px] text-[#5F5C58]">원클릭 간편 완료</span>
           </button>
         </div>
 
         <div id="verify-photo-preview-box" class="hidden space-y-3 pt-1">
-          <div class="relative rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F2FBF9]">
+          <div class="relative rounded-2xl overflow-hidden border border-black/[0.08] bg-[#F7F7F5]">
             <img id="verify-photo-preview-img" src="" alt="인증 사진 미리보기" class="w-full h-44 object-cover" />
-            <button type="button" onclick="triggerRoutinePhotoPicker()" class="absolute bottom-2 right-2 bg-[#0F3D38]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
+            <button type="button" onclick="triggerRoutinePhotoPicker()" class="absolute bottom-2 right-2 bg-[#1F1E1C]/85 text-white text-[10px] font-bold px-2.5 py-1 rounded-full">
               다시 선택
             </button>
           </div>
-          <input id="verify-photo-memo-input" type="text" maxlength="50" placeholder="인증 한 줄 코멘트 (선택)" class="w-full bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+          <input id="verify-photo-memo-input" type="text" maxlength="50" placeholder="인증 한 줄 코멘트 (선택)" class="w-full bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2 text-xs text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
           <div class="grid grid-cols-2 gap-2">
-            <button type="button" onclick="resetRoutineVerifyPhotoStep()" class="py-2.5 bg-[#E2F4F0] text-[#5F5C58] font-bold text-xs rounded-xl">
+            <button type="button" onclick="resetRoutineVerifyPhotoStep()" class="py-2.5 bg-[#EFEFED] text-[#5F5C58] font-bold text-xs rounded-xl">
               이전으로
             </button>
             <button id="submit-photo-verify-btn" type="button" onclick="submitPhotoVerification()" class="accent-btn py-2.5 font-extrabold text-xs rounded-xl">
@@ -1247,25 +1247,25 @@
     </div>
 
     <!-- ================= 모달 6: 플러스 업그레이드 안내 모달 (제한 도달/유료 루틴 클릭 시) ================= -->
-    <div id="plus-upsell-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]">
+    <div id="plus-upsell-modal" onclick="if(event.target===this) closePlusUpsellModal()" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-[#10B981] text-white px-2.5 py-1 rounded-full">👑 영포티루틴 PLUS 전용</span>
-          <button onclick="closePlusUpsellModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <span class="text-xs font-extrabold bg-[#26C4B0] text-white px-2.5 py-1 rounded-full">👑 영포티루틴 PLUS 전용</span>
+          <button onclick="closePlusUpsellModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
         <div class="space-y-1.5">
-          <h3 id="upsell-modal-title" class="text-base font-extrabold text-[#0F3D38]">PLUS 멤버십으로 제한 해제하기</h3>
+          <h3 id="upsell-modal-title" class="text-base font-extrabold text-[#1F1E1C]">PLUS 멤버십으로 제한 해제하기</h3>
           <p id="upsell-modal-desc" class="text-xs text-[#5F5C58] leading-relaxed">
             월 1,900원 PLUS 구독 시 하루 계획 무제한 등록, 모든 유료 프리미엄 루틴 가져오기, 소그룹 방 최대 6명 확장이 즉시 적용됩니다.
           </p>
         </div>
-        <div class="bg-[#F2FBF9] border border-black/[0.06] rounded-2xl p-3 space-y-1.5 text-[11px] text-[#0F3D38] font-bold">
-          <p>✅ 루틴 계획 구성: 최대 5개 → <span class="text-[#10B981]">무제한</span></p>
-          <p>✅ 마켓 유료 루틴: <span class="text-[#10B981]">전부 무제한 가져오기</span></p>
-          <p>✅ 소그룹 방 정원: 최대 3명 → <span class="text-[#10B981]">최대 6명 확장</span></p>
+        <div class="bg-[#F7F7F5] border border-black/[0.06] rounded-2xl p-3 space-y-1.5 text-[11px] text-[#1F1E1C] font-bold">
+          <p>✅ 루틴 계획 구성: 최대 5개 → <span class="text-[#26C4B0]">무제한</span></p>
+          <p>✅ 마켓 유료 루틴: <span class="text-[#26C4B0]">전부 무제한 가져오기</span></p>
+          <p>✅ 소그룹 방 정원: 최대 3명 → <span class="text-[#26C4B0]">최대 6명 확장</span></p>
         </div>
         <div class="grid grid-cols-2 gap-2">
-          <button onclick="closePlusUpsellModal()" class="py-2.5 bg-[#E2F4F0] text-[#5F5C58] font-bold text-xs rounded-xl">
+          <button onclick="closePlusUpsellModal()" class="py-2.5 bg-[#EFEFED] text-[#5F5C58] font-bold text-xs rounded-xl">
             닫기
           </button>
           <button onclick="confirmUpsellUpgrade()" class="accent-btn py-2.5 font-extrabold text-xs rounded-xl">
@@ -1277,33 +1277,33 @@
 
 
     <!-- ================= 모달 7: 새 소그룹 방 생성 방식 선택 모달 (그룹 고정 vs 개인 공유) ================= -->
-    <div id="create-room-mode-modal" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-center justify-center p-5">
-      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]">
+    <div id="create-room-mode-modal" onclick="if(event.target===this) closeCreateRoomModeModal()" class="hidden absolute inset-0 bg-black/55 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]"><div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
         <div class="flex items-center justify-between">
-          <span class="text-xs font-extrabold bg-[#0F3D38] text-white px-2.5 py-1 rounded-full">✨ 새 소그룹 방 만들기</span>
-          <button onclick="closeCreateRoomModeModal()" class="p-1 text-[#94908A] hover:text-[#0F3D38]"><i data-lucide="x" class="w-5 h-5"></i></button>
+          <span class="text-xs font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1 rounded-full">✨ 새 소그룹 방 만들기</span>
+          <button onclick="closeCreateRoomModeModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
         </div>
 
         <div class="space-y-1">
           <label class="text-[11px] font-bold text-[#5F5C58]">방 이름 (선택)</label>
-          <input id="new-room-title-input" type="text" maxlength="24" placeholder="예: 영포티 새벽 기상 & 독서방" class="w-full bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
+          <input id="new-room-title-input" type="text" maxlength="24" placeholder="예: 영포티 새벽 기상 & 독서방" class="w-full bg-[#F7F7F5] border border-black/[0.08] rounded-xl px-3 py-2.5 text-xs font-bold text-[#1F1E1C] focus:outline-none focus:border-[#1F1E1C]" />
         </div>
 
         <div class="space-y-2">
           <p class="text-[11px] font-bold text-[#5F5C58]">방의 루틴 운영 방식을 선택하세요</p>
 
-          <label id="mode-card-fixed" class="flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#0F3D38] bg-[#F2FBF9] cursor-pointer transition">
-            <input type="radio" name="roomRoutineMode" value="FIXED_GROUP" checked onchange="updateCreateRoomModeCardStyle()" class="mt-0.5 accent-[#10B981]" />
+          <label id="mode-card-fixed" class="flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#1F1E1C] bg-[#F7F7F5] cursor-pointer transition">
+            <input type="radio" name="roomRoutineMode" value="FIXED_GROUP" checked onchange="updateCreateRoomModeCardStyle()" class="mt-0.5 accent-[#26C4B0]" />
             <div class="space-y-0.5">
-              <p class="text-xs font-extrabold text-[#0F3D38]">🔒 그룹 고정 스케줄 (방장 루틴 동기화)</p>
-              <p class="text-[11px] text-[#5F5C58] leading-snug">방장이 등록한 공통 루틴으로 멤버 전체가 고정됩니다. 멤버는 수정 없이 사진/체크 인증만 가능하며, <b>🏠 홈으로</b> 나가면 내 원래 개인 루틴으로 돌아옵니다.</p>
+              <p class="text-xs font-extrabold text-[#1F1E1C]">🔒 그룹 고정 스케줄 (방장 루틴 동기화)</p>
+              <p class="text-[11px] text-[#5F5C58] leading-snug">방장이 등록한 공통 루틴으로 멤버 전체가 고정됩니다. 멤버는 수정 없이 사진/체크 인증만 가능하며, <b><span class="inline-flex items-center gap-1"><i data-lucide="home" class="w-3 h-3"></i> 홈으로</span></b> 나가면 내 원래 개인 루틴으로 돌아옵니다.</p>
             </div>
           </label>
 
           <label id="mode-card-personal" class="flex items-start gap-2.5 p-3 rounded-2xl border border-black/[0.1] bg-white cursor-pointer transition">
-            <input type="radio" name="roomRoutineMode" value="PERSONAL_SHARE" onchange="updateCreateRoomModeCardStyle()" class="mt-0.5 accent-[#10B981]" />
+            <input type="radio" name="roomRoutineMode" value="PERSONAL_SHARE" onchange="updateCreateRoomModeCardStyle()" class="mt-0.5 accent-[#26C4B0]" />
             <div class="space-y-0.5">
-              <p class="text-xs font-extrabold text-[#0F3D38]">👤 개인 스케줄 인증 공유</p>
+              <p class="text-xs font-extrabold text-[#1F1E1C]">👤 개인 스케줄 인증 공유</p>
               <p class="text-[11px] text-[#5F5C58] leading-snug">각자 자신의 개인 루틴을 그대로 띄워두고, 달성률과 인증 피드만 팀원들과 실시간으로 공유합니다.</p>
             </div>
           </label>
@@ -1315,6 +1315,34 @@
       </div>
     </div>
 
+
+    <!-- ================= 모달 8: 방장 강퇴(내보내기) 커스텀 확인 모달 ================= -->
+    <div id="kick-confirm-modal" onclick="if(event.target===this) closeKickConfirmModal()" class="hidden absolute inset-0 bg-black/50 backdrop-blur-xs z-40 flex items-end sm:items-center justify-center p-0 sm:p-5">
+      <div class="bg-white rounded-t-3xl sm:rounded-3xl w-full p-5 pb-7 sm:pb-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06]">
+        <div class="w-10 h-1 bg-black/15 rounded-full mx-auto sm:hidden"></div>
+        <div class="flex items-center justify-between">
+          <span class="text-xs font-extrabold bg-rose-50 text-rose-600 border border-rose-200 px-2.5 py-1 rounded-full inline-flex items-center gap-1">
+            <i data-lucide="user-x" class="w-3.5 h-3.5"></i> 방장 권한 · 멤버 내보내기
+          </span>
+          <button onclick="closeKickConfirmModal()" class="p-1 text-[#94908A] hover:text-[#1F1E1C]"><i data-lucide="x" class="w-5 h-5"></i></button>
+        </div>
+        <div class="space-y-1.5">
+          <h3 id="kick-modal-title" class="text-base font-extrabold text-[#1F1E1C]">멤버를 방에서 내보낼까요?</h3>
+          <p class="text-xs text-[#5F5C58] leading-relaxed">
+            내보내기 처리된 멤버는 현재 소그룹 방에서 즉시 퇴장되며, 동일한 초대코드로 재입장할 수 없습니다.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeKickConfirmModal()" class="py-2.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
+            취소
+          </button>
+          <button type="button" onclick="confirmKickMemberAction()" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl transition">
+            내보내기 확정
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast-container" class="pointer-events-none absolute top-16 inset-x-4 z-40 flex flex-col items-center gap-2"></div>
   </div>
 
@@ -1323,7 +1351,7 @@
     // PWA Manifest & 앱 아이콘 동적 생성
     // =========================================================================
     (function setupPWA() {
-      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#7CE3D3"/><circle cx="268" cy="272" r="175" fill="#B91C1C"/><circle cx="252" cy="256" r="175" fill="#EF4444"/><circle cx="252" cy="256" r="125" fill="#FFFFFF"/><circle cx="252" cy="256" r="78" fill="#EF4444"/><circle cx="252" cy="256" r="34" fill="#FFFFFF"/><g transform="translate(252,256) rotate(-42)"><rect x="-120" y="-14" width="75" height="28" rx="12" fill="#E2E8F0"/><rect x="-195" y="-11" width="80" height="22" rx="8" fill="#2563EB"/><polygon points="-160,-11 -225,-52 -200,-11" fill="#1D4ED8"/><polygon points="-160,11 -225,52 -200,11" fill="#1E40AF"/></g></svg>`;
+      const iconSvg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" rx="112" fill="#DCFDF7"/><circle cx="268" cy="272" r="175" fill="#B91C1C"/><circle cx="252" cy="256" r="175" fill="#EF4444"/><circle cx="252" cy="256" r="125" fill="#FFFFFF"/><circle cx="252" cy="256" r="78" fill="#EF4444"/><circle cx="252" cy="256" r="34" fill="#FFFFFF"/><g transform="translate(252,256) rotate(-42)"><rect x="-120" y="-14" width="75" height="28" rx="12" fill="#E7E7E4"/><rect x="-195" y="-11" width="80" height="22" rx="8" fill="#2563EB"/><polygon points="-160,-11 -225,-52 -200,-11" fill="#1D4ED8"/><polygon points="-160,11 -225,52 -200,11" fill="#1E40AF"/></g></svg>`;
       const iconUrl = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(iconSvg);
       document.getElementById('apple-touch-icon').href = iconUrl;
 
@@ -1332,8 +1360,8 @@
         short_name: '영포티루틴',
         start_url: window.location.pathname,
         display: 'standalone',
-        background_color: '#F2FBF9',
-        theme_color: '#F2FBF9',
+        background_color: '#F7F7F5',
+        theme_color: '#F7F7F5',
         icons: [{ src: iconUrl, sizes: '512x512', type: 'image/svg+xml', purpose: 'any maskable' }]
       };
       const blob = new Blob([JSON.stringify(manifest)], { type: 'application/json' });
@@ -1403,7 +1431,7 @@
         if (badge) badge.classList.remove('hidden');
         if (statusPill) {
           statusPill.textContent = '✨ PLUS 구독중 (무제한)';
-          statusPill.className = 'text-[11px] font-extrabold text-[#10B981] bg-[#10B981]/15 px-2.5 py-1 rounded-full';
+          statusPill.className = 'text-[11px] font-extrabold text-[#26C4B0] bg-[#26C4B0]/15 px-2.5 py-1 rounded-full';
         }
         if (mainBtn) {
           mainBtn.textContent = '✅ 영포티루틴 PLUS 이용중 (해지하기)';
@@ -1611,6 +1639,7 @@
       else localStorage.removeItem('y40_member_id');
 
       applyLobbyOrRoomView();
+      renderRoomLoadingSkeletons();
       renderTodayRoutines();
       await initRealtimeGroup();
       showToast(`🚪 [${currentGroup.name}] 방에 입장했습니다!`);
@@ -1648,7 +1677,7 @@
           const isHost = isCurrentRoomHost();
           if (modeBadge) {
             modeBadge.classList.remove('hidden');
-            modeBadge.textContent = isHost ? '🔒 고정·방장' : '🔒 그룹고정';
+            modeBadge.textContent = isHost ? '고정·방장' : '그룹고정';
           }
           if (secHeading) secHeading.textContent = '우리 방 고정 루틴';
           if (addRoutineBtn) addRoutineBtn.classList.toggle('hidden', !isHost);
@@ -1658,7 +1687,7 @@
         } else {
           if (modeBadge) {
             modeBadge.classList.remove('hidden');
-            modeBadge.textContent = '👤 개인공유';
+            modeBadge.textContent = '개인공유';
           }
           if (secHeading) secHeading.textContent = '나의 오늘 루틴';
           if (addRoutineBtn) addRoutineBtn.classList.remove('hidden');
@@ -1677,29 +1706,33 @@
 
       if (savedRooms.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-7 bg-[#F2FBF9] rounded-2xl border border-dashed border-black/15 space-y-1">
-            <p class="text-xs font-extrabold text-[#5F5C58]">아직 참여 중인 소그룹 방이 없습니다</p>
-            <p class="text-[11px] text-[#94908A]">아래 버튼으로 새 방을 만들거나 친구의 초대코드로 입장해 보세요!</p>
+          <div class="text-center py-7 px-4 bg-[#F7F7F5] rounded-2xl border border-dashed border-black/15 flex flex-col items-center space-y-2">
+            <div class="w-10 h-10 rounded-2xl bg-white border border-black/[0.06] flex items-center justify-center text-[#26C4B0] shadow-2xs">
+              <i data-lucide="users" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-extrabold text-[#1F1E1C]">아직 참여 중인 소그룹 방이 없습니다</p>
+            <p class="text-[11px] text-[#94908A] leading-relaxed">새 방을 개설해 초대코드를 공유하거나,<br/>친구에게 받은 6자리 코드로 바로 합류해 보세요!</p>
           </div>
         `;
+        lucide.createIcons();
         return;
       }
 
       container.innerHTML = savedRooms.map(room => {
         const isFixed = room.routineMode === 'FIXED_GROUP';
         const modeTag = isFixed
-          ? '<span class="text-[9px] font-extrabold bg-[#10B981]/12 text-[#10B981] px-1.5 py-0.2 rounded shrink-0">🔒 그룹고정</span>'
-          : '<span class="text-[9px] font-extrabold bg-black/[0.06] text-[#5F5C58] px-1.5 py-0.2 rounded shrink-0">👤 개인공유</span>';
+          ? '<span class="text-[9px] font-extrabold bg-[#26C4B0]/15 text-[#1BA896] px-1.5 py-0.5 rounded inline-flex items-center gap-0.5 shrink-0"><i data-lucide="lock" class="w-2.5 h-2.5"></i> 그룹고정</span>'
+          : '<span class="text-[9px] font-extrabold bg-black/[0.06] text-[#5F5C58] px-1.5 py-0.5 rounded inline-flex items-center gap-0.5 shrink-0"><i data-lucide="user" class="w-2.5 h-2.5"></i> 개인공유</span>';
         return `
-        <div onclick="enterSavedRoom('${escapeHtml(room.code)}')" class="p-3 rounded-2xl bg-[#F2FBF9] hover:bg-[#E2F4F0] border border-black/[0.07] flex items-center justify-between gap-2 cursor-pointer transition group">
+        <div onclick="enterSavedRoom('${escapeHtml(room.code)}')" class="p-3 rounded-2xl bg-[#F7F7F5] hover:bg-[#EFEFED] border border-black/[0.07] flex items-center justify-between gap-2 cursor-pointer transition group">
           <div class="flex items-center gap-3 min-w-0 flex-1">
-            <div class="w-10 h-10 rounded-xl bg-[#0F3D38] text-white flex flex-col items-center justify-center shrink-0">
-              <span class="text-[9px] text-[#10B981] font-extrabold leading-none">CODE</span>
+            <div class="w-10 h-10 rounded-xl bg-[#1F1E1C] text-white flex flex-col items-center justify-center shrink-0">
+              <span class="text-[9px] text-[#26C4B0] font-extrabold leading-none">CODE</span>
               <span class="text-[11px] font-mono font-extrabold tracking-tight mt-0.5">${escapeHtml(room.code)}</span>
             </div>
             <div class="min-w-0">
               <div class="flex items-center gap-1.5">
-                <p class="text-xs font-extrabold text-[#0F3D38] group-hover:text-[#10B981] truncate transition">${escapeHtml(room.name)}</p>
+                <p class="text-xs font-extrabold text-[#1F1E1C] group-hover:text-[#26C4B0] truncate transition">${escapeHtml(room.name)}</p>
                 ${modeTag}
               </div>
               <p class="text-[10px] text-[#5F5C58] mt-0.5">초대코드: <span class="font-mono font-bold">${escapeHtml(room.code)}</span> · 터치하여 입장</p>
@@ -1890,7 +1923,7 @@
       if (parsed.isImage) {
         return `<img src="${escapeHtml(parsed.src)}" alt="프로필" class="${sizeClass} rounded-full object-cover border border-black/10 shrink-0" />`;
       }
-      return `<span class="${sizeClass} rounded-full bg-[#E2F4F0] border border-black/[0.06] flex items-center justify-center shrink-0">${escapeHtml(parsed.emoji)}</span>`;
+      return `<span class="${sizeClass} rounded-full bg-[#EFEFED] border border-black/[0.06] flex items-center justify-center shrink-0">${escapeHtml(parsed.emoji)}</span>`;
     }
 
     // ================= Safari 초대 링크 접속 & PWA 원클릭 입장 감지 =================
@@ -1966,7 +1999,7 @@
           <div class="flex items-center justify-between bg-white border border-black/[0.08] px-2.5 py-1.5 rounded-xl">
             <button type="button" onclick="quickSwitchSavedAccount('${escapeHtml(nick)}')" class="flex items-center gap-2 flex-1 text-left min-w-0">
               ${renderAvatarBadgeHtml(avatarVal, 'w-6 h-6 text-xs')}
-              <span class="text-xs font-extrabold text-[#0F3D38] truncate">${escapeHtml(nick)}</span>
+              <span class="text-xs font-extrabold text-[#1F1E1C] truncate">${escapeHtml(nick)}</span>
               ${currentMember.nickname === nick ? '<span class="text-[9px] font-extrabold accent-soft-bg px-1.5 py-0.5 rounded-full">현재 접속</span>' : ''}
             </button>
             <button type="button" onclick="deleteSavedAccount('${escapeHtml(nick)}')" class="text-[10px] font-bold text-[#94908A] hover:text-rose-500 px-1.5">삭제</button>
@@ -2442,10 +2475,10 @@
       const btn = document.getElementById('peer-friend-toggle-btn');
       if (isFriend(selectedPeerMember.nickname)) {
         btn.textContent = '✅ 친구 (해제)';
-        btn.className = 'py-2.5 bg-neutral-200 hover:bg-rose-100 text-[#0F3D38] hover:text-rose-700 font-extrabold text-[11px] rounded-xl transition';
+        btn.className = 'py-2.5 bg-neutral-200 hover:bg-rose-100 text-[#1F1E1C] hover:text-rose-700 font-extrabold text-[11px] rounded-xl transition';
       } else {
         btn.textContent = '★ 친구 추가';
-        btn.className = 'py-2.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#0F3D38] font-extrabold text-[11px] rounded-xl transition';
+        btn.className = 'py-2.5 bg-[#EFEFED] hover:bg-neutral-200 text-[#1F1E1C] font-extrabold text-[11px] rounded-xl transition';
       }
     }
 
@@ -2550,11 +2583,11 @@
           ? `💬 ${msgs[msgs.length - 1].text}`
           : (activeMember ? `🟢 방 참여중 · ${activeMember.progress}%` : (f.bio || '1:1 메시지 가능'));
         return `
-          <div class="p-2.5 rounded-2xl bg-[#F2FBF9] border border-black/[0.06] flex items-center justify-between gap-2">
+          <div class="p-2.5 rounded-2xl bg-[#F7F7F5] border border-black/[0.06] flex items-center justify-between gap-2">
             <div class="flex items-center gap-2.5 min-w-0 flex-1">
               ${renderAvatarBadgeHtml(liveAvatar, 'w-9 h-9 text-base')}
               <div class="min-w-0">
-                <p class="text-xs font-extrabold text-[#0F3D38] truncate">${escapeHtml(f.nickname)}</p>
+                <p class="text-xs font-extrabold text-[#1F1E1C] truncate">${escapeHtml(f.nickname)}</p>
                 <p class="text-[10px] text-[#5F5C58] truncate">${escapeHtml(lastMsgText)}</p>
               </div>
             </div>
@@ -2594,7 +2627,7 @@
         const isMe = m.sender === myNick;
         return `
           <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
-            <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-snug ${isMe ? 'bg-[#0F3D38] text-white rounded-br-xs' : 'bg-white border border-black/[0.08] text-[#0F3D38] rounded-bl-xs'}">
+            <div class="max-w-[80%] px-3 py-2 rounded-2xl text-xs leading-snug ${isMe ? 'bg-[#1F1E1C] text-white rounded-br-xs' : 'bg-white border border-black/[0.08] text-[#1F1E1C] rounded-bl-xs'}">
               ${escapeHtml(m.text)}
             </div>
             <span class="text-[9px] text-[#94908A] mt-0.5 px-1">${escapeHtml(m.time)}</span>
@@ -2883,6 +2916,34 @@
       showToast('🗑️ 루틴이 삭제되었습니다.');
     }
 
+
+    function renderRoomLoadingSkeletons() {
+      const membersEl = document.getElementById('group-members-list');
+      const feedsEl = document.getElementById('live-feed-list');
+      if (membersEl) {
+        membersEl.innerHTML = [1, 2].map(() => `
+          <div class="p-3 rounded-xl bg-[#F7F7F5] border border-black/[0.04] space-y-2 animate-pulse">
+            <div class="flex items-center gap-2.5">
+              <div class="w-8 h-8 rounded-full bg-black/[0.08]"></div>
+              <div class="flex-1 space-y-1.5">
+                <div class="h-3 bg-black/[0.08] rounded w-24"></div>
+                <div class="h-2.5 bg-black/[0.06] rounded w-36"></div>
+              </div>
+            </div>
+            <div class="h-1.5 bg-black/[0.07] rounded-full w-full"></div>
+          </div>
+        `).join('');
+      }
+      if (feedsEl) {
+        feedsEl.innerHTML = [1, 2].map(() => `
+          <div class="p-3 rounded-xl bg-[#F7F7F5] border border-black/[0.04] space-y-1.5 animate-pulse">
+            <div class="h-3 bg-black/[0.08] rounded w-3/4"></div>
+            <div class="h-2.5 bg-black/[0.06] rounded w-1/3"></div>
+          </div>
+        `).join('');
+      }
+    }
+
     // ================= 1. 실시간 소그룹 초기화 및 구독 =================
     async function initRealtimeGroup() {
       updateHeaderUI();
@@ -3128,10 +3189,10 @@
       const personalCard = document.getElementById('mode-card-personal');
       if (!fixedCard || !personalCard) return;
       if (val === 'FIXED_GROUP') {
-        fixedCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#0F3D38] bg-[#F2FBF9] cursor-pointer transition';
+        fixedCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#1F1E1C] bg-[#F7F7F5] cursor-pointer transition';
         personalCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border border-black/[0.1] bg-white cursor-pointer transition';
       } else {
-        personalCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#0F3D38] bg-[#F2FBF9] cursor-pointer transition';
+        personalCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border-2 border-[#1F1E1C] bg-[#F7F7F5] cursor-pointer transition';
         fixedCard.className = 'flex items-start gap-2.5 p-3 rounded-2xl border border-black/[0.1] bg-white cursor-pointer transition';
       }
     }
@@ -3171,6 +3232,7 @@
           invite_code: randomCode,
           routine_mode: routineMode,
           host_nickname: currentGroup.hostNickname,
+          max_members: isPlusMember ? 6 : 3,
           fixed_routines: []
         }]).select().single();
         if (data) currentGroup.id = data.id;
@@ -3246,6 +3308,51 @@
       }
 
       if (targetGroup) {
+        const kickedList = Array.isArray(targetGroup.kicked_users) ? targetGroup.kicked_users : [];
+        if (kickedList.includes((currentMember.nickname || '').trim())) {
+          goToLobbyHome();
+          showToast('🚫 방장에 의해 내보내기 처리된 방은 재입장할 수 없습니다.');
+          return;
+        }
+
+        const { data: existingMembers } = await sb
+          .from('group_members')
+          .select('id, nickname')
+          .eq('group_id', targetGroup.id);
+
+        const activeMembers = Array.isArray(existingMembers) ? existingMembers : [];
+        const alreadyInRoom = activeMembers.some(
+          m => m.id === existingSaved?.memberId || (m.nickname || '').trim() === (currentMember.nickname || '').trim()
+        );
+
+        let roomCapacity = isPlusMember ? 6 : 3;
+        if (targetGroup.host_nickname) {
+          const { data: hostUser } = await sb
+            .from('dc_users')
+            .select('is_plus')
+            .eq('nickname', targetGroup.host_nickname)
+            .maybeSingle();
+          if (hostUser && hostUser.is_plus) {
+            roomCapacity = 6;
+          }
+        }
+        if (targetGroup.max_members && Number(targetGroup.max_members) >= 6) {
+          roomCapacity = 6;
+        }
+
+        if (!alreadyInRoom && activeMembers.length >= roomCapacity) {
+          goToLobbyHome();
+          if (roomCapacity < 6) {
+            openPlusUpsellModal(
+              `방 정원(${roomCapacity}명)이 가득 찼습니다`,
+              '무료 소그룹 방은 최대 3명까지 입장할 수 있습니다. 방장 또는 본인이 PLUS(월 1,900원) 구독 시 최대 6명까지 확장됩니다!'
+            );
+          } else {
+            showToast(`🚫 해당 소그룹 방의 최대 정원(${roomCapacity}명)이 모두 찼습니다.`);
+          }
+          return;
+        }
+
         currentGroup.id = targetGroup.id;
         currentGroup.name = targetGroup.name;
         currentGroup.routineMode = targetGroup.routine_mode || 'PERSONAL_SHARE';
@@ -3384,9 +3491,12 @@
 
       if (activeList.length === 0) {
         container.innerHTML = `
-          <div class="text-center py-7 bg-white rounded-2xl border border-dashed border-black/15 space-y-1">
-            <p class="text-xs font-extrabold text-[#5F5C58]">${isFixedMode && !canEditItem ? '방장이 아직 고정 루틴을 등록하지 않았습니다' : '등록된 루틴이 없습니다'}</p>
-            <p class="text-[11px] text-[#94908A]">${isFixedMode && !canEditItem ? '방장이 공통 루틴을 추가하면 자동으로 화면에 나타납니다.' : '우측 상단 "+ 루틴 추가" 버튼을 눌러 시작해 보세요!'}</p>
+          <div class="text-center py-8 px-4 bg-white rounded-2xl border border-dashed border-black/15 flex flex-col items-center space-y-2">
+            <div class="w-10 h-10 rounded-2xl bg-[#DCFDF7] text-[#1BA896] flex items-center justify-center">
+              <i data-lucide="target" class="w-5 h-5"></i>
+            </div>
+            <p class="text-xs font-extrabold text-[#1F1E1C]">${isFixedMode && !canEditItem ? '방장이 아직 고정 루틴을 등록하지 않았습니다' : '오늘 조준할 루틴이 비어 있습니다'}</p>
+            <p class="text-[11px] text-[#94908A] leading-relaxed">${isFixedMode && !canEditItem ? '방장이 공통 루틴을 추가하면 자동으로 화면에 동기화됩니다.' : '우측 상단 "+ 루틴 추가" 버튼으로 첫 목표를 세워보세요!'}</p>
           </div>
         `;
       }
@@ -3395,35 +3505,35 @@
         const safeIdArg = `'${escapeHtml(String(r.id))}'`;
         const card = document.createElement('div');
         card.className = `p-3.5 rounded-2xl border transition-all flex items-center justify-between gap-2 ${
-          r.completed ? 'bg-[#E2F4F0]/80 border-black/[0.05] opacity-75' : 'surface-card'
+          r.completed ? 'bg-[#EFEFED]/80 border-black/[0.05] opacity-75' : 'surface-card'
         }`;
 
         let actionHtml = '';
         if (r.restProtected) {
-          actionHtml = `<span class="text-[11px] font-extrabold bg-[#0F3D38] text-white px-2.5 py-1.5 rounded-xl">🌴 오늘 휴식 완료</span>`;
+          actionHtml = `<span class="text-[11px] font-extrabold bg-[#1F1E1C] text-white px-2.5 py-1.5 rounded-xl">🌴 오늘 휴식 완료</span>`;
         } else if (r.completed) {
-          const doneLabel = r.verifyMethod === 'photo' ? '📸 사진인증됨' : '☑️ 인증완료';
-          actionHtml = `<button onclick="toggleCheckRoutine(${safeIdArg})" class="flex items-center gap-1 bg-[#0F3D38] text-white text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition">${doneLabel}</button>`;
+          const doneLabel = r.verifyMethod === 'photo' ? '<i data-lucide="camera" class="w-3.5 h-3.5"></i> 사진인증됨' : '<i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> 인증완료';
+          actionHtml = `<button onclick="toggleCheckRoutine(${safeIdArg})" class="flex items-center gap-1 bg-[#1F1E1C] text-white text-xs font-bold px-3 py-1.5 rounded-xl active:scale-95 transition">${doneLabel}</button>`;
         } else {
-          actionHtml = `<button onclick="toggleCheckRoutine(${safeIdArg})" class="flex items-center gap-1 bg-[#F2FBF9] hover:bg-[#0F3D38] hover:text-white text-[#0F3D38] border border-black/[0.12] text-xs font-extrabold px-3.5 py-1.5 rounded-xl active:scale-95 transition">인증</button>`;
+          actionHtml = `<button onclick="toggleCheckRoutine(${safeIdArg})" class="flex items-center gap-1 bg-[#F7F7F5] hover:bg-[#1F1E1C] hover:text-white text-[#1F1E1C] border border-black/[0.12] text-xs font-extrabold px-3.5 py-1.5 rounded-xl active:scale-95 transition">인증</button>`;
         }
 
         const editDeleteBtns = canEditItem
-          ? `<button onclick="openRoutineFormModal(${safeIdArg})" class="text-[#94908A] hover:text-[#0F3D38] ml-1" title="수정"><i data-lucide="pencil" class="w-3 h-3"></i></button>
+          ? `<button onclick="openRoutineFormModal(${safeIdArg})" class="text-[#94908A] hover:text-[#1F1E1C] ml-1" title="수정"><i data-lucide="pencil" class="w-3 h-3"></i></button>
              <button onclick="deleteCustomRoutine(${safeIdArg})" class="text-[#94908A] hover:text-rose-500" title="삭제"><i data-lucide="trash-2" class="w-3 h-3"></i></button>`
           : `<span class="text-[10px] font-bold text-[#94908A]">· 방장고정</span>`;
 
         card.innerHTML = `
           <div class="flex items-center gap-3 min-w-0 flex-1">
-            <button onclick="toggleCheckRoutine(${safeIdArg})" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${r.completed ? 'bg-[#10B981] text-white' : 'border-2 border-neutral-300 hover:border-[#0F3D38]'}">
+            <button onclick="toggleCheckRoutine(${safeIdArg})" class="w-6 h-6 rounded-full flex items-center justify-center shrink-0 transition ${r.completed ? 'bg-[#26C4B0] text-white' : 'border-2 border-neutral-300 hover:border-[#1F1E1C]'}">
               ${r.completed ? '<i data-lucide="check" class="w-3.5 h-3.5 stroke-[2.5]"></i>' : ''}
             </button>
             <div class="min-w-0 flex-1">
-              <p class="text-[13px] font-extrabold truncate ${r.completed ? 'line-through text-[#94908A]' : 'text-[#0F3D38]'}">${escapeHtml(r.title)}</p>
+              <p class="text-[13px] font-extrabold truncate ${r.completed ? 'line-through text-[#94908A]' : 'text-[#1F1E1C]'}">${escapeHtml(r.title)}</p>
               <div class="flex items-center gap-2 mt-1 text-[11px] text-[#94908A] tabular-nums">
                 <span>${escapeHtml(r.time)}</span>
                 <span>·</span>
-                <span class="text-[#10B981] font-bold">🔥 ${r.streak || 1}일</span>
+                <span class="text-[#26C4B0] font-bold">🔥 ${r.streak || 1}일</span>
                 ${editDeleteBtns}
               </div>
             </div>
@@ -3439,6 +3549,13 @@
       const barEl = document.getElementById('my-progress-bar');
       barEl.style.width = `${pct}%`;
       barEl.dataset.prevPct = String(pct);
+      if (pct === 100) {
+        barEl.classList.remove('mint-shimmer-bar');
+        barEl.style.background = 'linear-gradient(90deg, #EF4444 0%, #F87171 50%, #EF4444 100%)';
+      } else {
+        barEl.style.background = '';
+        barEl.classList.add('mint-shimmer-bar');
+      }
 
       const cheerEl = document.getElementById('my-progress-cheer-msg');
       if (cheerEl) {
@@ -3485,39 +3602,39 @@
         const isMe = m.id === currentMember.id || m.nickname === currentMember.nickname;
         const isMemberHost = hostNick && (m.nickname || '').trim() === hostNick;
         const isHigh = m.progress >= 67;
-        const hostBadge = isMemberHost ? '<span class="text-[9px] font-extrabold bg-[#0F3D38] text-[#10B981] px-1.5 py-0.2 rounded shrink-0">👑 방장</span>' : '';
-        const friendMark = !isMe && isFriend(m.nickname) ? '<span class="text-[10px] font-extrabold text-[#10B981]">★친구</span>' : '';
+        const hostBadge = isMemberHost ? '<span class="text-[9px] font-extrabold bg-[#1F1E1C] text-[#26C4B0] px-1.5 py-0.5 rounded inline-flex items-center gap-0.5 shrink-0"><i data-lucide="crown" class="w-2.5 h-2.5"></i> 방장</span>' : '';
+        const friendMark = !isMe && isFriend(m.nickname) ? '<span class="text-[10px] font-extrabold text-[#26C4B0]">★친구</span>' : '';
         const kickBtnHtml = (amIHost && !isMe)
           ? `<button onclick="kickMemberFromRoom('${escapeHtml(m.id)}', '${escapeHtml(m.nickname)}')" class="px-2 py-1.5 bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 text-[10px] font-extrabold rounded-xl transition" title="방장 권한으로 내보내기">강퇴</button>`
           : '';
         const card = document.createElement('div');
         card.id = `peer-card-${m.id}`;
-        card.className = `p-3 rounded-xl border space-y-2 transition ${isMe ? 'bg-white border-[#0F3D38]/20 shadow-2xs' : 'bg-[#F2FBF9] border-black/[0.05]'}`;
+        card.className = `p-3 rounded-xl border space-y-2 transition ${isMe ? 'bg-white border-[#1F1E1C]/20 shadow-2xs' : 'bg-[#F7F7F5] border-black/[0.05]'}`;
         card.innerHTML = `
           <div class="flex items-center justify-between gap-2">
             <div onclick="openPeerProfileModal('${escapeHtml(m.id)}')" class="flex items-center gap-2.5 min-w-0 flex-1 cursor-pointer group">
               ${renderAvatarBadgeHtml(m.avatar, 'w-8 h-8 text-base')}
               <div class="min-w-0">
                 <div class="flex items-center gap-1 flex-wrap">
-                  <span class="text-xs font-extrabold text-[#0F3D38] group-hover:text-[#10B981] truncate transition">${escapeHtml(m.nickname)} ${isMe ? '(나)' : ''}</span>
+                  <span class="text-xs font-extrabold text-[#1F1E1C] group-hover:text-[#26C4B0] truncate transition">${escapeHtml(m.nickname)} ${isMe ? '(나)' : ''}</span>
                   ${hostBadge}
                   ${friendMark}
-                  <span class="text-[10px] font-bold px-1.5 py-0.2 rounded shrink-0 tabular-nums ${isMe ? 'bg-[#0F3D38] text-white' : 'bg-black/[0.06] text-[#5F5C58]'}">${m.progress}%</span>
+                  <span class="text-[10px] font-bold px-1.5 py-0.2 rounded shrink-0 tabular-nums ${isMe ? 'bg-[#1F1E1C] text-white' : 'bg-black/[0.06] text-[#5F5C58]'}">${m.progress}%</span>
                 </div>
                 <p class="text-[11px] text-[#5F5C58] truncate">${escapeHtml(m.status_text || '')}</p>
               </div>
             </div>
             <div class="flex items-center gap-1 shrink-0">
               ${isMe
-                ? `<button onclick="openProfileModal()" class="text-[11px] font-bold text-[#0F3D38] hover:bg-neutral-100 bg-white px-2.5 py-1 rounded-lg border border-black/[0.1] transition">프로필 수정</button>`
+                ? `<button onclick="openProfileModal()" class="text-[11px] font-bold text-[#1F1E1C] hover:bg-neutral-100 bg-white px-2.5 py-1 rounded-lg border border-black/[0.1] transition">프로필 수정</button>`
                 : (isHigh
                   ? `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'cheer')" class="px-2.5 py-1.5 accent-soft-bg text-[11px] font-extrabold rounded-xl transition">👏 응원</button>`
-                  : `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'poke')" class="px-2.5 py-1.5 bg-white border border-black/[0.1] text-[#0F3D38] text-[11px] font-extrabold rounded-xl transition">👉 찌르기</button>`) + kickBtnHtml
+                  : `<button onclick="triggerPeerAction('${m.id}', '${escapeHtml(m.nickname)}', 'poke')" class="px-2.5 py-1.5 bg-white border border-black/[0.1] text-[#1F1E1C] text-[11px] font-extrabold rounded-xl transition">👉 찌르기</button>`) + kickBtnHtml
               }
             </div>
           </div>
           <div class="w-full h-1.5 bg-black/[0.07] rounded-full overflow-hidden">
-            <div class="h-full ${m.progress === 100 ? 'bg-[#10B981]' : 'bg-[#0F3D38]'} rounded-full transition-all duration-500" style="width: ${m.progress}%;"></div>
+            <div class="h-full ${m.progress === 100 ? 'bg-[#26C4B0]' : 'bg-[#1F1E1C]'} rounded-full transition-all duration-500" style="width: ${m.progress}%;"></div>
           </div>
         `;
         container.appendChild(card);
@@ -3526,10 +3643,10 @@
       // 무료 플랜 3명 정원 안내 및 PLUS 6명 확장 유도 카드
       if (!isPlusMember && membersList.length >= 3) {
         const upsellBox = document.createElement('div');
-        upsellBox.className = 'p-3 rounded-xl bg-[#10B981]/[0.08] border border-[#10B981]/25 flex items-center justify-between gap-2';
+        upsellBox.className = 'p-3 rounded-xl bg-[#26C4B0]/[0.08] border border-[#26C4B0]/25 flex items-center justify-between gap-2';
         upsellBox.innerHTML = `
           <div class="min-w-0">
-            <p class="text-[11px] font-extrabold text-[#10B981]">무료 방 정원(3명)이 모두 찼습니다</p>
+            <p class="text-[11px] font-extrabold text-[#26C4B0]">무료 방 정원(3명)이 모두 찼습니다</p>
             <p class="text-[10px] text-[#5F5C58]">PLUS 업그레이드 시 최대 6명까지 함께할 수 있어요!</p>
           </div>
           <button onclick="openPlusUpsellModal('소그룹 방 정원 3명 → 6명 확장', '월 1,900원 PLUS 멤버십으로 업그레이드하면 소그룹 방 인원 제한이 6명으로 즉시 확장됩니다.')" class="accent-btn px-2.5 py-1.5 rounded-lg text-[10px] font-extrabold shrink-0">6명 확장</button>
@@ -3543,12 +3660,12 @@
       list.innerHTML = '';
       liveFeeds.forEach(f => {
         const item = document.createElement('div');
-        item.className = `p-2.5 rounded-xl text-xs space-y-1.5 ${f.isPrivate ? 'bg-[#0F3D38] text-white' : 'bg-[#F2FBF9] border border-black/[0.05] text-[#0F3D38]'}`;
+        item.className = `p-2.5 rounded-xl text-xs space-y-1.5 ${f.isPrivate ? 'bg-[#1F1E1C] text-white' : 'bg-[#F7F7F5] border border-black/[0.05] text-[#1F1E1C]'}`;
         item.innerHTML = `
           <div class="flex items-start justify-between gap-2">
             <div class="leading-snug">
-              ${f.isPrivate ? '<span class="inline-block text-[10px] font-extrabold bg-[#10B981] text-white px-1.5 py-0.2 rounded mr-1">🔒 나만 보기</span>' : ''}
-              <strong onclick="openPeerProfileModal('${escapeHtml(f.author)}')" class="font-extrabold hover:text-[#10B981] cursor-pointer">${escapeHtml(f.author)}</strong> · ${escapeHtml(f.text)}
+              ${f.isPrivate ? '<span class="inline-block text-[10px] font-extrabold bg-[#26C4B0] text-white px-1.5 py-0.2 rounded mr-1">🔒 나만 보기</span>' : ''}
+              <strong onclick="openPeerProfileModal('${escapeHtml(f.author)}')" class="font-extrabold hover:text-[#26C4B0] cursor-pointer">${escapeHtml(f.author)}</strong> · ${escapeHtml(f.text)}
             </div>
             <span class="text-[10px] ${f.isPrivate ? 'text-neutral-400' : 'text-[#94908A]'} shrink-0 tabular-nums">${escapeHtml(f.time)}</span>
           </div>
@@ -3761,14 +3878,28 @@
       await pushFeedToBackend({ author: currentMember.nickname, text, isPrivate: false });
     }
 
-    async function kickMemberFromRoom(memberId, memberNickname) {
+    let pendingKickTarget = null;
+
+    function kickMemberFromRoom(memberId, memberNickname) {
       if (!isCurrentRoomHost()) {
         showToast('👑 방장만 멤버를 내보낼 수 있습니다.');
         return;
       }
-      if (!confirm(`정말 '${memberNickname}'님을 이 소그룹 방에서 강퇴(내보내기) 하시겠습니까?\n내보낸 멤버는 초대코드로 다시 입장할 수 없습니다.`)) {
-        return;
-      }
+      pendingKickTarget = { memberId, memberNickname };
+      document.getElementById('kick-modal-title').textContent = `'${memberNickname}'님을 방에서 내보낼까요?`;
+      document.getElementById('kick-confirm-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeKickConfirmModal() {
+      pendingKickTarget = null;
+      document.getElementById('kick-confirm-modal').classList.add('hidden');
+    }
+
+    async function confirmKickMemberAction() {
+      if (!pendingKickTarget) return;
+      const { memberId, memberNickname } = pendingKickTarget;
+      closeKickConfirmModal();
 
       const nextKicked = Array.from(new Set([...(currentGroup.kickedUsers || []), memberNickname.trim()]));
       currentGroup.kickedUsers = nextKicked;
@@ -3794,8 +3925,8 @@
       const btn = document.getElementById('diary-privacy-toggle');
       const txt = document.getElementById('diary-privacy-text');
       btn.className = isDiaryPrivate
-        ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#0F3D38] text-white transition flex items-center gap-1'
-        : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#E2F4F0] text-[#5F5C58] transition flex items-center gap-1';
+        ? 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#1F1E1C] text-white transition flex items-center gap-1'
+        : 'text-[11px] font-bold px-2.5 py-1 rounded-full bg-[#EFEFED] text-[#5F5C58] transition flex items-center gap-1';
       txt.textContent = isDiaryPrivate ? '나만 보기 🔒' : '그룹 공유';
     }
     function selectQuickMood(emoji, btn) { selectedQuickMood = emoji; document.querySelectorAll('.quick-mood-btn').forEach(b => b.className = 'quick-mood-btn p-1 rounded-lg opacity-50'); btn.className = 'quick-mood-btn p-1 rounded-lg bg-white border border-black/20'; }
@@ -3894,20 +4025,20 @@
       container.innerHTML = items.map(item => {
         const locked = item.isPaid && !isPlusMember;
         const badgeStyle = item.isPaid
-          ? 'bg-[#0F3D38] text-[#10B981]'
-          : 'bg-[#E2F4F0] text-[#0F3D38]';
+          ? 'bg-[#1F1E1C] text-[#26C4B0]'
+          : 'bg-[#EFEFED] text-[#1F1E1C]';
         const btnHtml = locked
           ? `<button onclick="importRoutineToToday('${item.id}')" class="accent-btn w-full py-2.5 text-xs font-extrabold rounded-xl flex items-center justify-center gap-1.5">🔒 PLUS 멤버십으로 잠금 해제 후 가져오기</button>`
           : `<button onclick="importRoutineToToday('${item.id}')" class="primary-dark-btn w-full py-2.5 text-xs font-extrabold rounded-xl">${item.isPaid ? '👑 PLUS 혜택으로 내 루틴에 추가하기' : '내 루틴에 추가하기'}</button>`;
 
         return `
-          <div class="surface-card rounded-2xl p-4 space-y-2.5 ${item.isPaid ? 'border-[#0F3D38]/20' : ''}">
+          <div class="surface-card rounded-2xl p-4 space-y-2.5 ${item.isPaid ? 'border-[#1F1E1C]/20' : ''}">
             <div class="flex items-center justify-between gap-2">
               <span class="text-[11px] font-extrabold ${badgeStyle} px-2.5 py-0.5 rounded-full">${item.badge}</span>
-              <span class="text-xs font-extrabold text-[#10B981] tabular-nums">평균 달성률 ${item.rate}</span>
+              <span class="text-xs font-extrabold text-[#26C4B0] tabular-nums">평균 달성률 ${item.rate}</span>
             </div>
-            <h3 class="text-sm font-extrabold text-[#0F3D38]">${item.title}</h3>
-            <div class="bg-[#F2FBF9] rounded-xl p-2.5 space-y-1 border border-black/[0.05]">${item.preview.map(p => `<p class="text-xs text-[#5F5C58]">• ${p}</p>`).join('')}</div>
+            <h3 class="text-sm font-extrabold text-[#1F1E1C]">${item.title}</h3>
+            <div class="bg-[#F7F7F5] rounded-xl p-2.5 space-y-1 border border-black/[0.05]">${item.preview.map(p => `<p class="text-xs text-[#5F5C58]">• ${p}</p>`).join('')}</div>
             ${btnHtml}
           </div>
         `;
@@ -3918,9 +4049,9 @@
       document.querySelectorAll('.market-cat-btn').forEach(btn => {
         const isSelected = btn.dataset.cat === cat;
         if (isSelected) {
-          btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#0F3D38] text-white shrink-0 transition';
+          btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-extrabold bg-[#1F1E1C] text-white shrink-0 transition';
         } else if (btn.dataset.cat === 'paid') {
-          btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#10B981] border border-[#10B981]/30 shrink-0 transition';
+          btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#26C4B0] border border-[#26C4B0]/30 shrink-0 transition';
         } else {
           btn.className = 'market-cat-btn px-3 py-1.5 rounded-full text-xs font-bold bg-white text-[#5F5C58] border border-black/[0.08] shrink-0 transition';
         }
@@ -4016,8 +4147,8 @@
     function selectDesignOption(key, value, btn) {
       customSelection[key] = value;
       const cls = key === 'goal' ? '.design-goal-btn' : key === 'level' ? '.design-level-btn' : '.design-pattern-btn';
-      document.querySelectorAll(cls).forEach(b => b.className = b.className.replace('border-2 border-[#0F3D38] bg-[#0F3D38] text-white', 'border border-black/[0.08] bg-white text-[#5F5C58]'));
-      btn.className = btn.className.replace('border border-black/[0.08] bg-white text-[#5F5C58]', 'border-2 border-[#0F3D38] bg-[#0F3D38] text-white');
+      document.querySelectorAll(cls).forEach(b => b.className = b.className.replace('border-2 border-[#1F1E1C] bg-[#1F1E1C] text-white', 'border border-black/[0.08] bg-white text-[#5F5C58]'));
+      btn.className = btn.className.replace('border border-black/[0.08] bg-white text-[#5F5C58]', 'border-2 border-[#1F1E1C] bg-[#1F1E1C] text-white');
     }
     function generateCustomDrafts() {
       const { goal, level, pattern } = customSelection;
@@ -4028,7 +4159,7 @@
         { title: '📝 오늘 실천 한 줄 기록 남기기', time: '21:30', type: 'check' }
       ];
       document.getElementById('draft-summary-tag').textContent = `${goal} · ${level} · ${pattern}`;
-      document.getElementById('generated-draft-items').innerHTML = generatedDrafts.map((d, i) => `<div class="bg-white p-2.5 rounded-xl border border-black/[0.08] font-bold text-[#0F3D38]">${i + 1}. ${d.title} (${d.time})</div>`).join('');
+      document.getElementById('generated-draft-items').innerHTML = generatedDrafts.map((d, i) => `<div class="bg-white p-2.5 rounded-xl border border-black/[0.08] font-bold text-[#1F1E1C]">${i + 1}. ${d.title} (${d.time})</div>`).join('');
       document.getElementById('custom-draft-result').classList.remove('hidden');
     }
     function confirmCustomDrafts() {
@@ -4041,8 +4172,8 @@
     let selectedWeeklyMood = '🥳 뿌듯함';
     function selectReportMood(mood, btn) {
       selectedWeeklyMood = mood;
-      document.querySelectorAll('.report-mood-btn').forEach(b => b.className = 'report-mood-btn px-2.5 py-1 rounded-lg bg-[#E2F4F0] text-[#5F5C58] text-xs font-bold');
-      btn.className = 'report-mood-btn px-2.5 py-1 rounded-lg bg-[#0F3D38] text-white text-xs font-bold';
+      document.querySelectorAll('.report-mood-btn').forEach(b => b.className = 'report-mood-btn px-2.5 py-1 rounded-lg bg-[#EFEFED] text-[#5F5C58] text-xs font-bold');
+      btn.className = 'report-mood-btn px-2.5 py-1 rounded-lg bg-[#1F1E1C] text-white text-xs font-bold';
     }
 
     function saveWeeklyDiary() {
@@ -4129,9 +4260,9 @@
         const el = document.getElementById(item.id);
         if (!el) return;
         if (bullseyeStreak >= item.req) {
-          el.className = 'p-2 rounded-xl border-2 border-[#10B981] bg-[#CCFBF1]/60 opacity-100 shadow-2xs transition';
+          el.className = 'p-2 rounded-xl border-2 border-[#EF4444] bg-[#FEF2F2] opacity-100 shadow-2xs transition';
         } else {
-          el.className = 'p-2 rounded-xl border border-black/[0.06] bg-[#F2FBF9] opacity-45 transition';
+          el.className = 'p-2 rounded-xl border border-black/[0.06] bg-[#F7F7F5] opacity-45 transition';
         }
       });
 
@@ -4163,18 +4294,18 @@
 
           const barHeight = pct > 0 ? Math.max(14, Math.round(pct * 0.85)) : 8;
           const barColor = pct === 0
-            ? 'bg-[#E2F4F0]'
+            ? 'bg-[#EFEFED]'
             : isToday
-              ? 'bg-[#10B981]'
+              ? 'bg-[#26C4B0]'
               : pct >= 80
-                ? 'bg-[#0F3D38]'
+                ? 'bg-[#1F1E1C]'
                 : 'bg-neutral-400';
 
           barsHtml.push(`
             <div class="flex flex-col items-center gap-1 h-full justify-end">
-              <span class="text-[10px] font-bold tabular-nums ${isToday ? 'text-[#10B981]' : 'text-[#5F5C58]'}">${pct}%</span>
+              <span class="text-[10px] font-bold tabular-nums ${isToday ? 'text-[#26C4B0]' : 'text-[#5F5C58]'}">${pct}%</span>
               <div class="w-full ${barColor} rounded-t-lg transition-all duration-300" style="height: ${barHeight}%;"></div>
-              <span class="text-xs ${isToday ? 'font-extrabold text-[#10B981]' : 'font-bold text-[#5F5C58]'}">${dayNames[i]}</span>
+              <span class="text-xs ${isToday ? 'font-extrabold text-[#26C4B0]' : 'font-bold text-[#5F5C58]'}">${dayNames[i]}</span>
             </div>
           `);
         }
@@ -4193,13 +4324,13 @@
           const pct = dailyHistory[key] ? Number(dailyHistory[key].pct) || 0 : 0;
           const isToday = key === today;
 
-          let bgCls = 'bg-[#E2F4F0] text-[#94908A]';
-          if (pct >= 90) bgCls = 'bg-[#0F3D38] text-white';
+          let bgCls = 'bg-[#EFEFED] text-[#94908A]';
+          if (pct >= 90) bgCls = 'bg-[#1F1E1C] text-white';
           else if (pct >= 50) bgCls = 'bg-neutral-600 text-white';
-          else if (pct > 0) bgCls = 'bg-neutral-300 text-[#0F3D38]';
+          else if (pct > 0) bgCls = 'bg-neutral-300 text-[#1F1E1C]';
 
           cells.push(`
-            <div title="${key}: 달성률 ${pct}%" class="h-6 rounded-md ${bgCls} ${isToday ? 'ring-2 ring-[#10B981]' : ''} flex items-center justify-center text-[9px] font-bold tabular-nums">
+            <div title="${key}: 달성률 ${pct}%" class="h-6 rounded-md ${bgCls} ${isToday ? 'ring-2 ring-[#26C4B0]' : ''} flex items-center justify-center text-[9px] font-bold tabular-nums">
               ${d.getDate()}
             </div>
           `);
@@ -4211,24 +4342,24 @@
       if (listEl) {
         if (weeklyDiaries.length === 0) {
           listEl.innerHTML = `
-            <div class="text-center py-6 bg-[#F2FBF9] rounded-xl border border-dashed border-black/15 text-[11px] text-[#94908A]">
+            <div class="text-center py-6 bg-[#F7F7F5] rounded-xl border border-dashed border-black/15 text-[11px] text-[#94908A]">
               아직 기록된 다이어리가 없습니다.<br/>위 입력창에서 첫 회고를 남기면 날짜와 달성률이 함께 누적됩니다.
             </div>
           `;
         } else {
           listEl.innerHTML = weeklyDiaries.map(item => `
-            <div class="bg-[#F2FBF9] rounded-xl p-3 border border-black/[0.06] text-xs space-y-1.5">
+            <div class="bg-[#F7F7F5] rounded-xl p-3 border border-black/[0.06] text-xs space-y-1.5">
               <div class="flex items-center justify-between gap-2">
                 <div class="flex items-center gap-1.5 flex-wrap">
-                  <span class="text-[10px] font-extrabold bg-[#0F3D38] text-white px-2 py-0.5 rounded-full">${escapeHtml(item.weekLabel)}</span>
+                  <span class="text-[10px] font-extrabold bg-[#1F1E1C] text-white px-2 py-0.5 rounded-full">${escapeHtml(item.weekLabel)}</span>
                   <span class="text-[10px] text-[#94908A] tabular-nums">${escapeHtml(item.date)}</span>
                   <span class="text-[10px] font-extrabold accent-soft-bg px-1.5 py-0.5 rounded tabular-nums">달성률 ${item.rate}%</span>
                 </div>
                 <button onclick="deleteWeeklyDiary(${item.id})" class="text-[10px] text-[#94908A] hover:text-rose-500 shrink-0">삭제</button>
               </div>
               <div class="flex items-center gap-1.5">
-                <span class="font-extrabold text-[#0F3D38] shrink-0">${escapeHtml(item.mood)}</span>
-                <strong class="font-extrabold text-[#0F3D38] truncate">${escapeHtml(item.title)}</strong>
+                <span class="font-extrabold text-[#1F1E1C] shrink-0">${escapeHtml(item.mood)}</span>
+                <strong class="font-extrabold text-[#1F1E1C] truncate">${escapeHtml(item.title)}</strong>
               </div>
               <p class="text-[#5F5C58] leading-relaxed whitespace-pre-line">${escapeHtml(item.content)}</p>
             </div>
@@ -4244,8 +4375,8 @@
       if (navigator.vibrate) navigator.vibrate(8);
       document.querySelectorAll('.nav-btn').forEach(btn => {
         btn.className = btn.dataset.tab === tabName
-          ? 'nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 bg-[#0F3D38] text-white font-extrabold transition'
-          : 'nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#0F3D38] font-semibold transition';
+          ? 'nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 bg-[#1F1E1C] text-white font-extrabold transition'
+          : 'nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 text-[#5F5C58] hover:text-[#1F1E1C] font-semibold transition';
       });
       if (tabName === 'report') renderReportAndDiary();
       if (tabName === 'explore') renderMarketList(currentMarketCat);
@@ -4255,11 +4386,11 @@
       document.getElementById('explore-market-view').classList.toggle('hidden', sub !== 'market');
       document.getElementById('explore-custom-view').classList.toggle('hidden', sub === 'market');
       document.getElementById('subtab-market-btn').className = sub === 'market'
-        ? 'py-2 text-xs font-extrabold rounded-xl bg-white text-[#0F3D38] shadow-2xs transition'
-        : 'py-2 text-xs font-bold rounded-xl text-[#5F5C58] hover:text-[#0F3D38] transition';
+        ? 'py-2 text-xs font-extrabold rounded-xl bg-white text-[#1F1E1C] shadow-2xs transition'
+        : 'py-2 text-xs font-bold rounded-xl text-[#5F5C58] hover:text-[#1F1E1C] transition';
       document.getElementById('subtab-custom-btn').className = sub !== 'market'
-        ? 'py-2 text-xs font-extrabold rounded-xl bg-white text-[#0F3D38] shadow-2xs transition'
-        : 'py-2 text-xs font-bold rounded-xl text-[#5F5C58] hover:text-[#0F3D38] transition';
+        ? 'py-2 text-xs font-extrabold rounded-xl bg-white text-[#1F1E1C] shadow-2xs transition'
+        : 'py-2 text-xs font-bold rounded-xl text-[#5F5C58] hover:text-[#1F1E1C] transition';
     }
 
     // ================= 8. 효과음(Web Audio API) & 연속 명중 뱃지 =================
@@ -4351,16 +4482,16 @@
       const s = calcBullseyeStreakDays();
       if (s >= 7) {
         badge.textContent = `🏆 ${s}일 연속 퍼펙트 명중`;
-        badge.className = 'inline-flex items-center gap-1 bg-amber-400/25 text-amber-200 border border-amber-300/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full tabular-nums';
+        badge.className = 'inline-flex items-center gap-1 bg-[#EF4444]/30 text-white border border-[#FCA5A5]/50 text-[10px] font-extrabold px-2 py-0.5 rounded-full tabular-nums';
       } else if (s >= 3) {
         badge.textContent = `🔥 ${s}일 연속 명중 뱃지`;
-        badge.className = 'inline-flex items-center gap-1 bg-[#5EEAD4]/20 text-[#99F6E4] border border-[#5EEAD4]/30 text-[10px] font-extrabold px-2 py-0.5 rounded-full tabular-nums';
+        badge.className = 'inline-flex items-center gap-1 bg-[#EF4444]/25 text-[#FECACA] border border-[#EF4444]/40 text-[10px] font-extrabold px-2 py-0.5 rounded-full tabular-nums';
       } else if (s >= 1) {
         badge.textContent = `🎯 ${s}일 연속 명중`;
-        badge.className = 'inline-flex items-center gap-1 bg-white/12 text-teal-100 text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums';
+        badge.className = 'inline-flex items-center gap-1 bg-white/12 text-teal-50 text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums';
       } else {
         badge.textContent = `🎯 0일 연속 명중`;
-        badge.className = 'inline-flex items-center gap-1 bg-white/10 text-teal-200/80 text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums';
+        badge.className = 'inline-flex items-center gap-1 bg-white/10 text-teal-100/80 text-[10px] font-bold px-2 py-0.5 rounded-full tabular-nums';
       }
     }
 
@@ -4374,7 +4505,7 @@
         badge.classList.add('animate-bullseye');
       }
       if (!layer) return;
-      const colors = ['#5EEAD4', '#FFFFFF', '#FDE047', '#FB7185', '#38BDF8', '#34D399'];
+      const colors = ['#EF4444', '#2563EB', '#FFFFFF', '#FDE047', '#60A5FA', '#FB7185'];
       const count = isBullseye100 ? 28 : 12;
       for (let i = 0; i < count; i++) {
         const piece = document.createElement('span');
@@ -4391,7 +4522,7 @@
     function showToast(msg) {
       const container = document.getElementById('toast-container');
       const toast = document.createElement('div');
-      toast.className = 'bg-[#0F3D38]/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg animate-pop text-center max-w-[340px]';
+      toast.className = 'bg-[#1F1E1C]/95 text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-lg animate-pop text-center max-w-[340px]';
       toast.textContent = msg;
       container.appendChild(toast);
       setTimeout(() => { toast.style.opacity = '0'; setTimeout(() => toast.remove(), 250); }, 2500);
@@ -4410,7 +4541,7 @@
       document.documentElement.classList.add('app-ready');
       const splash = document.getElementById('app-splash-screen');
       const themeMeta = document.getElementById('meta-theme-color');
-      if (themeMeta) themeMeta.setAttribute('content', '#F2FBF9');
+      if (themeMeta) themeMeta.setAttribute('content', '#F7F7F5');
       if (!splash) return;
       splash.style.opacity = '0';
       splash.style.pointerEvents = 'none';
