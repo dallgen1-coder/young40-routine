@@ -16,6 +16,9 @@
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://unpkg.com/lucide@latest"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css" />
   <style>
     :root {
@@ -53,15 +56,23 @@
     }
 
     body {
-      font-family: 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
+      font-family: 'Plus Jakarta Sans', 'Pretendard Variable', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
       color: var(--text-primary);
       margin: 0;
       padding: 0;
       display: flex;
       align-items: center;
       justify-content: center;
-      letter-spacing: -0.02em;
+      letter-spacing: -0.025em;
+      word-break: keep-all;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
       -webkit-tap-highlight-color: transparent;
+    }
+
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace !important;
+      letter-spacing: 0.06em;
     }
 
     .safe-top-splash {
@@ -144,7 +155,7 @@
       100% { width: 100%; }
     }
     .splash-progress-fill {
-      animation: splashBarFill 1.25s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+      animation: splashBarFill 0.55s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
     @keyframes splashPulseFloat {
@@ -1142,6 +1153,28 @@
             <label class="text-[11px] font-bold text-[#5F5C58]">목표 시간</label>
             <input id="routine-time-input" type="time" value="09:00" class="w-full mt-1 bg-[#F2FBF9] border border-black/[0.08] rounded-xl px-3 py-2 text-xs font-bold text-[#0F3D38] focus:outline-none focus:border-[#0F3D38]" />
           </div>
+
+          <div>
+            <div class="flex items-center justify-between">
+              <label class="text-[11px] font-bold text-[#5F5C58]">반복 요일 설정</label>
+              <div class="flex items-center gap-1">
+                <button type="button" onclick="setRoutineDaysPreset('all')" class="text-[10px] font-extrabold text-[#10B981] hover:underline px-1">매일</button>
+                <span class="text-[#94908A] text-[10px]">·</span>
+                <button type="button" onclick="setRoutineDaysPreset('weekday')" class="text-[10px] font-bold text-[#5F5C58] hover:text-[#0F3D38] px-1">평일</button>
+                <span class="text-[#94908A] text-[10px]">·</span>
+                <button type="button" onclick="setRoutineDaysPreset('weekend')" class="text-[10px] font-bold text-[#5F5C58] hover:text-[#0F3D38] px-1">주말</button>
+              </div>
+            </div>
+            <div id="routine-days-selector" class="grid grid-cols-7 gap-1 mt-1.5">
+              <button type="button" data-day="1" onclick="toggleRoutineDayBtn(this)" class="routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition">월</button>
+              <button type="button" data-day="2" onclick="toggleRoutineDayBtn(this)" class="routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition">화</button>
+              <button type="button" data-day="3" onclick="toggleRoutineDayBtn(this)" class="routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition">수</button>
+              <button type="button" data-day="4" onclick="toggleRoutineDayBtn(this)" class="routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition">목</button>
+              <button type="button" data-day="5" onclick="toggleRoutineDayBtn(this)" class="routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition">금</button>
+              <button type="button" data-day="6" onclick="toggleRoutineDayBtn(this)" class="routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition">토</button>
+              <button type="button" data-day="0" onclick="toggleRoutineDayBtn(this)" class="routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition">일</button>
+            </div>
+          </div>
         </div>
 
         <button onclick="saveCustomRoutine()" class="primary-dark-btn w-full py-3 font-extrabold text-xs rounded-xl">
@@ -1395,6 +1428,30 @@
       </div>
     </div>
 
+    <!-- ================= 모달 9: 방장 멤버 강퇴 커스텀 확인 모달 ================= -->
+    <div id="kick-confirm-modal" class="hidden absolute inset-0 bg-black/60 backdrop-blur-xs z-50 flex items-center justify-center p-5">
+      <div class="bg-white rounded-3xl w-full p-5 shadow-2xl animate-pop space-y-4 border border-black/[0.06] text-center">
+        <div class="w-12 h-12 rounded-2xl bg-rose-50 text-rose-600 flex items-center justify-center mx-auto border border-rose-200">
+          <i data-lucide="user-x" class="w-6 h-6"></i>
+        </div>
+        <div class="space-y-1.5">
+          <span class="text-[10px] font-extrabold bg-rose-50 text-rose-600 px-2.5 py-0.5 rounded-full">👑 방장 권한 · 멤버 관리</span>
+          <h3 id="kick-confirm-title" class="text-base font-extrabold text-[#0F3D38] pt-1">멤버를 내보낼까요?</h3>
+          <p class="text-xs text-[#5F5C58] leading-relaxed">
+            내보낸 멤버는 즉시 방에서 퇴장되며,<br/>동일한 초대코드로 다시 입장할 수 없습니다.
+          </p>
+        </div>
+        <div class="grid grid-cols-2 gap-2 pt-1">
+          <button type="button" onclick="closeKickConfirmModal()" class="py-2.5 bg-[#E2F4F0] hover:bg-neutral-200 text-[#5F5C58] font-bold text-xs rounded-xl transition">
+            취소
+          </button>
+          <button type="button" onclick="confirmKickMemberAction()" class="py-2.5 bg-rose-600 hover:bg-rose-700 text-white font-extrabold text-xs rounded-xl transition active:scale-95">
+            내보내기 & 차단
+          </button>
+        </div>
+      </div>
+    </div>
+
     <div id="toast-container" class="pointer-events-none absolute top-16 inset-x-4 z-40 flex flex-col items-center gap-2"></div>
   </div>
 
@@ -1578,13 +1635,30 @@
       return myNick === hostNick;
     }
 
+    const ALL_WEEKDAYS = [0, 1, 2, 3, 4, 5, 6];
+    const DAY_LABELS_KO = ['일', '월', '화', '수', '목', '금', '토'];
+
+    function isRoutineActiveToday(r) {
+      if (!Array.isArray(r.days) || r.days.length === 0) return true;
+      const todayDay = new Date().getDay();
+      return r.days.includes(todayDay);
+    }
+
+    function formatRoutineDaysBadge(days) {
+      if (!Array.isArray(days) || days.length === 0 || days.length === 7) return '매일';
+      const sorted = [...days].sort((a, b) => (a === 0 ? 7 : a) - (b === 0 ? 7 : b));
+      if (sorted.join(',') === '1,2,3,4,5') return '평일';
+      if (sorted.join(',') === '6,0') return '주말';
+      return sorted.map(d => DAY_LABELS_KO[d]).join('·');
+    }
+
     function getActiveRoutinesList() {
       if (!isViewingFixedGroupRoom()) {
-        return routines;
+        return routines.filter(isRoutineActiveToday);
       }
       const today = getTodayStr();
       const roomChecks = (groupMemberChecks[currentGroup.code] && groupMemberChecks[currentGroup.code][today]) || {};
-      return (currentGroup.fixedRoutines || []).map(fr => {
+      return (currentGroup.fixedRoutines || []).filter(isRoutineActiveToday).map(fr => {
         const chk = roomChecks[String(fr.id)] || {};
         return {
           ...fr,
@@ -1720,6 +1794,7 @@
         if (modeBadge) modeBadge.classList.add('hidden');
         if (secHeading) secHeading.textContent = '나의 오늘 루틴';
         if (addRoutineBtn) addRoutineBtn.classList.remove('hidden');
+        dashSub.classList.remove('hidden');
         dashSub.textContent = '나만의 핵심 루틴을 관리하고, 아래 참여 중인 소그룹 방을 선택해 입장하세요.';
       } else {
         if (soloBox) soloBox.classList.add('hidden');
@@ -1729,6 +1804,7 @@
         headerHomeBtn.classList.remove('hidden');
         headerBrandIcon.classList.add('hidden');
         routineHomeBtn.classList.remove('hidden');
+        dashSub.classList.add('hidden');
 
         if (isViewingFixedGroupRoom()) {
           const isHost = isCurrentRoomHost();
@@ -1738,9 +1814,6 @@
           }
           if (secHeading) secHeading.textContent = '우리 방 고정 루틴';
           if (addRoutineBtn) addRoutineBtn.classList.toggle('hidden', !isHost);
-          dashSub.textContent = isHost
-            ? '방장 권한으로 우리 방의 공통 고정 루틴을 추가·수정하면 모든 멤버에게 동일하게 동기화됩니다.'
-            : '방장이 설정한 공통 고정 루틴입니다. 수정은 불가하며 사진 또는 체크 인증만 가능합니다.';
         } else {
           if (modeBadge) {
             modeBadge.classList.remove('hidden');
@@ -1748,7 +1821,6 @@
           }
           if (secHeading) secHeading.textContent = '나의 오늘 루틴';
           if (addRoutineBtn) addRoutineBtn.classList.remove('hidden');
-          dashSub.textContent = '나만의 핵심 루틴을 등록하고 사진 또는 체크 인증으로 소그룹 팀원들과 실시간 공유하세요.';
         }
       }
       updateHeaderUI();
@@ -2832,6 +2904,39 @@
       }
     }
 
+    let selectedRoutineDays = [...ALL_WEEKDAYS];
+
+    function renderRoutineDayButtons() {
+      document.querySelectorAll('.routine-day-btn').forEach(btn => {
+        const d = Number(btn.dataset.day);
+        const active = selectedRoutineDays.includes(d);
+        btn.className = active
+          ? 'routine-day-btn py-1.5 rounded-lg text-[11px] font-extrabold bg-[#0F3D38] text-white transition'
+          : 'routine-day-btn py-1.5 rounded-lg text-[11px] font-bold bg-[#F2FBF9] text-[#5F5C58] border border-black/[0.08] transition';
+      });
+    }
+
+    function toggleRoutineDayBtn(btn) {
+      const d = Number(btn.dataset.day);
+      if (selectedRoutineDays.includes(d)) {
+        if (selectedRoutineDays.length <= 1) {
+          showToast('최소 1개 이상의 요일을 선택해야 합니다.');
+          return;
+        }
+        selectedRoutineDays = selectedRoutineDays.filter(x => x !== d);
+      } else {
+        selectedRoutineDays.push(d);
+      }
+      renderRoutineDayButtons();
+    }
+
+    function setRoutineDaysPreset(preset) {
+      if (preset === 'weekday') selectedRoutineDays = [1, 2, 3, 4, 5];
+      else if (preset === 'weekend') selectedRoutineDays = [6, 0];
+      else selectedRoutineDays = [...ALL_WEEKDAYS];
+      renderRoutineDayButtons();
+    }
+
     function openRoutineFormModal(editId = null) {
       const isFixedMode = isViewingFixedGroupRoom();
       if (isFixedMode && !isCurrentRoomHost()) {
@@ -2839,9 +2944,9 @@
         return;
       }
 
-      const activeList = getActiveRoutinesList();
+      const rawSourceList = isFixedMode ? (currentGroup.fixedRoutines || []) : routines;
       const maxLimit = getMaxRoutinesLimit();
-      if (!editId && activeList.length >= maxLimit) {
+      if (!editId && rawSourceList.length >= maxLimit) {
         openPlusUpsellModal(
           '무료 플랜은 하루 최대 5개까지 등록할 수 있어요',
           '영포티루틴 PLUS(월 1,900원)로 업그레이드하면 개수 제한 없이 무제한으로 루틴을 구성할 수 있습니다!'
@@ -2855,7 +2960,7 @@
       const emojiInput = document.getElementById('routine-emoji-input');
 
       if (editId) {
-        const target = activeList.find(r => String(r.id) === String(editId));
+        const target = rawSourceList.find(r => String(r.id) === String(editId));
         if (!target) return;
         badge.textContent = isFixedMode ? '🔒 우리 방 고정 루틴 수정' : '✏️ 내 루틴 수정하기';
         const firstSpace = target.title.indexOf(' ');
@@ -2869,12 +2974,15 @@
           titleInput.value = target.title;
         }
         timeInput.value = target.time || '09:00';
+        selectedRoutineDays = Array.isArray(target.days) && target.days.length > 0 ? [...target.days] : [...ALL_WEEKDAYS];
       } else {
         badge.textContent = isFixedMode ? '🔒 우리 방 고정 루틴 추가' : '✨ 나만의 루틴 만들기';
         emojiInput.value = '📚';
         titleInput.value = '';
         timeInput.value = '09:00';
+        selectedRoutineDays = [...ALL_WEEKDAYS];
       }
+      renderRoutineDayButtons();
       document.getElementById('routine-form-modal').classList.remove('hidden');
       setTimeout(() => titleInput.focus(), 50);
     }
@@ -2888,6 +2996,7 @@
       const emoji = document.getElementById('routine-emoji-input').value;
       const rawTitle = document.getElementById('routine-title-input').value.trim();
       const time = document.getElementById('routine-time-input').value || '09:00';
+      const days = [...selectedRoutineDays];
 
       if (!rawTitle) {
         showToast('루틴 이름을 입력해 주세요!');
@@ -2902,7 +3011,7 @@
         if (editingRoutineId) {
           const idx = currentGroup.fixedRoutines.findIndex(r => String(r.id) === String(editingRoutineId));
           if (idx !== -1) {
-            currentGroup.fixedRoutines[idx] = { ...currentGroup.fixedRoutines[idx], title: fullTitle, time, type: 'check' };
+            currentGroup.fixedRoutines[idx] = { ...currentGroup.fixedRoutines[idx], title: fullTitle, time, days, type: 'check' };
           }
           showToast('🔒 고정 루틴이 수정되어 전 멤버에게 동기화됩니다.');
         } else {
@@ -2910,6 +3019,7 @@
             id: 'gr_' + Date.now(),
             title: fullTitle,
             time,
+            days,
             type: 'check',
             streak: 1
           });
@@ -2922,9 +3032,9 @@
       }
 
       if (editingRoutineId) {
-        const idx = routines.findIndex(r => r.id === editingRoutineId);
+        const idx = routines.findIndex(r => String(r.id) === String(editingRoutineId));
         if (idx !== -1) {
-          routines[idx] = { ...routines[idx], title: fullTitle, time, type: 'check' };
+          routines[idx] = { ...routines[idx], title: fullTitle, time, days, type: 'check' };
         }
         showToast('✏️ 루틴이 수정되었습니다.');
       } else {
@@ -2932,13 +3042,14 @@
           id: Date.now(),
           title: fullTitle,
           time,
+          days,
           type: 'check',
           completed: false,
           restProtected: false,
           completedDate: null,
           streak: 1
         });
-        showToast(`✅ '${rawTitle}' 루틴이 추가되었습니다!`);
+        showToast(`✅ '${rawTitle}' (${formatRoutineDaysBadge(days)}) 루틴이 추가되었습니다!`);
       }
 
       localStorage.setItem('y40_routines', JSON.stringify(routines));
@@ -3471,10 +3582,9 @@
     function recordTodayProgressSnapshot() {
       const today = getTodayStr();
       // 1) 개인 잔디: 순수 '나의 개인 루틴' 달성률 기준 분리 집계
-      const personalTotal = Array.isArray(routines) ? routines.length : 0;
-      const personalDone = Array.isArray(routines)
-        ? routines.filter(r => r.completed && r.completedDate === today).length
-        : 0;
+      const todayRoutines = Array.isArray(routines) ? routines.filter(isRoutineActiveToday) : [];
+      const personalTotal = todayRoutines.length;
+      const personalDone = todayRoutines.filter(r => r.completed && r.completedDate === today).length;
 
       if (personalTotal === 0) {
         delete dailyHistory[today];
@@ -3563,8 +3673,10 @@
             </button>
             <div class="min-w-0 flex-1">
               <p class="text-[13px] font-extrabold truncate ${r.completed ? 'line-through text-[#94908A]' : 'text-[#0F3D38]'}">${escapeHtml(r.title)}</p>
-              <div class="flex items-center gap-2 mt-1 text-[11px] text-[#94908A] tabular-nums">
+              <div class="flex items-center gap-1.5 mt-1 text-[11px] text-[#94908A] tabular-nums flex-wrap">
                 <span>${escapeHtml(r.time)}</span>
+                <span>·</span>
+                <span class="text-[#0F3D38] font-bold bg-[#E2F4F0] px-1.5 py-0.2 rounded text-[10px]">${formatRoutineDaysBadge(r.days)}</span>
                 <span>·</span>
                 <span class="text-[#10B981] font-bold">🔥 ${r.streak || 1}일</span>
                 ${editDeleteBtns}
@@ -4025,14 +4137,31 @@
       showToast(`🔓 '${nickname}'님의 재입장 차단이 해제되었습니다.`);
     }
 
-    async function kickMemberFromRoom(memberId, memberNickname) {
+    let pendingKickTarget = null;
+
+    function kickMemberFromRoom(memberId, memberNickname) {
       if (!isCurrentRoomHost()) {
         showToast('👑 방장만 멤버를 내보낼 수 있습니다.');
         return;
       }
-      if (!confirm(`정말 '${memberNickname}'님을 이 소그룹 방에서 강퇴(내보내기) 하시겠습니까?\n내보낸 멤버는 초대코드로 다시 입장할 수 없습니다.`)) {
+      pendingKickTarget = { memberId, memberNickname };
+      document.getElementById('kick-confirm-title').textContent = `'${memberNickname}'님을 방에서 내보낼까요?`;
+      document.getElementById('kick-confirm-modal').classList.remove('hidden');
+      lucide.createIcons();
+    }
+
+    function closeKickConfirmModal() {
+      pendingKickTarget = null;
+      document.getElementById('kick-confirm-modal').classList.add('hidden');
+    }
+
+    async function confirmKickMemberAction() {
+      if (!pendingKickTarget || !isCurrentRoomHost()) {
+        closeKickConfirmModal();
         return;
       }
+      const { memberId, memberNickname } = pendingKickTarget;
+      closeKickConfirmModal();
 
       const nextKicked = Array.from(new Set([...(currentGroup.kickedUsers || []), memberNickname.trim()]));
       currentGroup.kickedUsers = nextKicked;
@@ -4700,11 +4829,11 @@
       setTimeout(() => {
         const statusEl = document.getElementById('splash-status-text');
         if (statusEl) statusEl.textContent = '준비 완료! 시작합니다 ✨';
-      }, 750);
+      }, 350);
       setTimeout(() => {
         hideAppSplashScreen();
         handleInviteUrlAndClipboard();
-      }, 1300);
+      }, 600);
 
       if (!currentMember.nickname) {
         currentMember.nickname = '게스트';
