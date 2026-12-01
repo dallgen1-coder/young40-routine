@@ -187,20 +187,33 @@
             </div>
           </div>
 
-          <!-- 실시간 동기화 상태 & 멤버 현황 스트립 -->
-          <div class="pt-2 border-t border-slate-100">
-            <div class="flex items-center justify-between mb-2">
-              <span class="text-xs font-bold text-slate-700">멤버 오늘 달성 현황 (<span id="memberCountText">1</span>명)</span>
+          <!-- 실시간 동기화 상태 & 팀 평균 바 + 멤버별 개인 달성도 목록 -->
+          <div class="pt-2.5 border-t border-slate-100 space-y-2.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold text-slate-800">소그룹 실시간 현황 (<span id="memberCountText">1</span>명)</span>
               <span id="syncStatusText" class="text-[11px] font-semibold text-emerald-600 flex items-center gap-1">
                 <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 실시간 동기화됨
               </span>
             </div>
-            <div id="groupMembersRow" class="flex gap-2.5 overflow-x-auto no-scrollbar pb-1"></div>
+
+            <!-- 팀 평균 달성률 요약 바 -->
+            <div class="bg-slate-50 rounded-2xl px-3.5 py-2.5 border border-slate-200/70">
+              <div class="flex items-center justify-between text-xs mb-1.5">
+                <span class="font-bold text-slate-600">우리 팀 오늘 평균 달성률</span>
+                <span id="groupCardAvgPctText" class="font-black text-emerald-600">0%</span>
+              </div>
+              <div class="w-full h-2 bg-slate-200/80 rounded-full overflow-hidden">
+                <div id="groupCardAvgBar" class="h-full bg-gradient-to-r from-emerald-500 to-teal-400 rounded-full transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 멤버별 실시간 개인 달성도 리스트 -->
+            <div id="groupMembersRow" class="space-y-2"></div>
           </div>
         </div>
 
-        <!-- 오늘의 달성률 카드 (개인 모드 vs 그룹 모드 분리 렌더링) -->
-        <div id="todayProgressCard" class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-5 text-white shadow-lg">
+        <!-- 오늘의 달성률 카드 (좌측: 개인 달성도 / 우측: 그룹 달성도 병렬 배치) -->
+        <div id="todayProgressCard" class="bg-gradient-to-br from-slate-900 via-slate-800 to-indigo-950 rounded-3xl p-4 text-white shadow-lg">
           <!-- 동적 렌더링 영역 -->
         </div>
 
@@ -452,7 +465,7 @@
         <div class="grid grid-cols-2 gap-2">
           <div>
             <label class="text-xs font-bold text-slate-500">시간 / 목표</label>
-            <input id="routineTimeInput" type="text" maxlength="16" placeholder="예: 오전 07:30" class="w-full mt-1 px-3 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold" />
+            <input id="routineTimeInput" type="text" maxlength="16" placeholder="예: 오전 07:30" class="w-full mt-1 px-3.5 py-2.5 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold" />
           </div>
           <div>
             <label class="text-xs font-bold text-slate-500">아이콘</label>
@@ -536,7 +549,8 @@
 
   <script>
     /*************************************************************************
-     * 영포티루틴 v2 — 실시간 소그룹 초대/동기화 & 개인/그룹 달성도·잔디 분리 앱
+     * 영포티루틴 v3 — 개인 달성도(좌) & 팀 평균 달성률(우) 병렬 배치
+     *                + 소그룹 실시간 현황 내 개인 달성도 즉시 동기화
      *************************************************************************/
 
     const STORAGE_KEYS = {
@@ -555,11 +569,11 @@
 
     let state = {
       user: null,
-      mode: 'personal', // 'personal' | 'group'
+      mode: 'personal',
       activeTab: 'today',
       selectedDate: getTodayStr(),
       selectedMood: '🔥',
-      grassMode: 'personal', // 'personal' | 'group' (리포트 잔디 전환용)
+      grassMode: 'personal',
       personalRoutines: [],
       personalLogs: {},
       journals: {},
@@ -1021,9 +1035,8 @@
     }
 
     /*************************************************************************
-     * 4. 달성도 계산 유틸리티 (개인 달성도 vs 그룹 달성도 완전 분리)
+     * 4. 달성도 계산 유틸리티 (개인 달성도 vs 그룹 달성도 실시간 동기화)
      *************************************************************************/
-    // 특정 날짜의 개인 달성률 계산
     function getPersonalProgressForDate(dateStr) {
       const total = state.personalRoutines.length;
       if (total === 0) return { completed: 0, total: 0, pct: 0 };
@@ -1032,7 +1045,6 @@
       return { completed, total, pct: Math.round((completed / total) * 100) };
     }
 
-    // 특정 날짜의 그룹 내 나의 달성률 & 그룹 전체 평균 달성률 계산
     function getGroupProgressForDate(dateStr) {
       if (!state.activeRoomData) {
         return {
@@ -1043,11 +1055,20 @@
       }
       const routines = state.activeRoomData.routines || [];
       const total = routines.length;
-      const members = Object.values(state.activeRoomData.members || {});
+      const membersMap = { ...(state.activeRoomData.members || {}) };
+      if (!membersMap[state.user.id]) {
+        membersMap[state.user.id] = {
+          id: state.user.id,
+          name: state.user.name,
+          avatar: state.user.avatar,
+          joinedAt: Date.now()
+        };
+      }
+      const members = Object.values(membersMap);
       const memberCount = members.length;
       const dateLogs = (state.activeRoomData.logs && state.activeRoomData.logs[dateStr]) || {};
 
-      // 내 달성도
+      // 내 달성도 (현재 화면의 공통 루틴 ID 기준 실시간 매칭)
       const myLogs = dateLogs[state.user.id] || {};
       const myCompleted = total > 0 ? routines.filter(r => !!myLogs[r.id]).length : 0;
       const myPct = total > 0 ? Math.round((myCompleted / total) * 100) : 0;
@@ -1264,6 +1285,15 @@
         }
         localStorage.setItem(STORAGE_KEYS.PERSONAL_LOGS, JSON.stringify(state.personalLogs));
       } else if (state.activeRoomData) {
+        if (!state.activeRoomData.members) state.activeRoomData.members = {};
+        if (!state.activeRoomData.members[state.user.id]) {
+          state.activeRoomData.members[state.user.id] = {
+            id: state.user.id,
+            name: state.user.name,
+            avatar: state.user.avatar,
+            joinedAt: Date.now()
+          };
+        }
         if (!state.activeRoomData.logs) state.activeRoomData.logs = {};
         if (!state.activeRoomData.logs[dateStr]) state.activeRoomData.logs[dateStr] = {};
         if (!state.activeRoomData.logs[dateStr][state.user.id]) state.activeRoomData.logs[dateStr][state.user.id] = {};
@@ -1287,7 +1317,10 @@
         } else {
           delete state.activeRoomData.logs[dateStr][state.user.id][routineId];
         }
+        // UI 즉시 반영 후 클라우드 동기화
+        renderAll();
         await pushRoomToCloud(state.activeRoomId, state.activeRoomData);
+        return;
       }
 
       renderAll();
@@ -1312,7 +1345,6 @@
     function switchMode(newMode) {
       state.mode = newMode;
       localStorage.setItem(STORAGE_KEYS.MODE, newMode);
-      // 모드 전환 시 리포트 잔디도 자연스럽게 연동
       state.grassMode = newMode === 'group' && state.activeRoomData ? 'group' : 'personal';
       renderAll();
     }
@@ -1413,7 +1445,7 @@
     }
 
     /*************************************************************************
-     * 7. UI 렌더링 엔진 (개인 달성도 vs 그룹 달성도 & 개인/그룹 잔디 분리)
+     * 7. UI 렌더링 엔진 (개인 달성도 좌측 + 그룹 달성도 우측 병렬 배치)
      *************************************************************************/
     function renderAll() {
       renderHeader();
@@ -1486,39 +1518,49 @@
         groupActive.classList.add('hidden');
       }
 
-      // 오늘 달성률 카드 (개인 달성도 vs 그룹 달성도 완전히 분리하여 명확히 표기)
+      // 오늘 달성률 카드: 좌측(개인 달성도) | 우측(그룹 달성도) 병렬 카드
       const progressCard = document.getElementById('todayProgressCard');
       if (state.mode === 'group' && state.activeRoomData) {
         const gProg = getGroupProgressForDate(state.selectedDate);
         const allDoneMembers = gProg.memberStats.filter(m => m.total > 0 && m.pct === 100).length;
+        const statusMsg = gProg.myPct === 100 && gProg.myTotal > 0
+          ? '🎯 정중앙 명중! 오늘 목표 완주!'
+          : gProg.myPct >= 50
+            ? '🔥 정중앙까지 얼마 안 남았어요!'
+            : '🎯 오늘의 루틴 과녁을 조준하세요!';
 
         progressCard.innerHTML = `
-          <div class="grid grid-cols-2 gap-3">
-            <!-- 좌측: 내 그룹 루틴 달성도 -->
-            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/10">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-indigo-200">내 달성도</span>
-                <span class="text-[11px] font-bold text-slate-300">${gProg.myCompleted}/${gProg.myTotal}개</span>
+          <div class="grid grid-cols-2 gap-2.5">
+            <!-- 좌측: 개인 달성도 (내 달성도) -->
+            <div class="bg-white/10 rounded-2xl p-3.5 border border-white/15 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-extrabold text-indigo-200">🎯 내 달성도</span>
+                  <span class="text-[11px] font-bold text-slate-300">${gProg.myCompleted}/${gProg.myTotal}개</span>
+                </div>
+                <p class="text-2xl font-black mt-1 text-white">${gProg.myPct}<span class="text-sm font-bold text-indigo-300 ml-0.5">%</span></p>
+                <p class="text-[10px] font-semibold text-indigo-200/90 mt-0.5 truncate">${statusMsg}</p>
               </div>
-              <p class="text-2xl font-black mt-1 text-white">${gProg.myPct}<span class="text-sm font-bold text-indigo-300 ml-0.5">%</span></p>
               <div class="mt-2.5 w-full h-2 bg-white/10 rounded-full overflow-hidden">
-                <div class="h-full bg-indigo-400 rounded-full transition-all duration-300" style="width: ${gProg.myPct}%"></div>
+                <div class="h-full bg-gradient-to-r from-indigo-400 to-sky-300 rounded-full transition-all duration-300" style="width: ${gProg.myPct}%"></div>
               </div>
             </div>
 
-            <!-- 우측: 소그룹 전체 달성도 -->
-            <div class="bg-emerald-500/15 rounded-2xl p-3.5 border border-emerald-400/25">
-              <div class="flex items-center justify-between">
-                <span class="text-[11px] font-bold text-emerald-300">그룹 달성도</span>
-                <span class="text-[11px] font-bold text-emerald-200">완주 ${allDoneMembers}/${gProg.memberCount}명</span>
+            <!-- 우측: 그룹 달성도 (우리 팀 오늘 평균 달성률) -->
+            <div class="bg-emerald-500/15 rounded-2xl p-3.5 border border-emerald-400/30 flex flex-col justify-between">
+              <div>
+                <div class="flex items-center justify-between gap-1">
+                  <span class="text-[11px] font-extrabold text-emerald-300">🤝 팀 평균 달성률</span>
+                  <span class="text-[11px] font-bold text-emerald-200">완주 ${allDoneMembers}/${gProg.memberCount}명</span>
+                </div>
+                <p class="text-2xl font-black mt-1 text-emerald-300">${gProg.groupPct}<span class="text-sm font-bold text-emerald-200 ml-0.5">%</span></p>
+                <p class="text-[10px] font-semibold text-emerald-200/90 mt-0.5 truncate">우리 팀 오늘 평균 달성률</p>
               </div>
-              <p class="text-2xl font-black mt-1 text-emerald-300">${gProg.groupPct}<span class="text-sm font-bold text-emerald-200 ml-0.5">%</span></p>
               <div class="mt-2.5 w-full h-2 bg-white/10 rounded-full overflow-hidden">
                 <div class="h-full bg-gradient-to-r from-emerald-400 to-teal-300 rounded-full transition-all duration-300" style="width: ${gProg.groupPct}%"></div>
               </div>
             </div>
           </div>
-          <p class="text-[11px] text-slate-300 mt-3 text-center">개인 루틴과 별개로, 소그룹 공통 루틴 기준으로 실시간 집계됩니다</p>
         `;
       } else {
         const pProg = getPersonalProgressForDate(state.selectedDate);
@@ -1622,18 +1664,37 @@
 
       const gProg = getGroupProgressForDate(state.selectedDate);
       document.getElementById('memberCountText').textContent = gProg.memberCount;
+      const avgPctEl = document.getElementById('groupCardAvgPctText');
+      const avgBarEl = document.getElementById('groupCardAvgBar');
+      if (avgPctEl) avgPctEl.textContent = `${gProg.groupPct}%`;
+      if (avgBarEl) avgBarEl.style.width = `${gProg.groupPct}%`;
 
       const row = document.getElementById('groupMembersRow');
       row.innerHTML = gProg.memberStats.map(m => {
         const isMe = m.id === state.user.id;
+        const isMemberOwner = m.id === room.ownerId;
+        const isFull = m.pct === 100 && m.total > 0;
         return `
-          <div class="shrink-0 w-20 bg-slate-50 border ${m.pct === 100 && m.total > 0 ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200/80'} rounded-2xl p-2 text-center">
-            <div class="relative inline-block">
-              <span class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-lg mx-auto">${m.avatar}</span>
-              ${m.pct === 100 && m.total > 0 ? '<span class="absolute -bottom-1 -right-1 text-xs">🏅</span>' : ''}
+          <div class="bg-slate-50 border ${isFull ? 'border-emerald-300 bg-emerald-50/40' : 'border-slate-200/80'} rounded-2xl p-3 flex items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5 min-w-0 flex-1">
+              <div class="relative shrink-0">
+                <span class="w-9 h-9 rounded-full bg-white border border-slate-200 flex items-center justify-center text-lg">${m.avatar}</span>
+                ${isFull ? '<span class="absolute -bottom-1 -right-1 text-xs">🏅</span>' : ''}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="flex items-center gap-1.5 flex-wrap">
+                  <span class="text-xs font-extrabold text-slate-900 truncate">${m.name}${isMe ? ' (나)' : ''}</span>
+                  ${isMemberOwner ? '<span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-slate-800 text-amber-300">👑 방장</span>' : ''}
+                  <span class="text-[10px] font-black px-1.5 py-0.5 rounded ${isFull ? 'bg-emerald-600 text-white' : 'bg-indigo-100 text-indigo-700'}">${m.pct}%</span>
+                </div>
+                <div class="flex items-center gap-2 mt-1.5">
+                  <div class="flex-1 h-1.5 bg-slate-200 rounded-full overflow-hidden">
+                    <div class="h-full ${isFull ? 'bg-emerald-500' : 'bg-indigo-600'} rounded-full transition-all duration-300" style="width: ${m.pct}%"></div>
+                  </div>
+                  <span class="text-[11px] font-bold text-slate-500 shrink-0">${m.doneCount}/${m.total} 루틴 완료</span>
+                </div>
+              </div>
             </div>
-            <p class="text-[11px] font-extrabold text-slate-800 truncate mt-1">${m.name}${isMe ? '(나)' : ''}</p>
-            <p class="text-[10px] font-bold ${m.pct === 100 ? 'text-emerald-600' : 'text-indigo-600'}">${m.pct}% (${m.doneCount}/${m.total})</p>
           </div>
         `;
       }).join('');
@@ -1716,7 +1777,6 @@
       }
       document.getElementById('statStreak').textContent = streak;
 
-      // 최근 30일 개인 평균
       let sum30 = 0;
       for (let i = 0; i < 30; i++) {
         const d = new Date(today);
@@ -1725,7 +1785,6 @@
       }
       document.getElementById('statMonthlyAvg').textContent = Math.round(sum30 / 30);
 
-      // 개인 잔디 vs 그룹 잔디 탭 UI 스타일 업데이트
       const tabP = document.getElementById('grassTabPersonal');
       const tabG = document.getElementById('grassTabGroup');
       const titleEl = document.getElementById('heatmapTitle');
@@ -1752,7 +1811,6 @@
         leg3.className = 'w-3 h-3 rounded-sm bg-indigo-600 inline-block';
       }
 
-      // 35일 히트맵 잔디 렌더링
       const heatmap = document.getElementById('heatmapGrid');
       if (state.grassMode === 'group' && !state.activeRoomData) {
         heatmap.className = 'block';
@@ -1791,7 +1849,6 @@
         heatmap.innerHTML = cells.join('');
       }
 
-      // 주간 막대 (개인 루틴 추이)
       const bars = document.getElementById('weeklyBars');
       const dayNames = ['일', '월', '화', '수', '목', '금', '토'];
       const barHtml = [];
@@ -1837,7 +1894,6 @@
       `).join('');
     }
 
-    // 앱 시작
     initApp();
   </script>
 </body>
